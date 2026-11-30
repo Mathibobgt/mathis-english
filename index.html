@@ -92,6 +92,8 @@ h1,h2,h3{text-wrap:balance}
 .today{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .today h2{font-family:var(--f-display);font-size:25px;line-height:1.15;margin:0}
 .today p{margin:0}
+.today.cine{background:var(--sunk)}
+.today.cine h2{font-size:21px}
 .muted{color:var(--muted)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .stat{padding:12px;border-radius:14px;background:var(--sunk);min-width:0}
@@ -262,7 +264,8 @@ const PHASES = [
   {n:1, name:"Le présent, solide", lessons:[1,2,3,4,5]},
   {n:2, name:"Raconter le passé", lessons:[6,7,8,9,10]},
   {n:3, name:"Futur et nuances", lessons:[11,12,13]},
-  {n:4, name:"Faire de belles phrases", lessons:[14,15,16,17,18]}
+  {n:4, name:"Faire de belles phrases", lessons:[14,15,16,17,18]},
+  {n:"C", cine:true, name:"Anglais des films et séries", lessons:[101,102,103,104,105,106]}
 ];
 const ROADMAP = {
   3:["La négation","don't, doesn't, isn't"],
@@ -280,7 +283,11 @@ const ROADMAP = {
   15:["Relier des idées","who, which, that"],
   16:["Les conditionnels","If I had…, I would…"],
   17:["Les phrasal verbs du quotidien","get up, find out, give up"],
-  18:["Raconter et donner son avis","comme dans une vraie conversation"]
+  18:["Raconter et donner son avis","comme dans une vraie conversation"],
+  103:["Les expressions des séries","No way, my bad, I'm in…"],
+  104:["Les phrasal verbs des films","figure out, come on, get over"],
+  105:["L'argot du quotidien","dude, mate, chill, awesome"],
+  106:["Réagir comme un natif","Really? No kidding! Fair enough."]
 };
 
 const LESSONS = [
@@ -502,6 +509,455 @@ const LESSONS = [
     ]},
     {type:"write", title:"Rencontre un Erasmus", instr:"Tu viens de rencontrer un(e) étudiant(e) Erasmus. Écris 5 questions à lui poser : 2 avec *be* (are / is), 2 avec *do / does*, et 1 avec *How often* ou *How much*.", ph:"1. Where are you…?\n2. …\n3. Do you…?\n4. …\n5. How often…?"}
   ]
+},
+{
+  id:"l3", num:3, title:"La négation", sub:"don't, doesn't, isn't, aren't",
+  mission:"Dis 3 phrases négatives vraies aujourd'hui, par exemple *I don't like fish.*, *My roommate doesn't cook.* ou *It isn't cold today.*",
+  course:[
+    {t:"h", x:"Deux familles, comme pour les questions"},
+    {t:"p", x:"Bonne nouvelle : la négation marche **exactement comme les questions** de la leçon 2. Soit le verbe est *be*, soit on ajoute *do / does*."},
+    {t:"h", x:"1. Avec to be : on ajoute not"},
+    {t:"table", head:["Sujet","Négation","Forme courte"], rows:[
+      ["I","am not","==I'm not=="],
+      ["you / we / they","are not","==aren't== (ou *you're not*)"],
+      ["he / she / it","is not","==isn't== (ou *he's not*)"]]},
+    {t:"ex", en:"I'm not tired.", fr:"Je ne suis pas fatigué."},
+    {t:"ex", en:"The flat isn't expensive.", fr:"L'appart n'est pas cher."},
+    {t:"ex", en:"They aren't Hungarian.", fr:"Ils ne sont pas hongrois."},
+    {t:"tip", x:"À l'oral, on dit presque toujours la forme courte. *I am not* sonne très insistant, comme « je ne suis PAS »."},
+    {t:"h", x:"2. Avec les autres verbes : don't / doesn't"},
+    {t:"table", head:["Sujet","Négation","Verbe","Exemple"], rows:[
+      ["I / you / we / they","**don't** (do not)","verbe nu","I ==don't== like fish."],
+      ["he / she / it","**doesn't** (does not)","verbe nu","She ==doesn't== like fish."]]},
+    {t:"tip", label:"La règle d'or", x:"Comme pour les questions, le -s **saute sur doesn't** : *He works.* → *He doesn't ==work==.*"},
+    {t:"ex", en:"My roommate doesn't cook.", fr:"Mon coloc ne cuisine pas."},
+    {t:"ex", en:"We don't have class on Friday.", fr:"On n'a pas cours le vendredi."},
+    {t:"p", x:"En entreprise :"},
+    {t:"ex", en:"The company doesn't make a profit.", fr:"L'entreprise ne fait pas de bénéfice."},
+    {t:"ex", en:"The price doesn't include VAT.", fr:"Le prix n'inclut pas la TVA."},
+    {t:"h", x:"3. Never, nothing, nobody : une seule négation"},
+    {t:"p", x:"En français, on dit « ne… jamais », « ne… rien ». En anglais, **un seul mot négatif suffit** : soit *don't* + *any-*, soit *never / nothing / nobody / no* tout seul."},
+    {t:"table", head:["Français","Anglais","Autre façon"], rows:[
+      ["Je ne mange jamais de viande.","I ==never== eat meat.","—"],
+      ["Je ne fais rien.","I ==don't== do ==anything==.","I do ==nothing==."],
+      ["Je ne connais personne.","I ==don't== know ==anybody==.","I know ==nobody==."],
+      ["Je n'ai pas d'argent.","I ==don't== have ==any== money.","I have ==no== money."]]},
+    {t:"tip", label:"Où placer never", x:"*Never* se met **avant le verbe** (*I never cook*), mais **après am / is / are** (*She is never late*)."},
+    {t:"tip", label:"Dans les films", x:"Tu entendras *I don't know nothing* ou *I ain't got no money*. C'est de l'argot : tout le monde comprend, mais c'est faux en anglais correct. Toi, dis *I don't know anything*."},
+    {t:"h", x:"Les pièges des Français"},
+    {t:"trap", bad:"I no like it.", good:"I don't like it.", note:"*No* ne se met jamais devant un verbe."},
+    {t:"trap", bad:"He don't work here.", good:"He doesn't work here.", note:"Avec he / she / it : *doesn't*. (*He don't* existe dans les chansons, mais c'est familier.)"},
+    {t:"trap", bad:"She doesn't likes coffee.", good:"She doesn't like coffee.", note:"Après *doesn't*, pas de -s."},
+    {t:"trap", bad:"I don't am tired.", good:"I'm not tired.", note:"Jamais *don't* avec *be*."},
+    {t:"trap", bad:"I don't know nothing.", good:"I don't know anything.", note:"Une seule négation."},
+    {t:"h", x:"Prononciation"},
+    {t:"p", x:"Le *t* de *don't* et *doesn't* est souvent **avalé** quand un mot suit. Pour *I don't know*, on entend presque *I dunno*."},
+    {t:"pron", items:[["don't","/dəʊnt/","dôount","pas « donte »"],["doesn't","/ˈdʌznt/","DEU-z'nt","2 syllabes"],["isn't","/ˈɪznt/","I-z'nt",""],["aren't","/ɑːnt/","ânt","1 seule syllabe"],["I don't know","/aɪ dəʊ ˈnəʊ/","aï deu NÔ","le t disparaît"]]}
+  ],
+  vocab:[
+    {en:"I don't mind", fr:"ça ne me dérange pas, ça m'est égal", ipa:"/aɪ dəʊnt ˈmaɪnd/", say:"aï dôount MAÏND", ex:"Pizza or pasta? I don't mind."},
+    {en:"I don't get it", fr:"je ne comprends pas (familier)", ipa:"/aɪ dəʊnt ˈɡet ɪt/", say:"aï dôount GUÈT-it", ex:"Sorry, I don't get it. Can you explain?"},
+    {en:"It doesn't matter", fr:"ce n'est pas grave, peu importe", ipa:"/ɪt ˈdʌznt ˈmætə/", say:"it DEU-z'nt MA-teu", ex:"You're late? It doesn't matter."},
+    {en:"I'm not sure", fr:"je ne suis pas sûr", ipa:"/aɪm nɒt ˈʃɔː/", say:"aïm not CHOR", ex:"I'm not sure, maybe tomorrow."},
+    {en:"anymore", fr:"ne… plus", ipa:"/ˌeniˈmɔː/", say:"è-ni-MOR", ex:"I don't smoke anymore."},
+    {en:"yet", fr:"pas encore (avec une négation)", ipa:"/jet/", say:"YÈT", ex:"I don't know my grades yet."},
+    {en:"either", fr:"non plus (avec une négation)", ipa:"/ˈaɪðə/", say:"AÏ-zeu (th doux)", ex:"I don't speak Hungarian either."},
+    {en:"to bother", fr:"déranger, embêter", ipa:"/ˈbɒðə/", say:"BO-zeu (th doux)", ex:"The noise doesn't bother me."},
+    {en:"to afford", fr:"avoir les moyens de", ipa:"/əˈfɔːd/", say:"eu-FORD", ex:"I can't afford a new phone.", biz:true},
+    {en:"a loss", fr:"une perte", ipa:"/lɒs/", say:"LOSS", ex:"The company doesn't make a profit, it makes a loss.", biz:true},
+    {en:"a deadline", fr:"une date limite", ipa:"/ˈdedlaɪn/", say:"DÈD-laïn", ex:"The deadline isn't today, it's Friday.", biz:true},
+    {en:"to hire", fr:"embaucher", ipa:"/ˈhaɪə/", say:"HAÏ-eu", ex:"The company doesn't hire students in winter.", biz:true}
+  ],
+  sets:[
+    {type:"choice", title:"Don't, doesn't, am not, isn't ou aren't ?", instr:"Choisis la bonne négation.", opts:["don't","doesn't","am not","isn't","aren't"], items:[
+      {q:"My roommate ___ cook.", a:"doesn't", why:"Verbe normal (*cook*) avec he / she → doesn't."},
+      {q:"I ___ like fish.", a:"don't", why:"Verbe normal avec I → don't."},
+      {q:"The flat ___ expensive.", a:"isn't", why:"*expensive* est un adjectif, donc *be* → isn't."},
+      {q:"They ___ from Spain.", a:"aren't", why:"*be* avec they → aren't."},
+      {q:"We ___ have class on Friday.", a:"don't", why:"Verbe normal (*have*) avec we → don't."},
+      {q:"I ___ tired.", a:"am not", why:"*be* avec I → I am not (I'm not)."},
+      {q:"It ___ rain much in summer.", a:"doesn't", why:"Verbe normal (*rain*) avec it → doesn't."},
+      {q:"Your friends ___ here yet.", a:"aren't", why:"Pas d'autre verbe, c'est *be* avec they → aren't."}
+    ]},
+    {type:"fill", title:"Mets à la forme négative", instr:"Écris la négation + le verbe entre parenthèses. Exemple : *doesn't live*.", items:[
+      {q:"She ___ in Győr.", hint:"live", a:["doesn't live","does not live"], why:"she → doesn't + verbe nu."},
+      {q:"I ___ Hungarian.", hint:"speak", a:["don't speak","do not speak"], why:"I → don't."},
+      {q:"The bus ___ on Sundays.", hint:"run", a:["doesn't run","does not run"], why:"The bus = it → doesn't run."},
+      {q:"We ___ ready.", hint:"be", a:["aren't","are not"], why:"*be* avec we → aren't."},
+      {q:"He ___ a car.", hint:"have", a:["doesn't have","does not have"], why:"Piège : *has* redevient **have** après doesn't."},
+      {q:"My parents ___ English.", hint:"understand", a:["don't understand","do not understand"], why:"My parents = they → don't."},
+      {q:"It ___ cold today.", hint:"be", a:["isn't","is not"], why:"*be* avec it → isn't."},
+      {q:"The class ___ at 8.", hint:"start", a:["doesn't start","does not start"], why:"The class = it → doesn't start."}
+    ]},
+    {type:"fix", title:"Corrige l'erreur", instr:"Chaque phrase contient une erreur. Réécris-la correctement.", ph:"Écris la phrase correcte", items:[
+      {q:"I no like Hungarian food.", a:["I don't like Hungarian food.","I do not like Hungarian food."], why:"*no* ne va pas devant un verbe → don't."},
+      {q:"She doesn't speaks French.", a:["She doesn't speak French.","She does not speak French."], why:"Après doesn't, pas de -s."},
+      {q:"He don't live here.", a:["He doesn't live here.","He does not live here."], why:"he → doesn't."},
+      {q:"I don't am hungry.", a:["I'm not hungry.","I am not hungry."], why:"Avec *be*, pas de don't."},
+      {q:"We don't know nothing.", a:["We don't know anything.","We know nothing.","We do not know anything."], why:"Une seule négation."}
+    ]},
+    {type:"build", title:"Remets dans l'ordre", instr:"Touche les mots dans le bon ordre.", items:[
+      {tokens:["doesn't","My roommate","cook","every day"], a:["My roommate doesn't cook every day."], fr:"Mon coloc ne cuisine pas tous les jours."},
+      {tokens:["I","anything","don't","understand"], a:["I don't understand anything."], fr:"Je ne comprends rien."},
+      {tokens:["never","She","late","is"], a:["She is never late."], fr:"Elle n'est jamais en retard."},
+      {tokens:["the price","doesn't","VAT","include"], a:["The price doesn't include VAT."], fr:"Le prix n'inclut pas la TVA."}
+    ]},
+    {type:"choice", title:"Une seule négation", instr:"Choisis le mot qui complète la phrase.", items:[
+      {q:"I don't have ___ money.", opts:["none","any","no"], a:"any", why:"Déjà *don't* → *any*."},
+      {q:"She ___ eats meat.", opts:["don't","never","doesn't never"], a:"never", why:"*never* tout seul suffit."},
+      {q:"There's ___ in the fridge.", opts:["anything","not nothing","nothing"], a:"nothing", why:"Pas d'autre négation → *nothing*."},
+      {q:"I don't know ___ here.", opts:["somebody","nobody","anybody"], a:"anybody", why:"Déjà *don't* → *anybody*."},
+      {q:"We have ___ class today.", opts:["any","no","not"], a:"no", why:"Pas d'autre négation → *no* devant le nom."}
+    ]},
+    {type:"fill", title:"Au travail", instr:"Mets à la forme négative, avec des phrases d'entreprise.", items:[
+      {q:"The company ___ a profit this year.", hint:"make", a:["doesn't make","does not make"], why:"The company = it → doesn't make."},
+      {q:"Our clients ___ happy.", hint:"be", a:["aren't","are not"], why:"*happy* est un adjectif → be → aren't."},
+      {q:"The price ___ VAT.", hint:"include", a:["doesn't include","does not include"], why:"The price = it → doesn't."},
+      {q:"We ___ new staff in winter.", hint:"hire", a:["don't hire","do not hire"], why:"we → don't."},
+      {q:"The deadline ___ today.", hint:"be", a:["isn't","is not"], why:"*be* avec it → isn't."}
+    ]},
+    {type:"write", title:"Ce que tu ne fais pas à Győr", instr:"Écris 5 phrases négatives vraies sur ta vie : 2 avec *don't*, 1 avec *doesn't* (sur quelqu'un d'autre), 1 avec *isn't / aren't*, et 1 avec *never*.", ph:"1. I don't…\n2. …\n3. My roommate doesn't…\n4. …\n5. I never…"}
+  ]
+},
+{
+  id:"l4", num:4, title:"Le présent continu", sub:"I work ou I'm working ?",
+  mission:"Aujourd'hui, quand quelqu'un te demande *What are you doing?*, réponds avec une vraie phrase au présent continu. Et dis à quelqu'un 2 choses que tu fais en ce moment de ta vie : *I'm studying finance this semester.*",
+  course:[
+    {t:"h", x:"À quoi ça sert"},
+    {t:"p", x:"Le présent continu décrit ce qui se passe **en ce moment**, ou ce qui est **temporaire** dans ta vie. En français, c'est « être en train de »."},
+    {t:"ex", en:"I'm watching a film.", fr:"Je suis en train de regarder un film."},
+    {t:"ex", en:"She's talking on the phone.", fr:"Elle est au téléphone (là, maintenant)."},
+    {t:"ex", en:"I'm living in Hungary this year.", fr:"Je vis en Hongrie cette année (c'est temporaire)."},
+    {t:"h", x:"La forme : be + verbe-ing"},
+    {t:"formula", parts:[["I","sujet"],["am","am / is / are",1],["working","verbe + ing",1],["now.","complément"]], ex:{en:"I'm working now.", fr:"Je travaille, là."}},
+    {t:"table", head:["","Affirmatif","Négatif","Question"], rows:[
+      ["I","I'==m== work==ing==","I'm not working","==Am== I working?"],
+      ["you / we / they","You'==re== work==ing==","You aren't working","==Are== you working?"],
+      ["he / she / it","He'==s== work==ing==","He isn't working","==Is== he working?"]]},
+    {t:"tip", x:"Ici, pas de *do / does*. Pour la question et la négation, c'est *be* qui fait tout (comme en leçons 2 et 3)."},
+    {t:"h", x:"Présent simple ou continu ?"},
+    {t:"table", head:["Présent simple","Présent continu"], rows:[
+      ["Habitude, toujours vrai","En ce moment, temporaire"],
+      ["I ==work== in a bar on weekends.","I'==m working== right now, call me later."],
+      ["She ==lives== in Paris.","She'==s living== in Győr this year."],
+      ["It ==rains== a lot in October.","Look, it'==s raining==!"]]},
+    {t:"p", x:"Les mots qui annoncent le continu : *now, right now, at the moment, today, this week, this year, currently, Look!, Listen!*"},
+    {t:"tip", label:"Faux ami", x:"*Currently* = actuellement. *Actually* = en fait (leçon 1)."},
+    {t:"h", x:"L'orthographe du -ing"},
+    {t:"table", head:["Le verbe…","Règle","Exemples"], rows:[
+      ["cas général","+ **ing**","work → work==ing==, study → study==ing=="],
+      ["finit par un e muet","on enlève le e","make → mak==ing==, come → com==ing=="],
+      ["court : consonne-voyelle-consonne","on double la consonne","run → ru==nning==, sit → si==tting==, stop → sto==pping=="],
+      ["finit par -ie","ie → **y**","lie → l==ying==, die → d==ying=="]]},
+    {t:"h", x:"Les verbes qui refusent le -ing"},
+    {t:"p", x:"Certains verbes décrivent un **état** (ce qu'on pense, ressent, possède), pas une action. Ils restent au présent simple, même maintenant."},
+    {t:"table", head:["Catégorie","Verbes"], rows:[
+      ["Penser","know, understand, believe, remember, mean, think (= avoir un avis)"],
+      ["Aimer, vouloir","like, love, hate, want, need, prefer"],
+      ["Avoir, être","have (= posséder), own, belong, cost, seem"]]},
+    {t:"trap", bad:"I'm knowing the answer.", good:"I know the answer."},
+    {t:"trap", bad:"I'm wanting a coffee.", good:"I want a coffee."},
+    {t:"tip", label:"Dans les pubs", x:"*I'm lovin' it* casse volontairement la règle pour faire « vivant ». À ne pas copier."},
+    {t:"h", x:"Les autres pièges"},
+    {t:"trap", bad:"I working now.", good:"I'm working now.", note:"Ne pas oublier *am / is / are*."},
+    {t:"trap", bad:"Where you are going?", good:"Where are you going?", note:"Dans la question, *are* passe devant le sujet."},
+    {t:"trap", bad:"I study in my room right now.", good:"I'm studying in my room right now.", note:"*right now* → présent continu."},
+    {t:"h", x:"Bonus : le continu pour un rendez-vous prévu"},
+    {t:"p", x:"On l'utilise aussi pour parler d'un **plan déjà calé** dans le futur proche :"},
+    {t:"ex", en:"I'm meeting Tom tomorrow.", fr:"Je vois Tom demain (c'est prévu)."},
+    {t:"ex", en:"What are you doing tonight?", fr:"Tu fais quoi ce soir ?"},
+    {t:"h", x:"Prononciation"},
+    {t:"p", x:"Le *-ing* se dit /ɪŋ/ : un « ing » nasal, sans faire claquer le g. Dans les films, il devient souvent *-in'* : *goin', doin', nothin'* (tu le verras dans Ciné 1)."},
+    {t:"pron", items:[["I'm working","/aɪm ˈwɜːkɪŋ/","aïm WEUR-king",""],["She's going","/ʃiːz ˈɡəʊɪŋ/","chiiz GÔ-ing",""],["What are you doing?","/ˈwɒtə jə ˈduːɪŋ/","WO-teu-yeu DOU-ing","« what are » se colle"]]}
+  ],
+  vocab:[
+    {en:"right now", fr:"là, maintenant", ipa:"/raɪt ˈnaʊ/", say:"raït NAO", ex:"I'm busy right now."},
+    {en:"at the moment", fr:"en ce moment", ipa:"/ət ðə ˈməʊmənt/", say:"at the MÔ-meunt", ex:"She's working at the moment."},
+    {en:"currently", fr:"actuellement", ipa:"/ˈkʌrəntli/", say:"KEU-reunt-li", ex:"I'm currently living in Győr."},
+    {en:"to look for", fr:"chercher", ipa:"/lʊk fɔː/", say:"LOUK for", ex:"I'm looking for my keys."},
+    {en:"to get ready", fr:"se préparer", ipa:"/ɡet ˈredi/", say:"guèt RÈ-di", ex:"Wait, I'm getting ready!"},
+    {en:"to hang on", fr:"patienter, attendre une seconde", ipa:"/hæŋ ˈɒn/", say:"hèng ONN", ex:"Hang on, I'm coming!"},
+    {en:"to chill", fr:"se détendre, glander (familier)", ipa:"/tʃɪl/", say:"TCHIL", ex:"— What are you doing? — Just chilling."},
+    {en:"to text", fr:"envoyer un message", ipa:"/tekst/", say:"TÈKST", ex:"I'm texting my girlfriend."},
+    {en:"a meeting", fr:"une réunion", ipa:"/ˈmiːtɪŋ/", say:"MII-ting", ex:"The manager is in a meeting.", biz:true},
+    {en:"sales", fr:"les ventes", ipa:"/seɪlz/", say:"SÉÏLZ", ex:"Sales are growing this year.", biz:true},
+    {en:"to negotiate", fr:"négocier", ipa:"/nɪˈɡəʊʃieɪt/", say:"ni-GÔ-chi-éït", ex:"We're negotiating the price.", biz:true},
+    {en:"a supplier", fr:"un fournisseur", ipa:"/səˈplaɪə/", say:"seu-PLAÏ-eu", ex:"Our supplier is raising its prices.", biz:true}
+  ],
+  sets:[
+    {type:"fill", title:"Conjugue au présent continu", instr:"Écris *am / is / are* + le verbe en -ing. Exemple : *am looking*.", items:[
+      {q:"I ___ for my keys.", hint:"look", a:["am looking"], why:"I → am + looking."},
+      {q:"She ___ on the phone.", hint:"talk", a:["is talking"], why:"she → is + talking."},
+      {q:"We ___ for the exam this week.", hint:"study", a:["are studying"], why:"we → are. *study* garde son y."},
+      {q:"Look! It ___!", hint:"snow", a:["is snowing"], why:"*Look!* → c'est en train de se passer."},
+      {q:"They ___ a film right now.", hint:"watch", a:["are watching"], why:"they → are + watching."},
+      {q:"He ___ dinner at the moment.", hint:"make", a:["is making"], why:"e muet : make → **making**."},
+      {q:"I ___ in Győr this year.", hint:"live", a:["am living"], why:"Temporaire (cette année) → continu. live → **living**."},
+      {q:"Hang on, the bus ___!", hint:"come", a:["is coming"], why:"come → **coming**."}
+    ]},
+    {type:"choice", title:"Simple ou continu ?", instr:"Choisis la bonne forme.", items:[
+      {q:"I usually ___ at 7.", opts:["am waking up","wake up"], a:"wake up", why:"*usually* = habitude → présent simple."},
+      {q:"Shh! The baby ___.", opts:["is sleeping","sleeps"], a:"is sleeping", why:"*Shh!* → en ce moment."},
+      {q:"She ___ in a bank. It's her job.", opts:["is working","works"], a:"works", why:"Son métier = permanent → présent simple."},
+      {q:"I can't talk, I ___.", opts:["am driving","drive"], a:"am driving", why:"En ce moment même → continu."},
+      {q:"I ___ what you mean.", opts:["am understanding","understand"], a:"understand", why:"*understand* est un verbe d'état : jamais de -ing."},
+      {q:"Prices ___ every year.", opts:["are going up","go up"], a:"go up", why:"*every year* = habitude → présent simple."},
+      {q:"Listen! Someone ___ the piano.", opts:["is playing","plays"], a:"is playing", why:"*Listen!* → en ce moment."},
+      {q:"He ___ a new car.", opts:["is having","has"], a:"has", why:"*have* = posséder → verbe d'état, pas de -ing."}
+    ]},
+    {type:"fix", title:"Corrige l'erreur", instr:"Chaque phrase contient une erreur. Réécris-la correctement.", ph:"Écris la phrase correcte", items:[
+      {q:"I working now.", a:["I'm working now.","I am working now."], why:"Il manque *am*."},
+      {q:"Where you are going?", a:["Where are you going?"], why:"Dans la question, *are* passe devant *you*."},
+      {q:"She's knowing the answer.", a:["She knows the answer."], why:"*know* est un verbe d'état → présent simple."},
+      {q:"They're runing in the park.", a:["They're running in the park.","They are running in the park."], why:"run → ru**nn**ing (on double)."},
+      {q:"I'm wanting a coffee.", a:["I want a coffee.","I'd like a coffee.","I would like a coffee."], why:"*want* est un verbe d'état."}
+    ]},
+    {type:"build", title:"Remets dans l'ordre", instr:"Touche les mots dans le bon ordre.", items:[
+      {tokens:["are","doing","What","you","tonight?"], a:["What are you doing tonight?"], fr:"Tu fais quoi ce soir ?"},
+      {tokens:["isn't","She","today","working"], a:["She isn't working today."], fr:"Elle ne travaille pas aujourd'hui."},
+      {tokens:["Is","raining?","it","still"], a:["Is it still raining?"], fr:"Il pleut encore ?"},
+      {tokens:["looking for","We","a new flat","are"], a:["We are looking for a new flat."], fr:"On cherche un nouvel appart."}
+    ]},
+    {type:"fill", title:"Au travail", instr:"Conjugue au présent continu, avec des phrases d'entreprise.", items:[
+      {q:"The manager ___ a client right now.", hint:"meet", a:["is meeting"], why:"*right now* → is meeting."},
+      {q:"Sales ___ this year.", hint:"grow", a:["are growing"], why:"Sales = they → are growing."},
+      {q:"We ___ the price with the supplier.", hint:"negotiate", a:["are negotiating"], why:"e muet : negotiate → negotia**ting**."},
+      {q:"Our costs ___ at the moment.", hint:"rise", a:["are rising"], why:"rise → **rising**."},
+      {q:"She ___ the budget today.", hint:"check", a:["is checking"], why:"she → is checking."}
+    ]},
+    {type:"write", title:"Qu'est-ce qui se passe en ce moment ?", instr:"Écris 5 phrases : 2 sur ce que toi ou les gens autour de toi faites **là maintenant**, 2 sur ce que tu fais **en ce moment de ta vie** (ce semestre), et 1 question au présent continu.", ph:"1. Right now, I'm…\n2. My roommate is…\n3. This semester, I'm…\n4. …\n5. What are you…?"}
+  ]
+},
+{
+  id:"c1", num:101, track:"cine", title:"L'anglais parlé des films", sub:"gonna, wanna, gotta et les mots collés",
+  mission:"Regarde 10 minutes d'une série avec les sous-titres **en anglais**. Note 3 formes orales que tu entends (*gonna, wanna, dunno…*) et réécris chaque phrase en entier.",
+  course:[
+    {t:"h", x:"Pourquoi tu ne comprends pas les films"},
+    {t:"p", x:"Ce n'est pas seulement le vocabulaire. À l'oral, les natifs **collent et raccourcissent** les mots : *I am going to* devient *I'm gonna*, *What are you* devient *Whatcha*. Une fois que tu connais ces formes, tu comprends d'un coup beaucoup plus."},
+    {t:"tip", label:"La bonne méthode", x:"Regarde avec les sous-titres **en anglais**, pas en français : tu relies le son au mot écrit. La méthode complète est sur l'accueil de l'appli."},
+    {t:"h", x:"Les 3 stars : gonna, wanna, gotta"},
+    {t:"table", head:["À l'oral","En entier","Sens","Exemple"], rows:[
+      ["**gonna**","going to","aller (futur proche)","I'm ==gonna== call you."],
+      ["**wanna**","want to / want a","vouloir","I ==wanna== go home."],
+      ["**gotta**","have got to / got a","devoir, falloir","I ==gotta== go."]]},
+    {t:"ex", en:"I'm gonna be late.", fr:"Je vais être en retard."},
+    {t:"ex", en:"You wanna come with us?", fr:"Tu veux venir avec nous ?"},
+    {t:"ex", en:"Wanna beer?", fr:"Tu veux une bière ?"},
+    {t:"ex", en:"We gotta talk.", fr:"Il faut qu'on parle."},
+    {t:"tip", label:"Attention", x:"*Gonna* remplace seulement *going to* **+ un verbe**. *I'm going to Budapest* (= je vais à Budapest, un lieu) ne devient **pas** *I'm gonna Budapest*."},
+    {t:"h", x:"Les autres mots collés"},
+    {t:"table", head:["À l'oral","En entier","Sens"], rows:[
+      ["**dunno**","don't know","je sais pas"],
+      ["**lemme**","let me","laisse-moi"],
+      ["**gimme**","give me","donne-moi"],
+      ["**kinda**","kind of","un peu, genre"],
+      ["**sorta**","sort of","plus ou moins"],
+      ["**outta**","out of","hors de"],
+      ["**lotta**","a lot of","beaucoup de"],
+      ["**ya**","you","tu, toi"],
+      ["**'cause** / **cuz**","because","parce que"],
+      ["**gotcha**","got you","compris ! · je t'ai eu !"],
+      ["**whatcha**","what are you","qu'est-ce que tu…"],
+      ["**didja**","did you","est-ce que tu as…"],
+      ["**y'know**","you know","tu vois"],
+      ["**c'mon**","come on","allez !"]]},
+    {t:"ex", en:"Lemme see.", fr:"Fais voir."},
+    {t:"ex", en:"Gimme a sec.", fr:"Donne-moi une seconde."},
+    {t:"ex", en:"I'm kinda tired.", fr:"Je suis un peu fatigué."},
+    {t:"ex", en:"Whatcha doing?", fr:"Tu fais quoi ?"},
+    {t:"ex", en:"Get outta here!", fr:"Dégage ! · Sans blague !"},
+    {t:"h", x:"Les contractions à reconnaître"},
+    {t:"p", x:"Certaines contractions ont **deux sens** : c'est la suite de la phrase qui décide."},
+    {t:"table", head:["Contraction","Peut vouloir dire","Exemple"], rows:[
+      ["**'s**","is · has","He's tired (is) · He's got a car (has)"],
+      ["**'d**","would · had","I'd like a coffee (would)"],
+      ["**'ll**","will","I'll call you."],
+      ["**won't**","will not","I won't tell."],
+      ["**can't**","cannot","I can't swim."],
+      ["**ain't**","am not, isn't, aren't (argot)","It ain't easy. = It isn't easy."],
+      ["**y'all**","you all (sud des États-Unis)","Y'all ready?"]]},
+    {t:"tip", x:"*Ain't* et *y'all* sont partout dans les films et les chansons, mais ne les utilise ni à l'écrit ni en cours."},
+    {t:"h", x:"Le -ing qui perd son g"},
+    {t:"p", x:"Dans les films, *-ing* se prononce souvent *-in'* : *goin', nothin', somethin', doin'*."},
+    {t:"ex", en:"Nothin' to worry about.", fr:"Rien d'inquiétant."},
+    {t:"h", x:"Les pièges"},
+    {t:"trap", bad:"I'm gonna to call you.", good:"I'm gonna call you.", note:"*gonna* contient déjà le *to*."},
+    {t:"trap", bad:"I wanna you to come.", good:"I want you to come.", note:"Pas de *wanna* quand quelqu'un se trouve entre *want* et *to*."},
+    {t:"trap", bad:"I gonna call you.", good:"I'm gonna call you.", note:"On garde *am / is / are* devant *gonna*."},
+    {t:"tip", label:"Quand les utiliser", x:"À l'oral avec des amis et par message : oui. Dans un mail, un devoir ou un entretien : non, écris la forme complète."},
+    {t:"h", x:"Écoute-les"},
+    {t:"pron", items:[["gonna","/ˈɡɒnə/","GO-neu",""],["wanna","/ˈwɒnə/","WO-neu",""],["gotta","/ˈɡɒtə/","GO-teu","en américain, le t sonne presque comme un d"],["dunno","/dəˈnəʊ/","deu-NÔ",""],["whatcha","/ˈwɒtʃə/","WO-tcheu",""]]}
+  ],
+  vocab:[
+    {en:"No way!", fr:"Pas possible ! · Hors de question !", ipa:"/nəʊ ˈweɪ/", say:"nô WÉÏ", ex:"No way! You passed the exam?"},
+    {en:"I'm in.", fr:"Je suis partant.", ipa:"/aɪm ˈɪn/", say:"aïm INN", ex:"A party tonight? I'm in."},
+    {en:"My bad.", fr:"Ma faute, désolé (familier)", ipa:"/maɪ ˈbæd/", say:"maï BÈD", ex:"Oh, my bad, I took your seat."},
+    {en:"What's up?", fr:"Quoi de neuf ? · Ça va ?", ipa:"/wɒts ˈʌp/", say:"wot-SEUP", ex:"Hey man, what's up?"},
+    {en:"Come on!", fr:"Allez ! · Arrête !", ipa:"/kʌm ˈɒn/", say:"keu-MONN", ex:"Come on, we're gonna be late!"},
+    {en:"I'm good.", fr:"Ça va · Non merci (selon le contexte)", ipa:"/aɪm ˈɡʊd/", say:"aïm GOUD", ex:"— More coffee? — I'm good, thanks."},
+    {en:"Fair enough.", fr:"C'est juste, d'accord", ipa:"/ˌfeər ɪˈnʌf/", say:"fèr i-NEUF", ex:"You're tired? Fair enough, we stay home."},
+    {en:"Seriously?", fr:"Sérieux ?", ipa:"/ˈsɪəriəsli/", say:"SI-ri-eus-li", ex:"Seriously? You don't like pizza?"},
+    {en:"to figure out", fr:"comprendre, trouver la solution", ipa:"/ˈfɪɡər aʊt/", say:"FI-gueu-raout", ex:"Don't worry, I'm gonna figure it out."},
+    {en:"to be broke", fr:"être fauché", ipa:"/brəʊk/", say:"BRÔK", ex:"I can't come, I'm broke."},
+    {en:"a deal", fr:"une affaire, un accord", ipa:"/diːl/", say:"DIIL", ex:"It's a deal! · That's a good deal.", biz:true},
+    {en:"to make money", fr:"gagner de l'argent", ipa:"/meɪk ˈmʌni/", say:"méïk MEU-ni", ex:"He's gonna make a lotta money.", biz:true}
+  ],
+  sets:[
+    {type:"choice", title:"Ça veut dire quoi ?", instr:"Écoute la réplique, puis choisis la phrase complète qui veut dire la même chose.", items:[
+      {q:"*I dunno.*", say:"I dunno.", opts:["I do now.","I don't know.","I'm done."], a:"I don't know.", why:"dunno = don't know."},
+      {q:"*Gimme that.*", say:"Gimme that.", opts:["Get me that.","Let me that.","Give me that."], a:"Give me that.", why:"gimme = give me."},
+      {q:"*Lemme help you.*", say:"Lemme help you.", opts:["Leave me help you.","Give me help you.","Let me help you."], a:"Let me help you.", why:"lemme = let me."},
+      {q:"*I'm kinda busy.*", say:"I'm kinda busy.", opts:["I'm kind of busy.","I'm not busy.","I'm very busy."], a:"I'm kind of busy.", why:"kinda = kind of = un peu."},
+      {q:"*Whatcha doing?*", say:"Whatcha doing?", opts:["What did you do?","Where are you going?","What are you doing?"], a:"What are you doing?", why:"whatcha = what are you."},
+      {q:"*We gotta go.*", say:"We gotta go.", opts:["We want to go.","We have to go.","We are going."], a:"We have to go.", why:"gotta = (have) got to = devoir."},
+      {q:"*Wanna coffee?*", say:"Wanna coffee?", opts:["Do you want to coffee?","Did you have coffee?","Do you want a coffee?"], a:"Do you want a coffee?", why:"Ici, wanna = want **a**."},
+      {q:"*It ain't easy.*", say:"It ain't easy.", opts:["It was easy.","It isn't easy.","It is easy."], a:"It isn't easy.", why:"ain't = isn't (argot)."}
+    ]},
+    {type:"fill", title:"Écris la forme complète", instr:"Remplace le mot oral entre parenthèses par l'anglais correct.", items:[
+      {q:"I'm ___ call you tonight.", hint:"gonna", a:["going to"], why:"gonna = going to."},
+      {q:"I ___ go home.", hint:"wanna", a:["want to"], why:"wanna = want to."},
+      {q:"I've ___ finish this.", hint:"gotta", a:["got to"], why:"I've gotta = I've got to."},
+      {q:"I ___ what he means.", hint:"dunno", a:["don't know","do not know"], why:"dunno = don't know."},
+      {q:"___ think about it.", hint:"lemme", a:["let me"], why:"lemme = let me."},
+      {q:"Get ___ here!", hint:"outta", a:["out of"], why:"outta = out of."},
+      {q:"I'm tired ___ I work a lot.", hint:"'cause", a:["because"], why:"'cause = because."},
+      {q:"She's ___ shy.", hint:"kinda", a:["kind of"], why:"kinda = kind of."}
+    ]},
+    {type:"fix", title:"Corrige l'erreur", instr:"Chaque phrase contient une erreur. Réécris-la correctement.", ph:"Écris la phrase correcte", items:[
+      {q:"I'm gonna to call you.", a:["I'm gonna call you.","I'm going to call you.","I am going to call you.","I am gonna call you."], why:"*gonna* contient déjà le *to*."},
+      {q:"I wanna you to come.", a:["I want you to come."], why:"Quelqu'un entre want et to → pas de wanna."},
+      {q:"He gonna be late.", a:["He's gonna be late.","He's going to be late.","He is going to be late.","He is gonna be late."], why:"Il manque *is* : He's gonna."},
+      {q:"I'm gonna Budapest tomorrow.", a:["I'm going to Budapest tomorrow.","I am going to Budapest tomorrow."], why:"Un lieu, pas un verbe → *going to*, jamais gonna."}
+    ]},
+    {type:"choice", title:"'s et 'd : quel mot se cache ?", instr:"Dans chaque phrase, que veut dire la contraction ?", opts:["is","has","would"], items:[
+      {q:"He's tired.", a:"is", why:"He is tired."},
+      {q:"She's got two brothers.", a:"has", why:"She has got two brothers."},
+      {q:"I'd like a beer.", a:"would", why:"I would like = je voudrais."},
+      {q:"It's raining.", a:"is", why:"It is raining (présent continu)."},
+      {q:"I'd love to come.", a:"would", why:"I would love to come."},
+      {q:"He's got a new car.", a:"has", why:"*got* juste après → has."}
+    ]},
+    {type:"build", title:"Remets la réplique dans l'ordre", instr:"Touche les mots dans le bon ordre, comme dans un film.", items:[
+      {tokens:["gonna","I'm","be late"], a:["I'm gonna be late."], fr:"Je vais être en retard."},
+      {tokens:["wanna","You","come","with us?"], a:["You wanna come with us?"], fr:"Tu veux venir avec nous ?"},
+      {tokens:["gotta","We","talk"], a:["We gotta talk."], fr:"Il faut qu'on parle."},
+      {tokens:["doing","Whatcha","tonight?"], a:["Whatcha doing tonight?"], fr:"Tu fais quoi ce soir ?"}
+    ]},
+    {type:"write", title:"Ton dialogue de série", instr:"Écris un petit dialogue (4 à 6 répliques) entre deux amis qui organisent une soirée. Utilise au moins 4 formes orales (*gonna, wanna, gotta, dunno, lemme, kinda…*) et 2 expressions du vocabulaire.", ph:"A: Hey, whatcha doing tonight?\nB: …"}
+  ]
+},
+{
+  id:"c2", num:102, track:"cine", title:"Les mots qui se ressemblent", sub:"though, through, thought… et les paires piégeuses",
+  mission:"Cette semaine, place *though* en fin de phrase au moins 2 fois à l'oral (*It's expensive. I like it, though.*) et repère dans une série un mot de cette leçon.",
+  course:[
+    {t:"h", x:"Pourquoi c'est important"},
+    {t:"p", x:"Ces mots se ressemblent à l'écrit, mais **pas à l'oral**. Si tu connais leur son, tu les reconnais dans un film sans traduire."},
+    {t:"tip", label:"Les deux th", x:"**th doux** : langue entre les dents, ça vibre, proche d'un z (*though, although, the*). **th dur** : langue entre les dents, on souffle, proche d'un s (*thought, through, think*)."},
+    {t:"h", x:"1. La famille « bien que, pourtant »"},
+    {t:"table", head:["Mot","Sens","Où dans la phrase"], rows:[
+      ["**although**","bien que","au début, un peu formel"],
+      ["**though**","bien que · pourtant, quand même","au début, ou **à la fin** de la phrase (oral)"],
+      ["**even though**","même si, alors que","plus fort que although"]]},
+    {t:"ex", en:"Although it was raining, we went out.", fr:"Même s'il pleuvait, on est sortis."},
+    {t:"ex", en:"It's expensive. I like it, though.", fr:"C'est cher. Je l'aime bien quand même."},
+    {t:"ex", en:"Even though I studied, I failed.", fr:"Alors que j'avais révisé, j'ai raté."},
+    {t:"p", x:"En éco, on l'utilise pour nuancer :"},
+    {t:"ex", en:"Although sales are growing, profit is falling.", fr:"Bien que les ventes augmentent, le bénéfice baisse."},
+    {t:"h", x:"2. Les pièges du th dur"},
+    {t:"table", head:["Mot","Se dit","Sens"], rows:[
+      ["**thought**","« sôt »","pensée · passé de *think*"],
+      ["**through**","« srou »","à travers, par · fini"],
+      ["**threw**","« srou » (pareil !)","passé de *throw* (lancer)"],
+      ["**throughout**","« srou-AOUT »","tout au long de, partout dans"],
+      ["**thorough**","« SA-reu »","minutieux, approfondi"]]},
+    {t:"ex", en:"I thought you were coming.", fr:"Je pensais que tu venais."},
+    {t:"ex", en:"We drove through the city.", fr:"On a traversé la ville en voiture."},
+    {t:"ex", en:"He threw the ball.", fr:"Il a lancé la balle."},
+    {t:"ex", en:"It rains throughout the year.", fr:"Il pleut toute l'année."},
+    {t:"ex", en:"We need a thorough analysis.", fr:"Il nous faut une analyse approfondie."},
+    {t:"h", x:"3. Sans th"},
+    {t:"table", head:["Mot","Se dit","Sens"], rows:[
+      ["**tough**","« taf »","dur, difficile, coriace"],
+      ["**trough**","« trof »","creux · en finance : point bas d'un cycle (le contraire de *peak*)"]]},
+    {t:"ex", en:"It's a tough exam.", fr:"C'est un exam difficile."},
+    {t:"ex", en:"The market hit a trough in March.", fr:"Le marché a touché un point bas en mars."},
+    {t:"tip", label:"Les -ough", x:"Aucune règle : *rough* (« raf »), *enough* (« i-NAF »), *cough* (« kof »), *dough* (« dô »), *bought* (« bôt »). Apprends-les un par un avec le haut-parleur."},
+    {t:"pron", items:[["though","/ðəʊ/","zô","th doux"],["thought","/θɔːt/","sôt","th dur"],["through","/θruː/","srou","th dur"],["thorough","/ˈθʌrə/","SA-reu","th dur"],["tough","/tʌf/","taf",""],["enough","/ɪˈnʌf/","i-NAF",""]]},
+    {t:"h", x:"4. Les paires qui piègent les Français"},
+    {t:"table", head:["Paire","Différence","Exemple"], rows:[
+      ["**wait** / **hold**","*wait* = attendre · *hold* = tenir, garder (*Hold on!* = attends !)","Wait for me! · Hold my bag."],
+      ["**then** / **than**","*then* = ensuite, alors · *than* = que (comparaison)","Then we left. · Bigger than Győr."],
+      ["**lose** / **loose**","*lose* (« louz ») = perdre · *loose* (« louss ») = lâche, ample","I always lose my keys. · Loose jeans."],
+      ["**quite** / **quiet**","*quite* (« kouaït ») = assez · *quiet* (« KOUAÏ-eut ») = calme","Quite good. · Be quiet!"],
+      ["**rise** / **raise**","*rise* = monter tout seul · *raise* = augmenter quelque chose","Prices rise. · They raise prices."],
+      ["**borrow** / **lend**","*borrow* = emprunter · *lend* = prêter","Can I borrow your pen? · Can you lend me 10 euros?"],
+      ["**bored** / **boring**","*bored* = qui s'ennuie · *boring* = ennuyeux","I'm bored. · The class is boring."],
+      ["**live** / **live**","verbe « liv » = vivre · adjectif « laïv » = en direct","I live here. · A live concert."]]},
+    {t:"trap", bad:"I'm boring.", good:"I'm bored.", note:"*I'm boring* veut dire « je suis ennuyeux »."},
+    {t:"trap", bad:"He is more tall then me.", good:"He is taller than me.", note:"Comparaison → *than*. (Les comparatifs arrivent en leçon 13.)"},
+    {t:"trap", bad:"Can you borrow me your pen?", good:"Can you lend me your pen?", note:"On *prête* (lend) à quelqu'un, on *emprunte* (borrow) à quelqu'un."}
+  ],
+  vocab:[
+    {en:"although", fr:"bien que", ipa:"/ɔːlˈðəʊ/", say:"ol-ZÔ (th doux)", ex:"Although it's cold, I'm going out."},
+    {en:"though", fr:"pourtant, quand même (en fin de phrase)", ipa:"/ðəʊ/", say:"ZÔ (th doux)", ex:"It's hard. I like it, though."},
+    {en:"thought", fr:"une pensée · j'ai pensé", ipa:"/θɔːt/", say:"SÔT (th dur)", ex:"I thought it was free."},
+    {en:"through", fr:"à travers, par", ipa:"/θruː/", say:"SROU (th dur)", ex:"Go through the door."},
+    {en:"thorough", fr:"minutieux, approfondi", ipa:"/ˈθʌrə/", say:"SA-reu", ex:"She's very thorough in her work."},
+    {en:"tough", fr:"dur, difficile", ipa:"/tʌf/", say:"TAF", ex:"It's a tough week."},
+    {en:"quiet", fr:"calme, silencieux", ipa:"/ˈkwaɪət/", say:"KOUAÏ-eut", ex:"The library is quiet."},
+    {en:"to borrow", fr:"emprunter", ipa:"/ˈbɒrəʊ/", say:"BO-rô", ex:"Can I borrow your charger?"},
+    {en:"to lend", fr:"prêter", ipa:"/lend/", say:"LÈND", ex:"Can you lend me your charger?"},
+    {en:"a trough", fr:"un creux, un point bas", ipa:"/trɒf/", say:"TROF", ex:"Buy at the trough, sell at the peak.", biz:true},
+    {en:"a peak", fr:"un pic, un point haut", ipa:"/piːk/", say:"PIIK", ex:"Sales reach a peak in December.", biz:true},
+    {en:"to raise", fr:"augmenter (quelque chose), lever", ipa:"/reɪz/", say:"RÉÏZ", ex:"The bank is raising interest rates.", biz:true}
+  ],
+  sets:[
+    {type:"choice", title:"Le bon mot", instr:"Choisis le mot qui complète la phrase.", items:[
+      {q:"___ it's expensive, I'm gonna buy it.", opts:["Thought","Although","Through"], a:"Although", why:"bien que → Although."},
+      {q:"I like this city. It's cold, ___.", opts:["although","though","through"], a:"though", why:"En fin de phrase, seul *though* marche."},
+      {q:"I ___ you were French.", opts:["thought","though","through"], a:"thought", why:"passé de *think* → thought."},
+      {q:"We walked ___ the park.", opts:["through","thorough","threw"], a:"through", why:"à travers → through."},
+      {q:"He ___ his phone on the bed.", opts:["through","thought","threw"], a:"threw", why:"passé de *throw* (lancer) → threw."},
+      {q:"It's a ___ exam, I need to study.", opts:["tough","trough","though"], a:"tough", why:"difficile → tough."},
+      {q:"The report is very ___: 50 pages of details.", opts:["through","tough","thorough"], a:"thorough", why:"approfondi → thorough."},
+      {q:"It rains ___ the year.", opts:["although","throughout","thorough"], a:"throughout", why:"tout au long de → throughout."},
+      {q:"The price hit a ___ in March, then went up.", opts:["through","tough","trough"], a:"trough", why:"point bas → trough."}
+    ]},
+    {type:"choice", title:"Écoute et reconnais", instr:"Touche le haut-parleur, puis choisis le mot que tu entends.", opts:["though","thought","through","tough","thorough","trough"], items:[
+      {q:"Mot 1", say:"thought", a:"thought", why:"« sôt », th dur."},
+      {q:"Mot 2", say:"tough", a:"tough", why:"« taf »."},
+      {q:"Mot 3", say:"though", a:"though", why:"« zô », th doux."},
+      {q:"Mot 4", say:"through", a:"through", why:"« srou », th dur."},
+      {q:"Mot 5", say:"thorough", a:"thorough", why:"« SA-reu »."},
+      {q:"Mot 6", say:"trough", a:"trough", why:"« trof »."}
+    ]},
+    {type:"choice", title:"Les paires piégeuses", instr:"Choisis le bon mot.", items:[
+      {q:"Can you ___ me 10 euros?", opts:["lend","borrow"], a:"lend", why:"prêter → lend."},
+      {q:"Can I ___ your pen?", opts:["lend","borrow"], a:"borrow", why:"emprunter → borrow."},
+      {q:"This film is so ___.", opts:["bored","boring"], a:"boring", why:"Le film est ennuyeux → boring."},
+      {q:"Please be ___, I'm working.", opts:["quiet","quite"], a:"quiet", why:"calme → quiet."},
+      {q:"The exam was ___ easy.", opts:["quiet","quite"], a:"quite", why:"assez → quite."},
+      {q:"Don't ___ your keys!", opts:["lose","loose"], a:"lose", why:"perdre → lose."},
+      {q:"Hungary is smaller ___ France.", opts:["than","then"], a:"than", why:"comparaison → than."},
+      {q:"___ for me, I'm coming!", opts:["Hold","Wait"], a:"Wait", why:"attendre → wait (*Wait for me*)."},
+      {q:"Can you ___ my coffee for a second?", opts:["hold","wait"], a:"hold", why:"tenir → hold."}
+    ]},
+    {type:"choice", title:"Au travail : rise ou raise ?", instr:"*rise* : ça monte tout seul. *raise* : quelqu'un fait monter quelque chose.", items:[
+      {q:"Prices ___ every year.", opts:["raise","rise"], a:"rise", why:"Les prix montent tout seuls → rise."},
+      {q:"The company ___ its prices in January.", opts:["raises","rises"], a:"raises", why:"L'entreprise augmente ses prix → raises."},
+      {q:"Costs are ___.", opts:["rising","raising"], a:"rising", why:"Ça monte tout seul → rising."},
+      {q:"The central bank is ___ interest rates.", opts:["rising","raising"], a:"raising", why:"La banque augmente les taux → raising."},
+      {q:"Can I ___ a question?", opts:["rise","raise"], a:"raise", why:"soulever une question → raise."}
+    ]},
+    {type:"fix", title:"Corrige l'erreur", instr:"Chaque phrase contient une erreur. Réécris-la correctement.", ph:"Écris la phrase correcte", items:[
+      {q:"I'm boring, let's go out.", a:["I'm bored, let's go out.","I am bored, let's go out."], why:"Je m'ennuie → bored."},
+      {q:"Can you borrow me your charger?", a:["Can you lend me your charger?"], why:"prêter → lend."},
+      {q:"I though you were at home.", a:["I thought you were at home."], why:"J'ai pensé → thought."},
+      {q:"We went trough the forest.", a:["We went through the forest."], why:"à travers → through."},
+      {q:"It's cold. I like it, although.", a:["It's cold. I like it, though.","It is cold. I like it, though."], why:"En fin de phrase → though."}
+    ]},
+    {type:"write", title:"Utilise-les", instr:"Écris 5 phrases sur ta vie avec : *although*, *though* en fin de phrase, *thought*, *through* et *tough*.", ph:"1. Although…\n2. …, though.\n3. I thought…\n4. …through…\n5. …tough…"}
+  ]
 }
 ];
 
@@ -521,6 +977,10 @@ function today(){ return dstr(new Date()); }
 function addDays(s,n){ const p=s.split("-").map(Number); const d=new Date(p[0],p[1]-1,p[2]); d.setDate(d.getDate()+n); return dstr(d); }
 function byId(id){ return LESSONS.find(l => l.id === id); }
 function wid(L,i){ return L.id+"-"+i; }
+function isCine(L){ return L.track === "cine"; }
+function lab(L){ return isCine(L) ? "Ciné "+(L.num-100) : "Leçon "+L.num; }
+function labNext(L){ return isCine(L) ? "le module Ciné "+(L.num-99) : "la leçon "+(L.num+1); }
+function isPassed(L){ return !!(state.lessons[L.id] && state.lessons[L.id].passed); }
 const INTERVALS = [0,1,3,7,14,30];
 
 /* ------------------------------------------------------------------ */
@@ -627,7 +1087,7 @@ function appbar(){
     left = '<button class="iconbtn" data-act="home" aria-label="Retour à l\'accueil">'+ICON_BACK+'</button>';
     if (view.name === "lesson"){
       const L = byId(view.id);
-      title = '<span class="bar-t">Leçon '+L.num+' · '+esc(L.title)+'</span>';
+      title = '<span class="bar-t">'+lab(L)+' · '+esc(L.title)+'</span>';
       const t = view.tab || "cours";
       const tb = (k,label) => '<button class="tab" role="tab" data-act="tab" data-tab="'+k+'" aria-selected="'+(t===k)+'">'+label+'</button>';
       tabs = '<div class="wrap"><div class="tabs" role="tablist">'+tb("cours","Cours")+tb("mots","Mots")+tb("ex","Exercices")+'</div></div>';
@@ -657,7 +1117,8 @@ function dueList(){
 }
 
 function homeView(){
-  const cur = LESSONS.find(L => !(state.lessons[L.id] && state.lessons[L.id].passed));
+  const cur = LESSONS.find(L => !isCine(L) && !isPassed(L));
+  const curC = LESSONS.find(L => isCine(L) && !isPassed(L));
   const mastered = Object.values(state.vocab).filter(v => v.box >= 3).length;
   const passed = LESSONS.filter(L => state.lessons[L.id] && state.lessons[L.id].passed).length;
   const due = dueList().length;
@@ -667,11 +1128,12 @@ function homeView(){
   if (cur){
     const p = state.lessons[cur.id];
     const line = p && p.attempts ? "Meilleur score : "+p.best+" %. Il faut 80 % pour valider." : "Pas encore commencée. Lis le cours, apprends les mots, puis fais les exercices.";
-    todayCard = '<section class="today"><p class="eyebrow">À faire maintenant</p><h2>Leçon '+cur.num+' · '+esc(cur.title)+'</h2><p class="muted">'+esc(line)+'</p><button class="btn" data-act="open" data-l="'+cur.id+'">Ouvrir la leçon '+cur.num+'</button><p class="muted"><b>Mission du jour :</b> '+fmt(cur.mission)+'</p></section>';
+    todayCard = '<section class="today"><p class="eyebrow">À faire maintenant</p><h2>'+lab(cur)+' · '+esc(cur.title)+'</h2><p class="muted">'+esc(line)+'</p><button class="btn" data-act="open" data-l="'+cur.id+'">Ouvrir la '+lab(cur).toLowerCase()+'</button><p class="muted"><b>Mission du jour :</b> '+fmt(cur.mission)+'</p></section>';
   } else {
-    todayCard = '<section class="today"><p class="eyebrow">Bravo</p><h2>Toutes les leçons disponibles sont validées</h2><p class="muted">Demande la leçon '+(LESSONS.length+1)+' à Claude dans le chat. Il la prépare d\'après tes résultats, puis l\'ajoute ici.</p></section>';
+    todayCard = '<section class="today"><p class="eyebrow">Bravo</p><h2>Toutes les leçons disponibles sont validées</h2><p class="muted">Demande la leçon '+(Math.max.apply(null, LESSONS.filter(L => !isCine(L)).map(L => L.num))+1)+' à Claude dans le chat. Il la prépare d\'après tes résultats, puis l\'ajoute ici.</p></section>';
   }
 
+  const cineCard = curC ? '<section class="today cine"><p class="eyebrow">En parallèle · Anglais des films</p><h2>'+lab(curC)+' · '+esc(curC.title)+'</h2><p class="muted">'+esc(curC.sub)+'</p><button class="btn ghost" data-act="open" data-l="'+curC.id+'">Ouvrir '+lab(curC)+'</button></section>' : '';
   const revBtn = '<button class="revbtn" data-act="review"><span><b>Réviser mes mots</b><span class="s">'+(pool ? (due ? due+" mot"+(due>1?"s":"")+" à revoir aujourd'hui" : "Rien à revoir aujourd'hui") : "Ouvre une leçon pour débloquer ses mots")+'</span></span><span class="count'+(due?"":" zero")+'">'+due+'</span></button>';
 
   const plan = PHASES.map(ph => {
@@ -680,20 +1142,22 @@ function homeView(){
       if (L){
         const s = lessonStatus(L);
         const isCur = cur && cur.id === L.id;
-        return '<button class="lrow '+s.cls+(isCur?" cur":"")+'" data-act="open" data-l="'+L.id+'"><span class="num">'+n+'</span><span class="lt"><b>'+esc(L.title)+'</b><span>'+esc(L.sub)+'</span></span>'+s.st+'</button>';
+        return '<button class="lrow '+s.cls+((isCur || (curC && curC.id === L.id))?" cur":"")+'" data-act="open" data-l="'+L.id+'"><span class="num">'+(ph.cine ? "C"+(n-100) : n)+'</span><span class="lt"><b>'+esc(L.title)+'</b><span>'+esc(L.sub)+'</span></span>'+s.st+'</button>';
       }
       const r = ROADMAP[n];
-      return '<div class="lrow locked"><span class="num">'+n+'</span><span class="lt"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></span><span class="st mut">Bientôt</span></div>';
+      return '<div class="lrow locked"><span class="num">'+(ph.cine ? "C"+(n-100) : n)+'</span><span class="lt"><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></span><span class="st mut">Bientôt</span></div>';
     }).join("");
-    return '<div class="phase"><p class="eyebrow">Phase '+ph.n+' · '+esc(ph.name)+'</p>'+rows+'</div>';
+    return '<div class="phase"><p class="eyebrow">'+(ph.cine ? "En parallèle · " : "Phase "+ph.n+" · ")+esc(ph.name)+'</p>'+rows+'</div>';
   }).join("");
 
   return ''
   + '<header class="hero"><p class="eyebrow">Erasmus · Győr · 2026–27</p><h1>Hello, Mathis.</h1><p class="lede">Ton prof d\'anglais de poche. Un concept à la fois, 30 minutes par jour.</p></header>'
   + todayCard
+  + cineCard
   + '<div class="stats"><div class="stat"><b>'+streakNow()+'</b><span>jour'+(streakNow()>1?"s":"")+' de suite</span></div><div class="stat"><b>'+passed+'</b><span>leçon'+(passed>1?"s":"")+' validée'+(passed>1?"s":"")+'</span></div><div class="stat"><b>'+mastered+'</b><span>mot'+(mastered>1?"s":"")+' maîtrisé'+(mastered>1?"s":"")+'</span></div></div>'
   + revBtn
   + '<section class="sec"><h2>Ton parcours</h2><p class="muted">Une leçon se valide à 80 %. Les suivantes arrivent quand tu es prêt.</p>'+plan+'</section>'
+  + '<details class="install"><summary>Comprendre les films sans traduire : la méthode</summary><ol><li><b>Choisis des séries faciles</b> : épisodes courts et dialogues du quotidien (sitcoms comme <i>Friends</i>, <i>Brooklyn Nine-Nine</i> ou <i>Modern Family</i>).</li><li><b>Sous-titres en anglais</b>, jamais en français. Au début tu lis plus que tu n\'écoutes : c\'est normal.</li><li><b>Ne mets pas pause à chaque mot.</b> Si tu comprends l\'idée, continue. Note seulement les mots qui reviennent souvent.</li><li><b>Revois un épisode déjà vu</b> : la 2e fois, tu entends beaucoup plus de choses.</li><li><b>Répète 2 ou 3 répliques à voix haute</b> par épisode, en imitant l\'acteur (le « shadowing ») : c\'est ce qui débloque l\'oral.</li><li><b>Après quelques semaines</b>, essaie sans sous-titres sur un épisode que tu connais.</li></ol><p>Le parcours Ciné t\'apprend les formes orales (gonna, wanna, dunno…) qui empêchent de comprendre au début.</p></details>'
   + '<section class="sec"><h2>Ta séance de 30 min</h2><ol class="plan"><li>Révise tes mots (5 min).</li><li>Lis le cours et répète les exemples à voix haute (10 min).</li><li>Fais les exercices (10 min).</li><li>Apprends les nouveaux mots et prépare ta mission du jour (5 min).</li></ol></section>'
   + '<section class="sec"><h2>Envoyer ton bilan à Claude</h2><p class="muted">Tes scores, tes erreurs et tes phrases restent sur ton iPhone. Copie ton bilan et colle-le dans le chat : Claude prépare la leçon suivante d\'après tes erreurs.</p><div class="row"><button class="btn ghost" data-act="bilan">Copier mon bilan</button></div><p class="msg" id="msg-bilan" role="status"></p></section>'
   + (standalone ? "" : '<details class="install"><summary>Mettre l\'appli sur l\'écran d\'accueil de ton iPhone</summary><ol><li>Ouvre cette page dans <b>Safari</b>.</li><li>Touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut).</li><li>Choisis <b>Sur l\'écran d\'accueil</b>, puis <b>Ajouter</b>.</li></ol><p>Ouvre-la une fois avec du réseau. Ensuite, elle marche aussi sans réseau.</p></details>')
@@ -708,10 +1172,10 @@ function lessonView(){
   let badges = '<span class="badge">≈ 30 min</span>';
   if (p && p.passed) badges += '<span class="badge good">Validée · meilleur score '+p.best+' %</span>';
   else if (p && p.attempts) badges += '<span class="badge">Meilleur score '+p.best+' %</span>';
-  let head = '<header class="lhead"><p class="eyebrow">Leçon '+L.num+'</p><h1>'+esc(L.title)+'</h1><p>'+esc(L.sub)+'</p><div class="chiprow">'+badges+'</div></header>';
+  let head = '<header class="lhead"><p class="eyebrow">'+lab(L)+'</p><h1>'+esc(L.title)+'</h1><p>'+esc(L.sub)+'</p><div class="chiprow">'+badges+'</div></header>';
   const prev = LESSONS.find(x => x.num === L.num - 1);
   if (prev && !(state.lessons[prev.id] && state.lessons[prev.id].passed)){
-    head += '<p class="note-banner">Conseil : valide d\'abord la leçon '+prev.num+' (80 %). Tu peux quand même lire celle-ci.</p>';
+    head += '<p class="note-banner">Conseil : valide d\'abord '+(isCine(prev) ? 'le module '+lab(prev) : 'la leçon '+prev.num)+' (80 %). Tu peux quand même lire celle-ci.</p>';
   }
   let content = "";
   if (t === "cours") content = '<div class="course">'+L.course.map(renderBlock).join("")+'<div class="mission"><p class="eyebrow">Mission dans la vraie vie</p><p>'+fmt(L.mission)+'</p></div></div><button class="btn" data-act="tab" data-tab="mots">Voir les mots de la leçon</button>';
@@ -730,7 +1194,7 @@ function renderBlock(b){
     case "tip": return '<div class="tip"><span class="tip-l">'+esc(b.label || "Astuce")+'</span><p>'+fmt(b.x)+'</p></div>';
     case "sound": return '<div class="sound"><span class="ipa-big">'+esc(b.ipa)+'</span><p><b>'+esc(b.label)+'</b></p><p class="when">'+esc(b.when)+'</p><div class="wchips">'+b.words.map(w => '<button class="wchip" data-act="say" data-say="'+esc(w)+'">'+(TTS?ICON_SPK:"")+esc(w)+'</button>').join("")+'</div></div>';
     case "pron": return b.items.map(it => '<div class="pr">'+spk(it[0])+'<b>'+esc(it[0])+'</b><span class="ipa">'+esc(it[1])+'</span><span class="say">« '+esc(it[2])+' »</span>'+(it[3] ? '<span class="note">'+esc(it[3])+'</span>' : "")+'</div>').join("");
-    case "formula": return '<div class="formula">'+b.parts.map(p => '<div class="slot'+(p[2]?" hl":"")+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>').join("")+'</div>'+'<div class="ex">'+spk("Where do you live?")+'<div><p class="ex-en">Where do you live?</p><p class="ex-fr">Où est-ce que tu habites ?</p></div></div>';
+    case "formula": return '<div class="formula">'+b.parts.map(p => '<div class="slot'+(p[2]?" hl":"")+'"><b>'+esc(p[0])+'</b><span>'+esc(p[1])+'</span></div>').join("")+'</div>'+(b.ex ? renderBlock({t:"ex", en:b.ex.en, fr:b.ex.fr}) : '<div class="ex">'+spk("Where do you live?")+'<div><p class="ex-en">Where do you live?</p><p class="ex-fr">Où est-ce que tu habites ?</p></div></div>');
   }
   return "";
 }
@@ -852,7 +1316,7 @@ function resultPanel(L){
   if (pass){
     html += '<h3>Leçon validée</h3><p>Tu es prêt pour la suite. Fais aussi corriger ton dernier exercice d\'écriture.</p>';
     if (weak.length) html += '<p class="muted">À surveiller quand même : '+weak.map(fmt).join(", ")+'.</p>';
-    html += '<div class="row">'+(next ? '<button class="btn" data-act="open" data-l="'+next.id+'">Leçon '+next.num+' : '+esc(next.title)+'</button>' : '<p class="muted">Demande la leçon '+(L.num+1)+' à Claude dans le chat : il la prépare d\'après tes résultats.</p>')+'<button class="btn ghost" data-act="reset" data-l="'+L.id+'">Refaire les exercices</button></div>';
+    html += '<div class="row">'+(next ? '<button class="btn" data-act="open" data-l="'+next.id+'">'+lab(next)+' : '+esc(next.title)+'</button>' : '<p class="muted">Demande '+labNext(L)+' à Claude dans le chat : il '+(isCine(L)?'le':'la')+' prépare d\'après tes résultats.</p>')+'<button class="btn ghost" data-act="reset" data-l="'+L.id+'">Refaire les exercices</button></div>';
   } else {
     html += '<h3>Pas encore validée</h3><p>Il faut 80 %. Relis surtout dans le cours :</p><ul>'+weak.map(s => '<li>'+fmt(s)+'</li>').join("")+'</ul><div class="row"><button class="btn ghost" data-act="tab" data-tab="cours">Relire le cours</button><button class="btn" data-act="reset" data-l="'+L.id+'">Recommencer</button></div>';
   }
@@ -946,7 +1410,7 @@ function copyFor(lid, btn){
   const text = (ta ? ta.value : "").trim();
   const p = state.lessons[lid];
   const score = p && p.attempts ? "\nScore aux exercices : "+p.last+" % (meilleur : "+p.best+" %)" : "";
-  const out = "Leçon "+L.num+" ("+L.title+")"+score+"\nMes phrases :\n"+(text || "(pas encore écrites)");
+  const out = lab(L)+" ("+L.title+")"+score+"\nMes phrases :\n"+(text || "(pas encore écrites)");
   copyText(out).then(ok => {
     if (!ok){ if (ta){ ta.focus(); ta.select(); } setMsg(lid, "Copie le texte sélectionné et colle-le dans le chat."); return; }
     setMsg(lid, "Copié. Colle-le dans le chat avec Claude pour la correction.");
@@ -976,8 +1440,8 @@ function bilanText(){
   lines.push("Série : " + streakNow() + " jour(s) de suite. Mots maîtrisés : " + mastered + " sur " + pool.length + ".");
   LESSONS.forEach(L => {
     const p = state.lessons[L.id];
-    if (!p || !p.attempts){ lines.push("", "Leçon " + L.num + " (" + L.title + ") : pas encore faite."); return; }
-    lines.push("", "Leçon " + L.num + " (" + L.title + ") : dernier score " + p.last + " %, meilleur " + p.best + " %, " + p.attempts + " essai(s)" + (p.passed ? ", validée." : ", pas encore validée."));
+    if (!p || !p.attempts){ lines.push("", lab(L) + " (" + L.title + ") : pas encore faite."); return; }
+    lines.push("", lab(L) + " (" + L.title + ") : dernier score " + p.last + " %, meilleur " + p.best + " %, " + p.attempts + " essai(s)" + (p.passed ? ", validée." : ", pas encore validée."));
     if (p.lastMistakes && p.lastMistakes.length){
       lines.push("Erreurs au dernier essai :");
       p.lastMistakes.forEach(m => lines.push("- " + plain(m.q) + " → j'ai mis « " + (m.given || "rien") + " », attendu « " + m.expected + " »"));
