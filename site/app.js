@@ -341,7 +341,7 @@ function speak(t, slow, onend){
     const v = voiceFor(state.voice);
     u.lang = v ? v.lang : state.voice;
     if (v) u.voice = v;
-    u.rate = slow ? state.slow : 0.95;
+    u.rate = slow ? state.slow : (state.rate || 0.95);
     u.volume = 1;
     if (onend) u.onend = onend;
     const ss = window.speechSynthesis;
@@ -616,6 +616,7 @@ function pageView(){
     case "fiche": return ficheView();
     case "sound": return soundView();
     case "profil": return profilView();
+    case "welcome": return welcomeView();
     case "stories": return storiesView();
     case "my": return myView();
     default: return homeView();
@@ -628,7 +629,7 @@ function ring(p){
 function topBar(){
   const s = streakNow(), x = xpToday();
   const sec = SECTIONS.find(z => z.n === state.sec);
-  const title = view.name === "home" ? sec.em + " " + sec.name : view.name === "oral" ? "🎙️ Oral" : view.name === "stories" ? "📖 Histoires" : (view.name === "cours" || view.name === "fiche") ? "📚 Cours" : view.name === "my" ? "✍️ Mes mots" : view.name === "sound" ? "🗣️ Prononciation" : "👤 Profil";
+  const title = view.name === "home" ? sec.em + " " + sec.name : view.name === "oral" ? "🎙️ Oral" : view.name === "stories" ? "📖 Histoires" : (view.name === "cours" || view.name === "fiche") ? "📚 Cours" : view.name === "my" ? "✍️ Mes mots" : view.name === "sound" ? "🗣️ Prononciation" : view.name === "welcome" ? "👋 Bienvenue" : "👤 Profil";
   return '<header class="top"><div class="wrap top-in">'
     + '<div class="top-title">'+esc(title)+'</div>'
     + '<button class="stat-pill'+(s && state.streak.last === today() ? "" : " off")+'" data-act="tab" data-v="profil" aria-label="Série de '+s+' jours"><span class="flame">🔥</span>'+s+'</button>'
@@ -762,6 +763,21 @@ function ficheView(){
   return h + '</div>';
 }
 
+/* ---- bienvenue (premier lancement) ---- */
+function welcomeView(){
+  return '<div class="wrap welcome"><div class="pagehead" style="text-align:center"><div style="font-size:64px">🦘</div><h1>Bienvenue, Mathis !</h1><p>Ton appli pour parler anglais avec aisance avant l\'Australie.</p></div>'
+    + '<div class="card"><h3>Comment ça marche</h3>'
+    + '<p>🏠 <b>Apprendre</b> : 6 parcours d\'unités. Chaque unité a 4 étapes, de la découverte à la conversation.</p>'
+    + '<p>🎙️ <b>Oral</b> : tu répètes, tu parles 30 secondes, tu fais des jeux de rôle. L\'iPhone écoute et vérifie.</p>'
+    + '<p>📖 <b>Histoires</b> : pour habituer ton oreille à l\'anglais parlé.</p>'
+    + '<p>📚 <b>Cours</b> : les fiches de grammaire, tes mots perso et le défi chrono.</p>'
+    + '<p>🏋️ <b>Révisions</b> : le bouton violet te refait travailler tes erreurs au bon moment.</p></div>'
+    + '<div class="card"><h3>Ton objectif par jour</h3><div class="opts" style="margin-top:8px">' + GOALS.map(g => '<button class="opt" data-act="welcome-goal" data-g="'+g[0]+'" aria-pressed="'+(state.goal === g[0])+'"><span class="k">⚡</span>'+g[0]+' XP · '+esc(g[1].split(" · ")[1])+' · '+esc(g[1].split(" · ")[0])+'</button>').join("") + '</div></div>'
+    + '<div class="card"><h3>🔊 Le son</h3><p class="small">Touche le bouton : tu dois entendre une voix australienne. Sinon, désactive le mode silencieux de l\'iPhone et monte le volume.</p><button class="b3 blue sm" data-act="say" data-t="G\'day Mathis! Welcome to your English app.">Tester le son</button></div>'
+    + '<div class="note">💡 Ajoute l\'appli à ton écran d\'accueil (Safari › Partager › Sur l\'écran d\'accueil) et active les rappels dans <b>Profil</b> pour garder ta série 🔥.</div>'
+    + '<div style="margin:20px 0 40px"><button class="b3" data-act="welcome-done">C\'est parti !</button></div></div>';
+}
+
 /* ---- histoires ---- */
 function storiesView(){
   let h = '<div class="wrap"><div class="pagehead"><h1>Histoires</h1><p>De petites histoires à écouter, pour habituer ton oreille. Des questions pour vérifier que tu suis.</p></div>';
@@ -819,6 +835,7 @@ function profilView(){
   h += '<div class="card"><h3>Réglages</h3>';
   h += '<div class="setrow"><div class="l">Objectif quotidien<span>XP à gagner chaque jour</span></div><select data-change="goal">'+GOALS.map(g => '<option value="'+g[0]+'"'+(state.goal === g[0] ? " selected" : "")+'>'+g[0]+' XP · '+g[1].split(" · ")[1]+'</option>').join("")+'</select></div>';
   h += '<div class="setrow"><div class="l">Accent de la voix<span>Australien pour te préparer à l\'arrivée</span></div><select data-change="voice">'+[["en-AU","🇦🇺 Australien"],["en-GB","🇬🇧 Britannique"],["en-US","🇺🇸 Américain"]].map(v => '<option value="'+v[0]+'"'+(state.voice === v[0] ? " selected" : "")+'>'+v[1]+'</option>').join("")+'</select></div>';
+  h += '<div class="setrow"><div class="l">Vitesse de la voix<span>« Native » pour t\'entraîner à la vraie vitesse</span></div><select data-change="rate">'+[[0.8,"🐢 Lente"],[0.95,"Normale"],[1.1,"⚡ Native"]].map(v => '<option value="'+v[0]+'"'+((state.rate || 0.95) === v[0] ? " selected" : "")+'>'+v[1]+'</option>').join("")+'</select></div>';
   h += '<div class="setrow"><div class="l">Tester la voix<span>Pas de son ? Désactive le mode silencieux de l\'iPhone (bouton sur le côté) et monte le volume pendant que l\'appli est ouverte.</span></div><button class="spk sm" data-act="say" data-t="G\'day mate! How are you going? Let\'s grab a coffee this arvo.">🔊</button></div>';
   h += '<div class="setrow"><div class="l">Sons des réponses</div><button class="switch" role="switch" aria-checked="'+state.sound+'" data-act="toggle-sound" aria-label="Sons"></button></div>';
   h += '</div>';
@@ -1294,6 +1311,8 @@ async function onAct(act, el){
       break;
     }
     case "toggle-sound": state.sound = !state.sound; save(); render(); break;
+    case "welcome-goal": state.goal = Number(el.dataset.g); save(); render(); break;
+    case "welcome-done": state.onboarded = true; save(); go({name:"home"}); break;
     case "push-on": await pushEnable(); break;
     case "push-off": await pushDisable(); break;
     case "push-test": pushTest(); break;
@@ -1364,6 +1383,7 @@ document.addEventListener("change", ev => {
   const el = ev.target, k = el.dataset.change;
   if (!k) return;
   if (k === "goal") state.goal = Number(el.value);
+  if (k === "rate"){ state.rate = Number(el.value); speak("This is how fast I speak now."); }
   if (k === "voice"){ state.voice = el.value; speak("G'day! This is my new voice."); }
   if (k === "hour"){ state.push.hour = Number(el.value); if (state.push.on) pushSync(); }
   save(); render();
@@ -1443,7 +1463,7 @@ if ("serviceWorker" in navigator){
 if (state.push.on) setTimeout(pushSync, 1500);
 const params = new URLSearchParams(location.search);
 if (params.get("go") === "practice" && Object.keys(state.srs).length) { startRun("practice", genPractice()); }
-else render();
+else { if (!state.onboarded && !state.lessons) view = {name:"welcome"}; render(); }
 window.addEventListener("pagehide", save);
 window.__me = {get run(){ return run; }, get state(){ return state; }};
 })();

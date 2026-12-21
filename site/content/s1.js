@@ -233,3 +233,59 @@ ME.unit({
   ]},
   mission:"Toute la journée, lis dans ta tête en anglais les prix, les heures et les dates que tu vois (tickets, téléphone, magasins)."
 });
+
+ME.unit({
+  id:"u33", sec:1, title:"A, an, the et les quantités", sub:"some, any, much, many, a lot of", fiche:"articles",
+  words:[
+    ["a / an","un, une"],["the","le, la, les"],["some","du, des, quelques"],["any","du, des (question, négation)"],
+    ["much","beaucoup (indénombrable)"],["many","beaucoup (dénombrable)"],["a lot of","beaucoup de"],["a few","quelques"],
+    ["a little","un peu de"],["advice","des conseils"],["information","des informations"],["luggage","des bagages"]
+  ],
+  sents:[
+    ["I need an umbrella.","J'ai besoin d'un parapluie."],
+    ["She's a nurse.","Elle est infirmière."],
+    ["I love Australia.","J'adore l'Australie."],
+    ["Life is short.","La vie est courte."],
+    ["The beach near my flat is beautiful.","La plage près de mon appart est magnifique."],
+    ["Can I have some water, please?","Je peux avoir de l'eau, s'il vous plaît ?"],
+    ["Do you have any questions?","Vous avez des questions ?"],
+    ["I don't have much time.","Je n'ai pas beaucoup de temps."],
+    ["How many people are coming?","Combien de personnes viennent ?"],
+    ["I've got a few friends in Sydney.","J'ai quelques amis à Sydney."],
+    ["Can you give me some advice?","Tu peux me donner des conseils ?"],
+    ["There isn't any milk left.","Il ne reste plus de lait."],
+    ["I play tennis on Sundays.","Je joue au tennis le dimanche."],
+    ["He's an engineer at a big company.","Il est ingénieur dans une grande entreprise."]
+  ],
+  gram:[
+    ["I'm ___ student.","a","an|the","Métier, statut → **a** (on le met en anglais !)."],
+    ["She's ___ engineer.","an","a|the","Devant un son voyelle → **an**."],
+    ["It's ___ hour away.","an","a|the","*hour* : le h ne se prononce pas → **an** hour."],
+    ["___ life is beautiful.","—","The|A","Un nom général sans article : **Life** is beautiful (choisis « — »)."],
+    ["I don't have ___ money.","any","some|many","Négation → **any**."],
+    ["How ___ money do you need?","much","many|lot","*money* est indénombrable → **much**."],
+    ["How ___ people live here?","many","much|lot of","*people* se compte → **many**."],
+    ["Can I have ___ advice?","some","an|many","*advice* est indénombrable → **some** advice."],
+    ["I play ___ guitar.","the","a|—","Instruments → **the** guitar (mais : play football, sans article)."]
+  ],
+  fix:[
+    ["She is nurse.","She is a nurse.|She's a nurse.","Métier → **a** nurse."],
+    ["I love the Australia.","I love Australia.","Pas d'article devant un pays."],
+    ["Can you give me an advice?","Can you give me some advice?|Can you give me a piece of advice?","*advice* est indénombrable."],
+    ["How many money do you have?","How much money do you have?","Indénombrable → **much**."],
+    ["I have many informations.","I have a lot of information.|I have lots of information.","*information* : jamais de -s."]
+  ],
+  talk:[
+    ["What's in your fridge right now? Use some, any, a lot of and a few.","Qu'y a-t-il dans ton frigo en ce moment ? Utilise some, any, a lot of et a few.","There's some… / There isn't any… / I've got a few…"],
+    ["Describe the people in your family: their jobs and what they're like.","Décris ta famille : leurs métiers et leur caractère.","My mum is a… / My brother is an… / He's got a lot of…"]
+  ],
+  dialog:{scene:"Tu fais les courses avec ta coloc.", lines:[
+    ["Jess","Do we need anything for dinner?","On a besoin de quelque chose pour le dîner ?"],
+    ["me","Yes, we need some rice and a few tomatoes.","Oui, il faut du riz et quelques tomates.","Yes, we need any rice and a few of tomatoes.|Yes, we need rice some and few tomatos."],
+    ["Jess","Is there any milk left?","Il reste du lait ?"],
+    ["me","No, there isn't any. Let's buy two bottles.","Non, il n'y en a plus. Prenons deux bouteilles.","No, there isn't some. Let's buy two bottle.|No, there is no any. Buy two bottles."],
+    ["Jess","OK. How much money have we got?","OK. On a combien d'argent ?"],
+    ["me","Not much, about twenty dollars.","Pas beaucoup, environ vingt dollars.","Not many, about twenty dollars.|No much, about twenty dollar."]
+  ]},
+  mission:"Fais ta liste de courses de la semaine en anglais, avec *some*, *a few* et *a lot of*."
+});

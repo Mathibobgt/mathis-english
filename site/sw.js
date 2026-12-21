@@ -1,5 +1,5 @@
 /* Mathis English 2 : garde l'appli dans l'iPhone (hors-ligne) et affiche les rappels */
-const V = "4";
+const V = "5";
 const CACHE = "mathis-english-v" + V;
 const ASSETS = [
   "./manifest.webmanifest",

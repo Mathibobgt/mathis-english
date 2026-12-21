@@ -267,3 +267,109 @@ ME.unit({
   ]},
   mission:"Réponds à voix haute (seul ou avec quelqu'un) : *What would you do if you could live anywhere?* en 3 phrases avec *I would*."
 });
+
+ME.unit({
+  id:"u34", sec:3, title:"Who, which, that, where", sub:"Relier deux phrases : le gars qui…, la ville où…", fiche:"relatifs",
+  words:[
+    ["who","qui (personne)"],["which","qui, que (chose)"],["that","qui, que (personne ou chose)"],["where","où (lieu)"],
+    ["whose","dont, à qui"],["when","où, quand (moment)"],["a flatmate","un colocataire"],["a landlord","un propriétaire"],
+    ["a shop","un magasin"],["to recommend","recommander"],["to rent","louer"],["a town","une ville"]
+  ],
+  sents:[
+    ["The guy who lives next door is Australian.","Le gars qui habite à côté est australien."],
+    ["This is the café where I work.","C'est le café où je travaille."],
+    ["The film that we watched was great.","Le film qu'on a regardé était génial."],
+    ["I have a friend who speaks five languages.","J'ai un ami qui parle cinq langues."],
+    ["The flat which I rent is small.","L'appart que je loue est petit."],
+    ["Do you know a place where I can surf?","Tu connais un endroit où je peux surfer ?"],
+    ["She's the girl whose brother is a chef.","C'est la fille dont le frère est chef."],
+    ["The day when I arrived, it was raining.","Le jour où je suis arrivé, il pleuvait."],
+    ["The book you lent me is amazing.","Le livre que tu m'as prêté est incroyable."],
+    ["Győr is a town where students love to live.","Győr est une ville où les étudiants adorent vivre."],
+    ["The job that I want is in Sydney.","Le job que je veux est à Sydney."],
+    ["The people I met in Hungary are great.","Les gens que j'ai rencontrés en Hongrie sont super."]
+  ],
+  gram:[
+    ["The man ___ called you is my boss.","who","which|where","Une personne → **who** (ou that)."],
+    ["The phone ___ I bought is broken.","that","who|where","Une chose → **that** / which."],
+    ["This is the city ___ I was born.","where","which|who","Un lieu → **where**."],
+    ["She's the girl ___ dad is a pilot.","whose","who|which","dont le père → **whose** dad."],
+    ["I remember the day ___ we met.","when","where|which","Un moment → **when**."],
+    ["The film ___ we saw was boring.","—","what|who","Si c'est le complément, on peut supprimer le relatif : *The film we saw…* (choisis « — »)."],
+    ["Do you know someone ___ can help me?","who","which|whose","Une personne sujet → **who**."],
+    ["The house ___ we rent has a pool.","which","who|where","Une chose → **which** / that."]
+  ],
+  fix:[
+    ["The man which works here is nice.","The man who works here is nice.|The man that works here is nice.","Personne → **who** / that."],
+    ["The town where I live in is small.","The town where I live is small.|The town I live in is small.","*where* contient déjà le *in*."],
+    ["The film what I saw was good.","The film that I saw was good.|The film I saw was good.","*what* n'est pas un relatif ici → **that**."],
+    ["She's the girl who her brother is a chef.","She's the girl whose brother is a chef.","dont le frère → **whose** brother."],
+    ["This is the café that I work.","This is the café where I work.|This is the café that I work in.","Un lieu → **where**."]
+  ],
+  talk:[
+    ["Describe three people who are important in your life, using who.","Décris trois personnes importantes dans ta vie avec who.","My girlfriend is someone who… / I have a friend who…"],
+    ["Describe the town where you grew up.","Décris la ville où tu as grandi.","Le Mans is a town where… / There's a place where… / The thing that I like…"]
+  ],
+  dialog:{scene:"Tu parles de ton quartier à un nouvel arrivant.", lines:[
+    ["Leo","Do you know a good place to eat around here?","Tu connais un bon endroit pour manger dans le coin ?"],
+    ["me","Yes, there's a pub where they make great burgers.","Oui, il y a un pub où ils font de super burgers.","Yes, there's a pub which they make great burgers.|Yes, there is a pub who makes great burgers there."],
+    ["Leo","Nice. And who's the guy at the bar?","Sympa. Et c'est qui le gars au bar ?"],
+    ["me","He's the guy who owns the place. He's from Ireland.","C'est le gars à qui appartient l'endroit. Il est irlandais.","He's the guy which owns the place.|He's the guy whose owns the place."],
+    ["Leo","Cool. Is it the pub that Jess was talking about?","Cool. C'est le pub dont Jess parlait ?"],
+    ["me","Yes, the one she goes to every Friday.","Oui, celui où elle va tous les vendredis.","Yes, the one where she goes to every Friday.|Yes, the one who she goes every Friday."]
+  ]},
+  mission:"Décris à quelqu'un (ou à voix haute) 3 lieux de Győr avec *where* : *the bar where…, the shop where…*"
+});
+
+ME.unit({
+  id:"u35", sec:3, title:"Le passif", sub:"It's made in…, it was built in…", fiche:"passif",
+  words:[
+    ["to be made","être fabriqué"],["to be built","être construit"],["to be sold","être vendu"],["to be paid","être payé"],
+    ["to be founded","être fondé"],["to be invented","être inventé"],["to be cancelled","être annulé"],["to be hired","être embauché"],
+    ["by","par"],["a bridge","un pont"],["a factory","une usine"],["a contract","un contrat"]
+  ],
+  sents:[
+    ["This phone is made in China.","Ce téléphone est fabriqué en Chine."],
+    ["The Opera House was built in 1973.","L'Opéra a été construit en 1973."],
+    ["I'm paid every two weeks.","Je suis payé toutes les deux semaines."],
+    ["The flight was cancelled.","Le vol a été annulé."],
+    ["English is spoken all over the world.","L'anglais est parlé dans le monde entier."],
+    ["The company was founded in 2010.","L'entreprise a été fondée en 2010."],
+    ["I was hired after the trial shift.","J'ai été embauché après le service d'essai."],
+    ["The room is cleaned every day.","La chambre est nettoyée tous les jours."],
+    ["The telephone was invented by Bell.","Le téléphone a été inventé par Bell."],
+    ["Breakfast is included.","Le petit-déjeuner est inclus."],
+    ["My bike was stolen last night.","Mon vélo a été volé hier soir."],
+    ["The results will be published tomorrow.","Les résultats seront publiés demain."]
+  ],
+  gram:[
+    ["This car ___ in Germany.","is made","made|is make","Passif présent → **is made**."],
+    ["The bridge ___ in 1932.","was built","is built|built","Passif passé → **was built**."],
+    ["We ___ every Friday.","are paid","pay|are pay","Passif → **are paid**."],
+    ["My wallet ___ yesterday.","was stolen","stole|is stolen","Passé → **was stolen**."],
+    ["The meeting ___ cancelled.","has been","have been|was be","Present perfect passif → **has been** cancelled."],
+    ["It was invented ___ a French guy.","by","from|of","par → **by**."],
+    ["The results ___ published next week.","will be","will|are going","Futur passif → **will be** published."],
+    ["Spanish ___ in Mexico.","is spoken","speaks|is speaking","Passif → **is spoken**."]
+  ],
+  fix:[
+    ["This shirt is make in Italy.","This shirt is made in Italy.","Passif → be + **participe passé** (made)."],
+    ["I was hire last week.","I was hired last week.","Participe → **hired**."],
+    ["The house built in 1900.","The house was built in 1900.","Il faut **be** : was built."],
+    ["It was painted from Picasso.","It was painted by Picasso.","par → **by**."],
+    ["The flight is cancelled yesterday.","The flight was cancelled yesterday.","*yesterday* → **was**."]
+  ],
+  talk:[
+    ["Describe a famous building or monument: when it was built, by whom, what it's used for.","Décris un monument célèbre : quand il a été construit, par qui, à quoi il sert.","It was built in… / It was designed by… / It's used for…"],
+    ["Explain how your favourite product is made.","Explique comment ton produit préféré est fabriqué.","It's made in… / First, … is … / Then it's…"]
+  ],
+  dialog:{scene:"Une visite guidée de Sydney.", lines:[
+    ["Guide","This is the Harbour Bridge. Does anyone know when it was built?","Voici le Harbour Bridge. Quelqu'un sait quand il a été construit ?"],
+    ["me","I think it was built in the 1930s.","Je crois qu'il a été construit dans les années 1930.","I think it built in the 1930s.|I think it was build in the 1930s."],
+    ["Guide","Exactly, 1932. And the Opera House?","Exactement, 1932. Et l'Opéra ?"],
+    ["me","It was designed by a Danish architect, right?","Il a été conçu par un architecte danois, non ?","It was designed from a Danish architect, right?|It designed by a Danish architect?"],
+    ["Guide","Spot on! Tickets for the tour are sold over there.","Exactement ! Les billets pour la visite sont vendus là-bas."],
+    ["me","Great. Is the audio guide included?","Super. L'audioguide est inclus ?","Great. Is the audio guide include?|Great. The audio guide is including?"]
+  ]},
+  mission:"Regarde 3 objets autour de toi et dis à voix haute où ils sont fabriqués : *My phone is made in…*"
+});

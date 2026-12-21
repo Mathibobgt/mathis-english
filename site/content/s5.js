@@ -218,3 +218,56 @@ ME.unit({
   ]},
   mission:"Donne ton avis sur un sujet aujourd'hui en utilisant *To be honest*, *I mean* et *It depends on*."
 });
+
+ME.unit({
+  id:"u36", sec:5, title:"Rapporter ce que quelqu'un a dit", sub:"He said that…, she told me…, she asked if…", fiche:"discours-rapporte",
+  words:[
+    ["he said (that)","il a dit que"],["she told me (that)","elle m'a dit que"],["he asked if","il a demandé si"],["she asked me to","elle m'a demandé de"],
+    ["he promised to","il a promis de"],["she explained that","elle a expliqué que"],["apparently","apparemment"],["according to","d'après"],
+    ["to mention","mentionner"],["to warn","prévenir"],["to admit","admettre"],["to complain","se plaindre"]
+  ],
+  sents:[
+    ["He said he was tired.","Il a dit qu'il était fatigué."],
+    ["She told me she loved Sydney.","Elle m'a dit qu'elle adorait Sydney."],
+    ["My boss asked if I could work on Sunday.","Mon patron a demandé si je pouvais travailler dimanche."],
+    ["She asked me to call her back.","Elle m'a demandé de la rappeler."],
+    ["He told me not to worry.","Il m'a dit de ne pas m'inquiéter."],
+    ["They said they would come.","Ils ont dit qu'ils viendraient."],
+    ["Jess said she had lost her keys.","Jess a dit qu'elle avait perdu ses clés."],
+    ["Apparently, the shop is closed.","Apparemment, le magasin est fermé."],
+    ["He promised to pay me on Friday.","Il a promis de me payer vendredi."],
+    ["She asked where I was from.","Elle a demandé d'où je venais."],
+    ["The doctor told me to rest.","Le médecin m'a dit de me reposer."],
+    ["He admitted that he was wrong.","Il a admis qu'il avait tort."]
+  ],
+  gram:[
+    ["She ___ me she was French.","told","said|said to","**tell** + personne : she **told me**."],
+    ["He ___ he was hungry.","said","told|told that","Sans personne derrière → **said**."],
+    ["'I'm tired.' → He said he ___ tired.","was","is|were","Au discours rapporté, on recule d'un temps : am → **was**."],
+    ["'I will call you.' → She said she ___ call me.","would","will|wants","will → **would**."],
+    ["'Can you help me?' → He asked if I ___ help him.","could","can|may","can → **could**."],
+    ["She asked me ___ close the door.","to","that|for","demander de → ask someone **to** + verbe."],
+    ["He told me ___ to be late.","not","don't|no","dire de ne pas → told me **not to**."],
+    ["She asked where I ___.","lived","did live|do live","Question rapportée : ordre normal, pas de *did* → where I **lived**."]
+  ],
+  fix:[
+    ["He said me that he was busy.","He told me that he was busy.|He said that he was busy.","**told me** / said (that)."],
+    ["She asked me where did I live.","She asked me where I lived.","Pas d'inversion dans une question rapportée."],
+    ["He told me to not worry.","He told me not to worry.","**not to** + verbe."],
+    ["She said she will come.","She said she would come.","will → **would**."],
+    ["My boss asked me that I work Sunday.","My boss asked me to work on Sunday.|My boss asked if I could work on Sunday.","ask someone **to** do something."]
+  ],
+  talk:[
+    ["Tell me about the last conversation you had with a friend: what did they say?","Raconte ta dernière conversation avec un ami : qu'est-ce qu'il a dit ?","He told me that… / He said… / He asked me if…"],
+    ["Report what your parents always tell you.","Rapporte ce que tes parents te disent toujours.","My mum always tells me to… / My dad says that…"]
+  ],
+  dialog:{scene:"Tu racontes un appel du gérant à ta coloc.", lines:[
+    ["Jess","Who was on the phone?","C'était qui au téléphone ?"],
+    ["me","My manager. He told me he needed me on Sunday.","Mon gérant. Il m'a dit qu'il avait besoin de moi dimanche.","My manager. He said me he needs me on Sunday.|My manager. He told that he needed me Sunday."],
+    ["Jess","On Sunday? But we're going to the beach!","Dimanche ? Mais on va à la plage !"],
+    ["me","I know. I asked if I could start later.","Je sais. J'ai demandé si je pouvais commencer plus tard.","I know. I asked if can I start later.|I know. I asked that I could start later."],
+    ["Jess","And what did he say?","Et il a dit quoi ?"],
+    ["me","He said it was fine and asked me to come at two.","Il a dit que c'était bon et m'a demandé de venir à deux heures.","He said it is fine and asked me come at two.|He told it was fine and asked to me to come at two."]
+  ]},
+  mission:"Ce soir, raconte (à voix haute ou par message en anglais) une conversation de ta journée : *He told me… / She asked me if…*"
+});

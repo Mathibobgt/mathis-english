@@ -406,3 +406,40 @@ F({id:"have-has", cat:"Les bases", em:"🔑", title:"Have, has, had", sub:"Avoir
   {t:"words", items:[["have breakfast / lunch / dinner","prendre le petit-déj / déjeuner / dîner"],["have a shower","prendre une douche"],["have a good time","passer un bon moment"],["have to + verbe","devoir (I have to work)"],["have + participe","le present perfect (I have lived here since…)"]]},
   {t:"tip", label:"À retenir", x:"Présent : **I have / she has**. Passé : **had** pour tout le monde. Après *does / doesn't / did* : toujours **have**."}
 ]});
+F({id:"articles", cat:"Les bases", em:"🅰️", title:"A, an, the", sub:"Les articles : quand les mettre, quand les enlever", keys:"article a an the", blocks:[
+  {t:"table", head:["Article","Quand","Exemple"], rows:[["**a**","un, une, devant un son consonne","a car, a university (« you »)"],["**an**","devant un son voyelle","an apple, an hour (h muet)"],["**the**","une chose précise, déjà connue","the beach near my flat"],["**—** (rien)","une idée générale, un pluriel général","Life is short. I love dogs."]]},
+  {t:"h", x:"Les différences avec le français"},
+  {t:"trap", bad:"She is nurse.", good:"She is a nurse.", note:"Métier → toujours **a / an**."},
+  {t:"trap", bad:"I love the coffee.", good:"I love coffee.", note:"En général → pas d'article (en français on dit « le café »)."},
+  {t:"trap", bad:"I live in the France.", good:"I live in France.", note:"Pas d'article devant les pays (sauf *the USA, the UK*)."},
+  {t:"trap", bad:"I play the football.", good:"I play football.", note:"Sports sans article ; instruments avec **the** : *I play the guitar*."},
+  {t:"tip", label:"Quantités", x:"Pour *some, any, much, many, a lot of*, va voir la fiche « Some, any, much, many »."}
+]});
+F({id:"relatifs", cat:"Futur et nuances", em:"🔗", title:"Who, which, that, where, whose", sub:"Les pronoms relatifs", keys:"who which that where whose relative relatifs qui que dont où", blocks:[
+  {t:"table", head:["Mot","Pour","Exemple"], rows:[["**who**","une personne","the guy **who** lives next door"],["**which**","une chose","the flat **which** I rent"],["**that**","personne ou chose (plus courant à l'oral)","the film **that** we saw"],["**where**","un lieu","the café **where** I work"],["**whose**","dont, à qui (possession)","the girl **whose** brother is a chef"],["**when**","un moment","the day **when** I arrived"]]},
+  {t:"h", x:"On peut souvent l'enlever"},
+  {t:"p", x:"Quand le relatif est **complément** (il y a un autre sujet derrière), les natifs l'enlèvent : *The film **(that)** we saw was great.* Mais pas quand il est sujet : *The guy **who** lives here* (obligatoire)."},
+  {t:"trap", bad:"The man which works here", good:"The man who works here"},
+  {t:"trap", bad:"The film what I saw", good:"The film (that) I saw"},
+  {t:"trap", bad:"The town where I live in", good:"The town where I live / The town I live in"}
+]});
+F({id:"passif", cat:"Futur et nuances", em:"🏗️", title:"Le passif", sub:"Quand l'action compte plus que qui la fait", keys:"passive passif made built by", blocks:[
+  {t:"formula", parts:[["The bridge","sujet"],["was","be conjugué",1],["built","participe passé",1],["in 1932","complément"]]},
+  {t:"table", head:["Temps","Passif","Exemple"], rows:[["présent","is / are + participe","It's made in China."],["prétérit","was / were + participe","It was built in 1932."],["present perfect","has / have been + participe","The flight has been cancelled."],["futur","will be + participe","Results will be published tomorrow."],["modal","can be + participe","It can be done."]]},
+  {t:"p", x:"Pour dire qui fait l'action : **by**. *It was invented **by** Bell.*"},
+  {t:"tip", label:"Très utile au travail", x:"*I'm paid weekly. Breakfast is included. I was hired yesterday. The shop is closed on Sundays.*"},
+  {t:"trap", bad:"It was painted from Picasso.", good:"It was painted by Picasso."}
+]});
+F({id:"discours-rapporte", cat:"Oral naturel", em:"🗨️", title:"Rapporter ce que quelqu'un a dit", sub:"He said that…, she told me…, he asked if…", keys:"reported speech discours indirect said told asked", blocks:[
+  {t:"h", x:"Say ou tell ?"},
+  {t:"p", x:"**tell** + personne : *She **told me** (that)…*. **say** sans personne : *She **said** (that)…*."},
+  {t:"h", x:"On recule d'un temps"},
+  {t:"table", head:["Ce qu'il a dit","Rapporté"], rows:[["« I **am** tired. »","He said he **was** tired."],["« I **will** call you. »","She said she **would** call me."],["« I **can** help. »","He said he **could** help."],["« I **lost** my keys. »","She said she **had lost** her keys."]]},
+  {t:"tip", label:"À l'oral", x:"Si c'est encore vrai, on peut garder le présent : *She said she **loves** Sydney.*"},
+  {t:"h", x:"Questions et ordres"},
+  {t:"ex", en:"He asked **if** I could work on Sunday.", fr:"Il a demandé si je pouvais travailler dimanche."},
+  {t:"ex", en:"She asked **where I lived**.", fr:"Elle a demandé où j'habitais. (pas d'inversion !)"},
+  {t:"ex", en:"He told me **to** call him. / He told me **not to** worry.", fr:"Il m'a dit de l'appeler. / de ne pas m'inquiéter."},
+  {t:"trap", bad:"He said me…", good:"He told me…"},
+  {t:"trap", bad:"She asked where did I live.", good:"She asked where I lived."}
+]});

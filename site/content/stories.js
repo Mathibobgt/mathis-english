@@ -95,6 +95,67 @@ ME.stories = [
     {after:5, q:"What was the final price?", a:"$7,500 with the camping gear", o:["$7,000 without the camping gear","$8,000 with new tyres"]},
     {after:6, q:"How long is the trip going to last?", a:"Three months", o:["Two weeks","Six months"]}
   ]}
+  ,{id:"st7", em:"🎉", title:"Soirée Erasmus à Győr", sub:"Se présenter, small talk, réagir", lines:[
+    ["", "It's Thursday night and the Erasmus party is starting in a bar near the river.", "C'est jeudi soir et la soirée Erasmus commence dans un bar près de la rivière."],
+    ["Lena", "Hi! I'm Lena, from Germany. Are you new here?", "Salut ! Moi c'est Lena, d'Allemagne. Tu es nouveau ici ?"],
+    ["Mathis", "Not really, I've been here since September. I'm Mathis, from France.", "Pas vraiment, je suis là depuis septembre. Moi c'est Mathis, de France."],
+    ["Lena", "Oh nice! What are you studying?", "Oh sympa ! Tu étudies quoi ?"],
+    ["Mathis", "Business. And next year I'm going to work in Australia.", "Le commerce. Et l'année prochaine, je vais travailler en Australie."],
+    ["Lena", "No way! My cousin lives in Melbourne. She loves it.", "Pas possible ! Ma cousine vit à Melbourne. Elle adore."],
+    ["Mathis", "Really? I'd love to talk to her about finding a job.", "Ah bon ? J'aimerais bien lui parler pour trouver un job."],
+    ["Lena", "Sure, I'll give you her Instagram. Do you want a drink?", "Bien sûr, je te donne son Instagram. Tu veux un verre ?"],
+    ["Mathis", "Yes, but this one's on me!", "Oui, mais c'est moi qui offre !"]
+  ], qs:[
+    {after:2, q:"How long has Mathis been in Győr?", a:"Since September", o:["Since last week","For two years"]},
+    {after:5, q:"Where does Lena's cousin live?", a:"In Melbourne", o:["In Germany","In Sydney"]},
+    {after:8, q:"What does 'this one's on me' mean?", a:"I'm paying for this one", o:["I'm drinking this one","This one is mine"]}
+  ]},
+  {id:"st8", em:"📞", title:"L'appel du recruteur", sub:"Comprendre au téléphone, épeler, confirmer", lines:[
+    ["", "Mathis's phone rings. It's an Australian number.", "Le téléphone de Mathis sonne. C'est un numéro australien."],
+    ["Recruiter", "Hi, is that Mathis? This is Kate from Bondi Hospitality.", "Bonjour, c'est bien Mathis ? Ici Kate de Bondi Hospitality."],
+    ["Mathis", "Yes, speaking. Hi Kate!", "Oui, c'est moi. Bonjour Kate !"],
+    ["Recruiter", "We got your resume. Are you still looking for work?", "On a reçu votre CV. Vous cherchez toujours du travail ?"],
+    ["Mathis", "Yes, I am. Sorry, could you speak a bit more slowly?", "Oui. Pardon, vous pourriez parler un peu plus lentement ?"],
+    ["Recruiter", "Of course. We'd like to offer you an interview on Wednesday at ten.", "Bien sûr. On aimerait vous proposer un entretien mercredi à dix heures."],
+    ["Mathis", "That's perfect. Could you send me the address by email?", "C'est parfait. Vous pourriez m'envoyer l'adresse par e-mail ?"],
+    ["Recruiter", "Sure. How do you spell your surname?", "Bien sûr. Comment s'écrit votre nom ?"],
+    ["Mathis", "B, O, U, G, E, A, N, T.", "B, O, U, G, E, A, N, T."],
+    ["Recruiter", "Got it. See you Wednesday!", "C'est noté. À mercredi !"]
+  ], qs:[
+    {after:2, q:"What does 'Speaking' mean on the phone?", a:"It's me", o:["Please speak","Who is it?"]},
+    {after:5, q:"When is the interview?", a:"Wednesday at 10", o:["Wednesday at 2","Tuesday at 10"]},
+    {after:7, q:"What does Kate ask Mathis to do?", a:"Spell his surname", o:["Send his passport","Call back later"]}
+  ]},
+  {id:"st9", em:"🩺", title:"Coup de soleil à Cairns", sub:"Pharmacie, symptômes, conseils", lines:[
+    ["", "After a day on a boat at the Great Barrier Reef, Mathis's back is bright red.", "Après une journée en bateau sur la Grande Barrière de corail, le dos de Mathis est tout rouge."],
+    ["", "The next morning he goes to a chemist.", "Le lendemain matin, il va à la pharmacie."],
+    ["Pharmacist", "Morning. How can I help?", "Bonjour. Je peux vous aider ?"],
+    ["Mathis", "I got really bad sunburn yesterday. It hurts a lot.", "J'ai pris un très gros coup de soleil hier. Ça fait très mal."],
+    ["Pharmacist", "Ouch. Have you got a fever or a headache?", "Aïe. Vous avez de la fièvre ou mal à la tête ?"],
+    ["Mathis", "A small headache, but no fever.", "Un petit mal de tête, mais pas de fièvre."],
+    ["Pharmacist", "OK. Use this aloe vera gel three times a day and drink heaps of water.", "OK. Mettez ce gel d'aloe vera trois fois par jour et buvez beaucoup d'eau."],
+    ["Pharmacist", "And stay out of the sun for a couple of days. If you get a fever, see a GP.", "Et évitez le soleil pendant deux jours. Si vous avez de la fièvre, allez voir un médecin."],
+    ["Mathis", "Thanks. I'll be more careful with the sunscreen!", "Merci. Je ferai plus attention avec la crème solaire !"]
+  ], qs:[
+    {after:3, q:"Why does Mathis go to the chemist?", a:"Because of sunburn", o:["Because he cut his foot","Because he has a cold"]},
+    {after:5, q:"Does Mathis have a fever?", a:"No, just a small headache", o:["Yes, a high fever","Yes, and a cough"]},
+    {after:7, q:"When should he see a GP?", a:"If he gets a fever", o:["Tomorrow morning","Three times a day"]}
+  ]},
+  {id:"st10", em:"🇭🇺", title:"Dernier jour à Győr", sub:"Faire le bilan : le present perfect", lines:[
+    ["", "It's June. Mathis is packing his bags in his room in Győr.", "C'est juin. Mathis fait ses valises dans sa chambre à Győr."],
+    ["Lena", "I can't believe you're leaving! How was your year?", "J'arrive pas à croire que tu pars ! C'était comment ton année ?"],
+    ["Mathis", "Amazing. I've met so many people and I've visited eight countries.", "Incroyable. J'ai rencontré plein de gens et j'ai visité huit pays."],
+    ["Lena", "And your English? You've improved a lot.", "Et ton anglais ? Tu as fait d'énormes progrès."],
+    ["Mathis", "Thanks! I've practised every day. Now I can watch films without subtitles.", "Merci ! Je me suis entraîné tous les jours. Maintenant je peux regarder des films sans sous-titres."],
+    ["Lena", "So, are you ready for Australia?", "Alors, prêt pour l'Australie ?"],
+    ["Mathis", "I think so. I've already booked my flight and I've found a room in Sydney.", "Je crois. J'ai déjà réservé mon vol et j'ai trouvé une chambre à Sydney."],
+    ["Lena", "You have to send me photos of the kangaroos!", "Tu dois m'envoyer des photos des kangourous !"],
+    ["Mathis", "Promise. And you'll come and visit me, won't you?", "Promis. Et tu viendras me voir, hein ?"]
+  ], qs:[
+    {after:2, q:"How many countries has Mathis visited?", a:"Eight", o:["Eighteen","Four"]},
+    {after:4, q:"What can Mathis do now?", a:"Watch films without subtitles", o:["Speak Hungarian","Surf"]},
+    {after:6, q:"What has he already done for Australia?", a:"Booked his flight and found a room", o:["Found a job","Bought a van"]}
+  ]}
 ];
 
 /* Expressions du jour : [anglais, français, exemple] */
