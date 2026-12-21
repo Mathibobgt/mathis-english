@@ -327,3 +327,64 @@ F({id:"get", cat:"Pièges et confusions", em:"🧲", title:"Les 10 sens de « ge
   {t:"table", head:["Sens","Exemple","Traduction"], rows:[["recevoir","I got a message.","J'ai reçu un message."],["obtenir, acheter","I need to get a SIM card.","Je dois acheter une carte SIM."],["devenir","It's getting cold.","Il commence à faire froid."],["arriver","When did you get here?","Tu es arrivé quand ?"],["comprendre","I don't get it.","Je ne comprends pas."],["aller chercher","I'll get the drinks.","Je vais chercher les boissons."],["prendre (transport)","Let's get a taxi.","Prenons un taxi."],["avoir (have got)","I've got two brothers.","J'ai deux frères."],["se lever","I get up at 7.","Je me lève à 7 h."],["s'entendre","We get along well.","On s'entend bien."]]},
   {t:"tip", label:"Astuce", x:"À l'oral, quand tu ne trouves pas le verbe exact, **get** marche souvent : *get better* (aller mieux), *get lost* (se perdre), *get married* (se marier), *get ready* (se préparer)."}
 ]});
+
+/* ---------- Ajouts ---------- */
+F({id:"nombres", cat:"Les bases", em:"🔢", title:"Nombres, prix, heures, dates", sub:"thirteen ou thirty, $12.50, the 3rd of May", keys:"numbers nombres prix heure date time price", blocks:[
+  {t:"h", x:"Le piège n°1 : -teen ou -ty"},
+  {t:"p", x:"*thir**TEEN*** (13) : l'accent est sur la fin, le « ii » est long. ***THIR**ty* (30) : l'accent est au début, la fin est courte et le t sonne presque comme un d en Australie."},
+  {t:"words", items:[["thirteen / thirty","13 / 30"],["fourteen / forty","14 / 40 (attention : *forty* sans u)"],["fifteen / fifty","15 / 50"],["eighteen / eighty","18 / 80"]]},
+  {t:"tip", label:"Astuce", x:"En cas de doute, demande : *Sorry, one-three or three-zero?*"},
+  {t:"h", x:"Les prix"},
+  {t:"ex", en:"$12.50 = twelve fifty / twelve dollars fifty", fr:"12,50 $"},
+  {t:"ex", en:"$280 = two hundred and eighty dollars", fr:"280 $ (*hundred* sans s)"},
+  {t:"ex", en:"$1,500 = one thousand five hundred / fifteen hundred", fr:"1 500 $ (virgule pour les milliers, point pour les décimales)"},
+  {t:"p", x:"À l'oral en Australie : **bucks** = dollars. *Thirty bucks.*"},
+  {t:"h", x:"L'heure"},
+  {t:"table", head:["Heure","Façon simple","Façon classique"], rows:[["7:15","seven fifteen","quarter past seven"],["7:30","seven thirty","half past seven"],["7:45","seven forty-five","quarter to eight"],["7:10","seven ten","ten past seven"]]},
+  {t:"h", x:"Les dates"},
+  {t:"p", x:"On dit les nombres **ordinaux** : *the first, the second, the third, the fourth… the twenty-first*. Et **on** + date : *on the 3rd of May*. Les années : *2005 = two thousand and five*, *2027 = twenty twenty-seven*."},
+  {t:"h", x:"Les numéros de téléphone"},
+  {t:"p", x:"Chiffre par chiffre. 0 se dit **oh** (ou zero). Deux chiffres identiques : **double** (*double four*). En Australie, les mobiles commencent par **04**."}
+]});
+F({id:"telephone", cat:"Australie", em:"📞", title:"Au téléphone", sub:"Se présenter, épeler, laisser un message", keys:"phone telephone call spell alphabet voicemail", blocks:[
+  {t:"words", items:[["Hi, this is Mathis.","Bonjour, c'est Mathis."],["I'm calling about…","J'appelle au sujet de…"],["Could I speak to…?","Pourrais-je parler à… ?"],["Hold on, please.","Ne quittez pas."],["I'll put you through.","Je vous le / la passe."],["Can I leave a message?","Je peux laisser un message ?"],["Could you call me back?","Vous pourriez me rappeler ?"],["Sorry, you're breaking up.","Désolé, ça coupe."],["Speaking.","C'est moi (quand on demande quelqu'un)."]]},
+  {t:"trap", bad:"Can you recall me?", good:"Can you call me back?", note:"*recall* = se souvenir."},
+  {t:"trap", bad:"I am Mathis.", good:"This is Mathis.", note:"Au téléphone on dit *This is…*"},
+  {t:"h", x:"L'alphabet : les lettres pièges"},
+  {t:"table", head:["Lettre","Se dit","Piège"], rows:[["A","« éi »","pas « a »"],["E","« ii »","pas « eu »"],["I","« aï »","pas « i »"],["G","« dji »","on confond avec J"],["J","« djéi »","on confond avec G"],["R","« ar »",""],["W","« double you »",""],["Y","« ouaï »",""],["Z","« zèd » (AU/UK)","« zi » aux USA"]]},
+  {t:"tip", label:"Les e-mails", x:"@ = **at**, . = **dot**, _ = **underscore**, - = **dash** ou **hyphen**. *mathis dot b at gmail dot com*."}
+]});
+F({id:"reunions-emails", cat:"Anglais pro", em:"📧", title:"Réunions et e-mails", sub:"Les phrases toutes faites du travail", keys:"email meeting réunion attached regards deadline", blocks:[
+  {t:"h", x:"Structure d'un e-mail"},
+  {t:"table", head:["Partie","Formel","Plus détendu"], rows:[["Début","Dear Ms Smith,","Hi Anna,"],["But","I'm writing to ask about…","Just a quick question about…"],["Pièce jointe","Please find attached…","I've attached…"],["Demande","Could you please…?","Can you…?"],["Fin","I look forward to hearing from you.","Thanks! / Talk soon."],["Signature","Kind regards, / Best regards,","Cheers, (Australie)"]]},
+  {t:"trap", bad:"I look forward to hear from you.", good:"I look forward to hearing from you."},
+  {t:"trap", bad:"Please find in attachment…", good:"Please find attached…"},
+  {t:"h", x:"En réunion"},
+  {t:"words", items:[["Let's get started.","Commençons."],["Let's move on to…","Passons à…"],["I'd like to add something.","J'aimerais ajouter quelque chose."],["Sorry to interrupt, but…","Désolé de vous interrompre, mais…"],["Could you clarify that?","Pourriez-vous préciser ?"],["Let's wrap up.","Terminons."],["I'll follow up on that.","Je m'en occupe / je fais le suivi."]]},
+  {t:"tip", label:"Faux ami", x:"*eventually* = finalement. *Actually* = en fait. Et l'ordre du jour = **agenda** (pas *ordre of the day*)."}
+]});
+F({id:"chiffres", cat:"Anglais pro", em:"📈", title:"Présenter des chiffres", sub:"Décrire une tendance, un graphique", keys:"trend rise fall increase decrease peak chart figures revenue profit", blocks:[
+  {t:"table", head:["Mouvement","Verbe","Nom"], rows:[["↗ hausse","increase, rise, go up, grow","an increase, a rise, growth"],["↘ baisse","decrease, fall, drop, go down","a decrease, a fall, a drop"],["→ stable","remain stable, level off","stability"],["⛰ pic","peak, reach a peak","a peak"],["📉 creux","hit a low","a trough (le creux)"]]},
+  {t:"h", x:"Préciser la vitesse"},
+  {t:"words", items:[["sharply / dramatically","fortement"],["significantly","nettement"],["steadily","régulièrement"],["slightly","légèrement"],["gradually","progressivement"]]},
+  {t:"h", x:"Les petits mots qui comptent"},
+  {t:"ex", en:"Sales rose **by** 10%.", fr:"Les ventes ont augmenté **de** 10 %. (la variation)"},
+  {t:"ex", en:"Sales rose **to** 2 million.", fr:"Les ventes ont atteint 2 millions. (le niveau final)"},
+  {t:"ex", en:"Prices went up **from** $10 **to** $12.", fr:"Les prix sont passés de 10 à 12 $."},
+  {t:"trap", bad:"The benefit increased.", good:"The profit increased.", note:"*benefit* = avantage. Bénéfice = **profit**."},
+  {t:"trap", bad:"The company rose its prices.", good:"The company raised its prices.", note:"*raise* = augmenter quelque chose. *rise* = monter tout seul."},
+  {t:"words", items:[["revenue / turnover","chiffre d'affaires"],["profit / loss","bénéfice / perte"],["margin","marge"],["forecast","prévision"],["share price","cours de l'action"],["quarter (Q1)","trimestre"]]}
+]});
+F({id:"pitch", cat:"Anglais pro", em:"🤝", title:"Se présenter pro", sub:"Pitch de 45 secondes, stage, networking", keys:"pitch internship stage networking linkedin interview strengths", blocks:[
+  {t:"h", x:"Ton pitch en 5 phrases"},
+  {t:"ex", en:"Hi, I'm Mathis, a 21-year-old business student from France.", fr:"Bonjour, je suis Mathis, étudiant en commerce, 21 ans, français."},
+  {t:"ex", en:"I'm currently doing an exchange year in Hungary.", fr:"Je fais actuellement une année d'échange en Hongrie."},
+  {t:"ex", en:"I'm majoring in finance and accounting, and I'm really keen on financial markets.", fr:"Je me spécialise en finance et compta, et je suis passionné par les marchés."},
+  {t:"ex", en:"I'm looking for a twelve-week internship starting in June.", fr:"Je cherche un stage de douze semaines à partir de juin."},
+  {t:"ex", en:"I'd love to learn more about what your company does.", fr:"J'aimerais beaucoup en savoir plus sur votre entreprise."},
+  {t:"trap", bad:"I have 21 years.", good:"I'm 21."},
+  {t:"trap", bad:"I'm student in business.", good:"I'm a business student."},
+  {t:"trap", bad:"I make an internship.", good:"I'm doing an internship."},
+  {t:"h", x:"Qualités et défauts"},
+  {t:"words", items:[["I'm a fast learner.","J'apprends vite."],["I'm reliable.","Je suis fiable."],["I work well under pressure.","Je travaille bien sous pression."],["I'm good with numbers.","Je suis à l'aise avec les chiffres."],["I can be a bit impatient, but I'm working on it.","Je peux être un peu impatient, mais je travaille dessus."]]}
+]});

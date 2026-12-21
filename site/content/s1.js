@@ -178,3 +178,58 @@ ME.unit({
   ]},
   mission:"Aujourd'hui, réponds à une vraie question avec un adverbe de fréquence (*I usually…, I never…*) et décris un lieu avec *there is / there are*."
 });
+
+ME.unit({
+  id:"u28", sec:1, title:"Nombres, prix, heures, dates", sub:"thirteen ou thirty, $12.50, the 3rd of May", fiche:"nombres",
+  words:[
+    ["thirteen / thirty","13 / 30"],["fifteen / fifty","15 / 50"],["a hundred","cent"],["a thousand","mille"],
+    ["half past seven","sept heures et demie"],["quarter to nine","neuf heures moins le quart"],["the first","le premier (1st)"],["the third","le troisième (3rd)"],
+    ["a bill","une facture, l'addition"],["change","la monnaie"],["a discount","une réduction"],["How much is it?","C'est combien ?"]
+  ],
+  sents:[
+    ["It's twelve fifty.","C'est douze dollars cinquante.|Ça fait douze cinquante."],
+    ["The bus leaves at half past seven.","Le bus part à sept heures et demie."],
+    ["My birthday is on the third of May.","Mon anniversaire est le trois mai."],
+    ["I was born in two thousand and five.","Je suis né en deux mille cinq."],
+    ["My number is oh four one two.","Mon numéro est zéro quatre un deux."],
+    ["It costs thirty dollars, not thirteen.","Ça coûte trente dollars, pas treize."],
+    ["Can I have the bill, please?","Je peux avoir l'addition, s'il vous plaît ?"],
+    ["Do you have change for fifty?","Vous avez la monnaie sur cinquante ?"],
+    ["It's quarter to nine.","Il est neuf heures moins le quart."],
+    ["The meeting is on Tuesday the fifth.","La réunion est le mardi cinq."],
+    ["There's a twenty percent discount.","Il y a une réduction de vingt pour cent."],
+    ["I work twenty hours a week.","Je travaille vingt heures par semaine."],
+    ["The rent is two hundred and eighty a week.","Le loyer est de deux cent quatre-vingts par semaine."],
+    ["What's the date today?","On est le combien aujourd'hui ?"]
+  ],
+  gram:[
+    ["The bus leaves ___ 8:15.","at","on|in","Une heure → **at**."],
+    ["My birthday is ___ the 3rd of May.","on","in|at","Une date → **on**."],
+    ["I was born ___ 2005.","in","on|at","Une année → **in**."],
+    ["It's half ___ seven.","past","after|and","sept heures et demie → **half past seven**."],
+    ["It's quarter ___ nine.","to","before|less","moins le quart → **quarter to**."],
+    ["Three ___ dollars.","hundred","hundreds|hundreds of","Après un nombre, **hundred** reste au singulier."],
+    ["It's the ___ of June.","twenty-first","twenty-one|twentieth-one","date → nombre ordinal : **twenty-first**."],
+    ["How ___ is it?","much","many|cost","Un prix → **How much**."]
+  ],
+  fix:[
+    ["I was born the 5 May.","I was born on the 5th of May.|I was born on May 5th.","Date → **on the 5th of May**."],
+    ["It costs three hundreds dollars.","It costs three hundred dollars.","*hundred* sans -s après un nombre."],
+    ["It's seven and half.","It's half past seven.","**half past** seven."],
+    ["We are the 10 of June.","It's the tenth of June.|Today is the tenth of June.","« On est le 10 juin » → **It's the 10th of June**."],
+    ["How many it costs?","How much does it cost?|How much is it?","Prix → **How much**."]
+  ],
+  talk:[
+    ["Tell me your phone number, your birthday and what time you usually get up.","Dis ton numéro de téléphone, ta date d'anniversaire et à quelle heure tu te lèves d'habitude.","My number is… / My birthday is on… / I get up at…"],
+    ["Describe your monthly budget in Győr: rent, food, going out.","Décris ton budget mensuel à Győr : loyer, nourriture, sorties.","My rent is… / I spend about… on food / Going out costs…"]
+  ],
+  dialog:{scene:"Tu paies ton dîner dans un pub à Perth.", lines:[
+    ["Waiter","How was everything?","Tout s'est bien passé ?"],
+    ["me","Great, thanks. Can I have the bill, please?","Super, merci. Je peux avoir l'addition, s'il vous plaît ?","Great, thanks. Can I have the addition, please?|Great. Can I have the note, please?"],
+    ["Waiter","Sure. That's forty-two fifty.","Bien sûr. Ça fait quarante-deux cinquante."],
+    ["me","Sorry, forty or fourteen?","Pardon, quarante ou quatorze ?","Sorry, fourty or fourteen?|Sorry, how many it is?"],
+    ["Waiter","Forty. Four, two, fifty.","Quarante. Quatre, deux, cinquante."],
+    ["me","OK. Do you have change for fifty?","OK. Vous avez la monnaie sur cinquante ?","OK. Do you have money back for fifty?|OK. Do you have changes for fifty?"]
+  ]},
+  mission:"Toute la journée, lis dans ta tête en anglais les prix, les heures et les dates que tu vois (tickets, téléphone, magasins)."
+});

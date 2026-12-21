@@ -388,3 +388,59 @@ ME.unit({
   ]},
   mission:"Apprends par cœur 3 phrases de survie : *I don't feel well*, *I've got a…*, *Where's the nearest chemist?* et le numéro d'urgence australien (000)."
 });
+
+ME.unit({
+  id:"u29", sec:4, title:"Au téléphone", sub:"appeler, épeler, laisser un message", fiche:"telephone",
+  words:[
+    ["to call / to ring","appeler"],["to hang up","raccrocher"],["to hold on","patienter"],["to call back","rappeler"],
+    ["a voicemail","une messagerie, un message vocal"],["to put through","passer (quelqu'un)"],["Speaking.","C'est moi. (au téléphone)"],["to spell","épeler"],
+    ["the line is busy","la ligne est occupée"],["to leave a message","laisser un message"],["Who's calling?","Qui est à l'appareil ?"],["You're breaking up","Ça coupe"]
+  ],
+  sents:[
+    ["Hi, this is Mathis calling about the job.","Bonjour, c'est Mathis, j'appelle pour le job."],
+    ["Could I speak to the manager, please?","Pourrais-je parler au responsable, s'il vous plaît ?"],
+    ["Hold on, I'll put you through.","Ne quittez pas, je vous le passe."],
+    ["Sorry, could you spell that?","Pardon, vous pouvez épeler ?"],
+    ["My name is spelt B, O, U, G, E, A, N, T.","Mon nom s'écrit B, O, U, G, E, A, N, T."],
+    ["Can I leave a message?","Je peux laisser un message ?"],
+    ["Could you ask him to call me back?","Pourriez-vous lui demander de me rappeler ?"],
+    ["Sorry, you're breaking up.","Désolé, ça coupe."],
+    ["I'll call you back in five minutes.","Je te rappelle dans cinq minutes."],
+    ["Who's calling, please?","Qui est à l'appareil, s'il vous plaît ?"],
+    ["Sorry, I've got the wrong number.","Désolé, je me suis trompé de numéro."],
+    ["Could you speak a bit more slowly?","Pourriez-vous parler un peu plus lentement ?"],
+    ["I'm calling to confirm my appointment.","J'appelle pour confirmer mon rendez-vous."],
+    ["Thanks for calling, bye!","Merci d'avoir appelé, au revoir !"]
+  ],
+  gram:[
+    ["Hi, ___ is Mathis.","this","I|it's me","Au téléphone, on se présente avec **This is**…"],
+    ["Hold ___, please.","on","in|up","patienter → **hold on**."],
+    ["Can you call me ___?","back","again back|return","rappeler → **call back**."],
+    ["I'll put you ___ to the manager.","through","across|on","passer quelqu'un → **put through**."],
+    ["Can I ___ a message?","leave","let|give","laisser un message → **leave** a message."],
+    ["Could you ___ your surname?","spell","write me|say letters","épeler → **spell**."],
+    ["Sorry, I ___ the wrong number.","have got","took|made","se tromper de numéro → I**'ve got** the wrong number."],
+    ["She hung ___ before I could answer.","up","off|down","raccrocher → **hang up**."]
+  ],
+  fix:[
+    ["Hello, I am Mathis on the phone.","Hello, this is Mathis.|Hi, this is Mathis.","Au téléphone : **This is** Mathis."],
+    ["Can you recall me?","Can you call me back?|Could you call me back?","*recall* = se souvenir. Rappeler → **call back**."],
+    ["Wait the line, please.","Hold on, please.|Hold the line, please.","**Hold on** / Hold the line."],
+    ["I call for the job.","I'm calling about the job.|I am calling about the job.","Action en cours → **I'm calling about**."],
+    ["Can you speak more slow?","Can you speak more slowly?|Could you speak more slowly?","adverbe → **slowly**."]
+  ],
+  talk:[
+    ["Leave a voicemail for a café manager: who you are, why you're calling, how to reach you.","Laisse un message vocal à un gérant de café : qui tu es, pourquoi tu appelles, comment te joindre.","Hi, this is… / I'm calling about… / You can reach me on…"],
+    ["Spell your full name and your email address out loud.","Épelle ton nom complet et ton adresse e-mail à voix haute.","My name is spelt… / My email is… at gmail dot com"]
+  ],
+  dialog:{scene:"Tu appelles un hôtel de Cairns qui recrute.", lines:[
+    ["Receptionist","Good afternoon, Reef Hotel, Kylie speaking.","Bonjour, Reef Hotel, Kylie à l'appareil."],
+    ["me","Hi, this is Mathis. I'm calling about the housekeeping job.","Bonjour, c'est Mathis. J'appelle pour le poste de ménage.","Hi, I am Mathis on the phone. I call for the job.|Hello, here Mathis, for the job."],
+    ["Receptionist","Sure. Hold on, I'll put you through to the manager.","Bien sûr. Ne quittez pas, je vous passe la responsable."],
+    ["Receptionist","Sorry, she's in a meeting. Can I take a message?","Désolée, elle est en réunion. Je peux prendre un message ?"],
+    ["me","Yes, could you ask her to call me back?","Oui, pourriez-vous lui demander de me rappeler ?","Yes, could you ask her to recall me?|Yes, she can call me again back?"],
+    ["Receptionist","Of course. Could you spell your surname?","Bien sûr. Vous pouvez épeler votre nom ?"],
+    ["me","Sure, it's B, O, U, G, E, A, N, T.","Bien sûr, c'est B, O, U, G, E, A, N, T.","Sure, it's spelt like that: Bougeant.|Sure, I write it B O U G E A N T please."]
+  ]},
+  mission:"Entraîne-toi à épeler à voix haute ton nom et ton e-mail en anglais jusqu'à ce que ce soit automatique (attention : E = « i », I = « aï », G = « dji », J = « djé »)."
+});

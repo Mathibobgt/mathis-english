@@ -1,0 +1,142 @@
+/* Histoires (onglet Histoires) et expressions du jour */
+ME.stories = [
+  {id:"st1", em:"✈️", title:"Arrivée à Sydney", sub:"L'aéroport, la carte SIM et le premier trajet", lines:[
+    ["", "Mathis lands in Sydney at six in the morning. He's tired but excited.", "Mathis atterrit à Sydney à six heures du matin. Il est fatigué mais excité."],
+    ["Officer", "Good morning. What's the purpose of your visit?", "Bonjour. Quel est le but de votre visite ?"],
+    ["Mathis", "I'm here on a working holiday visa. I'm going to work and travel.", "Je suis ici avec un visa vacances-travail. Je vais travailler et voyager."],
+    ["Officer", "Lovely. Where are you staying?", "Très bien. Où logez-vous ?"],
+    ["Mathis", "In a hostel in Bondi for the first week.", "Dans une auberge à Bondi la première semaine."],
+    ["Officer", "No worries. Welcome to Australia!", "Pas de souci. Bienvenue en Australie !"],
+    ["", "After customs, Mathis looks for a phone shop. He needs a SIM card.", "Après la douane, Mathis cherche une boutique de téléphone. Il a besoin d'une carte SIM."],
+    ["Shop assistant", "This one's thirty bucks for a month, with heaps of data.", "Celle-ci, c'est trente dollars pour un mois, avec plein de data."],
+    ["Mathis", "Perfect, I'll take it. How do I get to Bondi from here?", "Parfait, je la prends. Comment je vais à Bondi d'ici ?"],
+    ["Shop assistant", "Take the train to the city, then catch the bus. Just tap your card.", "Prends le train jusqu'en ville, puis le bus. Valide juste avec ta carte."],
+    ["", "One hour later, Mathis sees the ocean for the first time. He smiles: the adventure is starting.", "Une heure plus tard, Mathis voit l'océan pour la première fois. Il sourit : l'aventure commence."]
+  ], qs:[
+    {after:4, q:"Where is Mathis staying first?", a:"In a hostel in Bondi", o:["At a friend's house","In a hotel in the city"]},
+    {after:8, q:"How much is the SIM card?", a:"Thirty dollars", o:["Thirteen dollars","Forty dollars"], why:"*thirty bucks* = trente dollars (bucks = dollars, à l'oral)."},
+    {after:9, q:"How does Mathis get to Bondi?", a:"By train, then by bus", o:["By taxi","On foot"]}
+  ]},
+  {id:"st2", em:"🏠", title:"La colocation de Coogee", sub:"Visiter une chambre et poser les bonnes questions", lines:[
+    ["", "On Saturday morning, Mathis goes to an inspection in Coogee.", "Samedi matin, Mathis va à une visite à Coogee."],
+    ["Jess", "Hi! You must be Mathis. Come in, this is the living room.", "Salut ! Tu dois être Mathis. Entre, voici le salon."],
+    ["Mathis", "Wow, it's really bright. How many people live here?", "Waouh, c'est vraiment lumineux. Combien de personnes vivent ici ?"],
+    ["Jess", "Four of us. Two Aussies, a Brazilian girl and me.", "On est quatre. Deux Australiens, une Brésilienne et moi."],
+    ["Mathis", "And how much is the rent?", "Et combien est le loyer ?"],
+    ["Jess", "Two eighty a week, bills included. The bond is two weeks' rent.", "Deux cent quatre-vingts par semaine, charges comprises. La caution, c'est deux semaines de loyer."],
+    ["Mathis", "That sounds fair. Is the beach far?", "Ça me paraît correct. La plage est loin ?"],
+    ["Jess", "It's a five-minute walk. We usually go for a swim before work.", "C'est à cinq minutes à pied. On va souvent se baigner avant le travail."],
+    ["Mathis", "That's amazing. When could I move in?", "C'est génial. Quand est-ce que je pourrais emménager ?"],
+    ["Jess", "Next Monday, if you want it. I'll send you the lease tonight.", "Lundi prochain, si tu la veux. Je t'envoie le bail ce soir."]
+  ], qs:[
+    {after:3, q:"How many people live in the house?", a:"Four", o:["Two","Five"]},
+    {after:5, q:"What does the rent include?", a:"The bills", o:["Breakfast","The bond"]},
+    {after:7, q:"How far is the beach?", a:"Five minutes on foot", o:["Five minutes by car","Fifteen minutes on foot"]},
+    {after:9, q:"When can Mathis move in?", a:"Next Monday", o:["Tonight","Next month"]}
+  ]},
+  {id:"st3", em:"☕", title:"Le service d'essai", sub:"Premier trial shift dans un café de Melbourne", lines:[
+    ["", "It's Mathis's trial shift at a busy café in Melbourne. He's a bit nervous.", "C'est le service d'essai de Mathis dans un café animé de Melbourne. Il est un peu stressé."],
+    ["Sam", "Morning! I'm Sam, the manager. Have you made coffee before?", "Salut ! Je suis Sam, le responsable. Tu as déjà fait du café ?"],
+    ["Mathis", "A little, in France. But I've never made a flat white.", "Un peu, en France. Mais je n'ai jamais fait de flat white."],
+    ["Sam", "No dramas, I'll show you. Today you're on the till and taking orders.", "Pas de souci, je vais te montrer. Aujourd'hui tu es à la caisse et tu prends les commandes."],
+    ["Customer", "Can I get a large long black and a banana bread, please?", "Je peux avoir un grand long black et un banana bread, s'il vous plaît ?"],
+    ["Mathis", "Sure! Is that for here or to go?", "Bien sûr ! Sur place ou à emporter ?"],
+    ["Customer", "To go. Sorry, I'm in a rush.", "À emporter. Désolée, je suis pressée."],
+    ["Mathis", "No worries. That'll be eleven fifty.", "Pas de souci. Ça fera onze cinquante."],
+    ["", "At the end of the day, Sam comes to see him.", "À la fin de la journée, Sam vient le voir."],
+    ["Sam", "You did really well, mate. Can you start on Monday? Seven to three.", "Tu t'es super bien débrouillé. Tu peux commencer lundi ? De sept à quinze heures."],
+    ["Mathis", "Yes, absolutely! Thanks heaps!", "Oui, carrément ! Merci beaucoup !"]
+  ], qs:[
+    {after:3, q:"What is Mathis doing today?", a:"Taking orders at the till", o:["Making all the coffees","Cleaning the kitchen"]},
+    {after:7, q:"How much does the customer pay?", a:"$11.50", o:["$15.50","$11.15"]},
+    {after:10, q:"What happens at the end of the day?", a:"Mathis gets the job", o:["Mathis has to come back for another trial","Sam says he's too slow"]}
+  ]},
+  {id:"st4", em:"🍓", title:"Les fraises du Queensland", sub:"Travail à la ferme, roster et argot", lines:[
+    ["", "To get his second-year visa, Mathis decides to work on a farm in Queensland.", "Pour obtenir son visa de deuxième année, Mathis décide de travailler dans une ferme du Queensland."],
+    ["Bruce", "G'day! You the new French bloke? I'm Bruce, your supervisor.", "Salut ! T'es le nouveau Français ? Moi c'est Bruce, ton superviseur."],
+    ["Mathis", "Yes, that's me. What time do we start?", "Oui, c'est moi. On commence à quelle heure ?"],
+    ["Bruce", "Six sharp. It gets too hot in the arvo, so we finish at two.", "Six heures pile. Il fait trop chaud l'aprem, donc on finit à deux heures."],
+    ["Mathis", "OK. How are we paid?", "OK. On est payés comment ?"],
+    ["Bruce", "By the hour this week. Check the roster on the board every Sunday.", "À l'heure cette semaine. Regarde le planning sur le tableau chaque dimanche."],
+    ["Bruce", "And don't forget your hat, sunnies and heaps of water. The sun's brutal here.", "Et n'oublie pas ton chapeau, tes lunettes et plein d'eau. Le soleil est violent ici."],
+    ["", "The first days are hard. Mathis's back hurts, but he makes friends with a Korean guy and two Germans.", "Les premiers jours sont durs. Mathis a mal au dos, mais il se fait des amis : un Coréen et deux Allemands."],
+    ["Mathis", "I reckon it's getting easier. I picked twice as much today!", "Je trouve que ça devient plus facile. J'ai cueilli deux fois plus aujourd'hui !"],
+    ["Bruce", "Good on ya, mate. Keep it up!", "Bravo, mon pote. Continue comme ça !"]
+  ], qs:[
+    {after:3, q:"Why do they finish at two?", a:"Because it's too hot in the afternoon", o:["Because the farm closes","Because Bruce goes home"], why:"*arvo* = afternoon."},
+    {after:6, q:"Where can Mathis find his schedule?", a:"On the board, every Sunday", o:["By email every morning","Bruce calls him"]},
+    {after:9, q:"What does 'Good on ya' mean?", a:"Well done", o:["Good morning","Be careful"]}
+  ]},
+  {id:"st5", em:"🍷", title:"Le dîner raté", sub:"Raconter une galère au passé", lines:[
+    ["", "Last Friday, Mathis wanted to cook a French dinner for his housemates.", "Vendredi dernier, Mathis voulait cuisiner un dîner français pour ses colocs."],
+    ["", "He went to the supermarket and bought everything for a beef bourguignon.", "Il est allé au supermarché et a tout acheté pour un bœuf bourguignon."],
+    ["", "While the meat was cooking, Jess called him from the beach.", "Pendant que la viande cuisait, Jess l'a appelé depuis la plage."],
+    ["Jess", "Come down, the sunset is incredible!", "Descends, le coucher de soleil est incroyable !"],
+    ["", "He forgot the pot on the stove. When he came back, the kitchen was full of smoke.", "Il a oublié la casserole sur le feu. Quand il est revenu, la cuisine était pleine de fumée."],
+    ["Mathis", "Oh no! I've burnt everything!", "Oh non ! J'ai tout brûlé !"],
+    ["Jess", "Don't stress, it happens. Let's order pizza and you can try again next week.", "T'inquiète, ça arrive. Commandons une pizza et tu réessaieras la semaine prochaine."],
+    ["", "In the end, they ate pizza on the balcony and laughed about it all night.", "Finalement, ils ont mangé des pizzas sur le balcon et en ont ri toute la soirée."]
+  ], qs:[
+    {after:1, q:"What did Mathis want to cook?", a:"A beef bourguignon", o:["A pizza","A barbecue"]},
+    {after:4, q:"What happened while he was at the beach?", a:"The food burnt", o:["Someone ate the food","The oven broke"]},
+    {after:7, q:"How did the evening end?", a:"They ate pizza and laughed", o:["They went to a restaurant","Everyone went to bed hungry"]}
+  ]},
+  {id:"st6", em:"🚐", title:"Le road trip", sub:"Acheter un van, négocier, partir", lines:[
+    ["", "After six months in Sydney, Mathis wants to travel up the east coast.", "Après six mois à Sydney, Mathis veut remonter la côte est."],
+    ["", "He finds a van on Gumtree: 2008, a bed in the back, eight thousand dollars.", "Il trouve un van sur Gumtree : 2008, un lit à l'arrière, huit mille dollars."],
+    ["Seller", "She's a great van. Never broken down, not once.", "C'est un super van. Jamais tombé en panne, pas une fois."],
+    ["Mathis", "It looks good, but the tyres are quite old. Would you take seven thousand?", "Il a l'air bien, mais les pneus sont assez vieux. Vous accepteriez sept mille ?"],
+    ["Seller", "Hmm, seven and a half, and I'll throw in the camping gear.", "Hmm, sept mille cinq, et je vous laisse le matériel de camping."],
+    ["Mathis", "Deal!", "Marché conclu !"],
+    ["", "Two weeks later, Mathis and two friends leave for Byron Bay. They're going to drive for three months.", "Deux semaines plus tard, Mathis et deux amis partent pour Byron Bay. Ils vont rouler pendant trois mois."],
+    ["Mathis", "If I'd known Australia was this beautiful, I would have come years ago!", "Si j'avais su que l'Australie était aussi belle, je serais venu il y a des années !"]
+  ], qs:[
+    {after:1, q:"How much did the seller first ask for?", a:"$8,000", o:["$7,000","$7,500"]},
+    {after:5, q:"What was the final price?", a:"$7,500 with the camping gear", o:["$7,000 without the camping gear","$8,000 with new tyres"]},
+    {after:6, q:"How long is the trip going to last?", a:"Three months", o:["Two weeks","Six months"]}
+  ]}
+];
+
+/* Expressions du jour : [anglais, français, exemple] */
+ME.expressions = [
+  ["No worries","Pas de souci / de rien","— Thanks for your help! — No worries!"],
+  ["It's not my cup of tea","Ce n'est pas mon truc","Horror films aren't my cup of tea."],
+  ["Break a leg!","Bonne chance ! (merde !)","You have an interview today? Break a leg!"],
+  ["I'm all ears","Je suis tout ouïe","Tell me everything, I'm all ears."],
+  ["Piece of cake","Fastoche","The exam was a piece of cake."],
+  ["Hit the road","Prendre la route","It's late, let's hit the road."],
+  ["Call it a day","S'arrêter là pour aujourd'hui","We've worked enough, let's call it a day."],
+  ["Under the weather","Pas dans son assiette","I'm feeling a bit under the weather today."],
+  ["Spill the beans","Vendre la mèche","Come on, spill the beans! What happened?"],
+  ["It's up to you","C'est toi qui vois","Pizza or sushi? It's up to you."],
+  ["Fair enough","C'est juste / d'accord","— I'm too tired to go out. — Fair enough."],
+  ["I can't be bothered","J'ai la flemme","I can't be bothered to cook tonight."],
+  ["Long time no see!","Ça fait longtemps !","Hey Tom! Long time no see!"],
+  ["To be honest","Pour être honnête","To be honest, I didn't like it."],
+  ["What's the catch?","C'est quoi l'arnaque ?","A free room by the beach? What's the catch?"],
+  ["Keep me posted","Tiens-moi au courant","Keep me posted about the job."],
+  ["Better late than never","Mieux vaut tard que jamais","You finally called! Better late than never."],
+  ["Hang in there","Tiens bon","Exams are almost over, hang in there!"],
+  ["I'm running late","Je suis en retard","Sorry, I'm running late, I'll be there in ten."],
+  ["Out of the blue","Tout à coup, sans prévenir","She called me out of the blue."],
+  ["On the same page","Sur la même longueur d'onde","Let's make sure we're on the same page."],
+  ["Give it a go","Tenter le coup","You've never surfed? Give it a go!"],
+  ["It's a rip-off","C'est de l'arnaque (trop cher)","Twelve dollars for a beer? It's a rip-off!"],
+  ["Sleep on it","La nuit porte conseil","Don't decide now, sleep on it."],
+  ["Cut to the chase","Aller droit au but","Let's cut to the chase: how much?"],
+  ["My bad","Ma faute, désolé","Oops, I took your seat. My bad!"],
+  ["Same old, same old","Toujours pareil","— How's work? — Same old, same old."],
+  ["I'm keen","Je suis partant","A barbecue on Sunday? I'm keen!"],
+  ["Suit yourself","Comme tu veux","You don't want to come? Suit yourself."],
+  ["Get the hang of it","Prendre le coup de main","Driving on the left is weird, but you'll get the hang of it."],
+  ["It's been ages","Ça fait une éternité","It's been ages since I saw my family."],
+  ["Bite the bullet","Prendre son courage à deux mains","I bit the bullet and called the landlord."],
+  ["No way!","Pas possible !","You got the job? No way!"],
+  ["Make ends meet","Joindre les deux bouts","It's hard to make ends meet in Sydney."],
+  ["Hit the books","Se mettre à réviser","I need to hit the books this weekend."],
+  ["As far as I know","Pour autant que je sache","As far as I know, the shop is closed on Sunday."],
+  ["Take it easy","Doucement / repose-toi","You worked all week, take it easy."],
+  ["Over the moon","Aux anges","She was over the moon about her visa."],
+  ["Learn the ropes","Apprendre les ficelles","The first week, you'll learn the ropes."],
+  ["She'll be right","Ça va aller (australien)","Don't worry about the car, she'll be right."]
+];
