@@ -3,7 +3,7 @@
 Appli d'anglais de Mathis (Erasmus Győr 2026–27, puis Australie), installable sur iPhone, façon « chemin d'unités + série de jours ».
 
 - Site : **https://mathis-english-app.netlify.app** (compte Netlify Google, publié depuis la copie `Mathibobgtt/mathis-english`)
-- Les modifications se font ici (`Mathibobgt/mathis-english`) ; l'action `.github/workflows/sync.yml` les copie vers `Mathibobgtt/mathis-english` toutes les 30 min (ou à la main : onglet Actions › Run workflow), ce qui déclenche la mise en ligne.
+- Les modifications se font ici (`Mathibobgt/mathis-english`) ; l'action `.github/workflows/sync.yml` les fusionne dans `Mathibobgtt/mathis-english` toutes les 30 min (ou à la main : onglet Actions › Run workflow), ce qui déclenche la mise en ligne.
 - `site/` : l'appli (page, styles, moteur `app.js`, contenu dans `site/content/`)
   - `s1.js` à `s5.js` : les 27 unités (5 parcours), `fiches.js` : l'onglet Cours, `core.js` : sons, missions, sujets d'oral
   - `legacy.js` : contenu repris de la première version (leçons 1-4, Ciné 1-2)
