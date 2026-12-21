@@ -284,7 +284,7 @@ F({id:"faux-amis", cat:"Pièges et confusions", em:"🎭", title:"Les faux amis"
     ["to rest","se reposer","rester","to stay"],["a location","un emplacement","une location","a rental"],["formation","une formation (géologique)","une formation (cours)","training"],["preservative","conservateur","préservatif","condom"]]},
   {t:"tip", label:"Le plus fréquent", x:"*Actually, I live in Győr* = **En fait**, j'habite à Győr. Pour dire « actuellement » : *At the moment / Currently, I live in Győr.*"}
 ]});
-F({id:"make-do", cat:"Pièges et confusions", em:"🛠️", title:"Make ou do ?", sub:"Les deux veulent dire « faire »", keys:"make do faire", blocks:[
+F({id:"make-do", cat:"Les mots clés", em:"🛠️", title:"Make ou do ?", sub:"Les deux veulent dire « faire »", keys:"make do faire", blocks:[
   {t:"p", x:"**do** = une activité, une tâche (on fait quelque chose). **make** = on crée, on produit quelque chose."},
   {t:"table", head:["do","make"], rows:[["do homework","make a mistake"],["do the dishes","make a decision"],["do sport / exercise","make money"],["do the shopping","make friends"],["do business","make a plan"],["do your best","make a phone call"],["do a job","make dinner / a coffee"],["do me a favour","make noise"]]},
   {t:"trap", bad:"I did a mistake.", good:"I made a mistake."},
@@ -323,10 +323,7 @@ F({id:"still-yet-already", cat:"Pièges et confusions", em:"⏰", title:"Still, 
   {t:"trap", bad:"I don't smoke still.", good:"I don't smoke anymore."},
   {t:"trap", bad:"Can you repeat still?", good:"Can you say that again?"}
 ]});
-F({id:"get", cat:"Pièges et confusions", em:"🧲", title:"Les 10 sens de « get »", sub:"Le verbe le plus utilisé à l'oral", keys:"get got devenir obtenir recevoir arriver", blocks:[
-  {t:"table", head:["Sens","Exemple","Traduction"], rows:[["recevoir","I got a message.","J'ai reçu un message."],["obtenir, acheter","I need to get a SIM card.","Je dois acheter une carte SIM."],["devenir","It's getting cold.","Il commence à faire froid."],["arriver","When did you get here?","Tu es arrivé quand ?"],["comprendre","I don't get it.","Je ne comprends pas."],["aller chercher","I'll get the drinks.","Je vais chercher les boissons."],["prendre (transport)","Let's get a taxi.","Prenons un taxi."],["avoir (have got)","I've got two brothers.","J'ai deux frères."],["se lever","I get up at 7.","Je me lève à 7 h."],["s'entendre","We get along well.","On s'entend bien."]]},
-  {t:"tip", label:"Astuce", x:"À l'oral, quand tu ne trouves pas le verbe exact, **get** marche souvent : *get better* (aller mieux), *get lost* (se perdre), *get married* (se marier), *get ready* (se préparer)."}
-]});
+
 
 /* ---------- Ajouts ---------- */
 F({id:"nombres", cat:"Les bases", em:"🔢", title:"Nombres, prix, heures, dates", sub:"thirteen ou thirty, $12.50, the 3rd of May", keys:"numbers nombres prix heure date time price", blocks:[
@@ -442,4 +439,59 @@ F({id:"discours-rapporte", cat:"Oral naturel", em:"🗨️", title:"Rapporter ce
   {t:"ex", en:"He told me **to** call him. / He told me **not to** worry.", fr:"Il m'a dit de l'appeler. / de ne pas m'inquiéter."},
   {t:"trap", bad:"He said me…", good:"He told me…"},
   {t:"trap", bad:"She asked where did I live.", good:"She asked where I lived."}
+]});
+
+/* ---------- Les mots clés ---------- */
+F({id:"get", cat:"Les mots clés", em:"🧲", title:"GET : le verbe n°1 de l'oral", sub:"get / got / got : obtenir, devenir, arriver, comprendre, prendre", keys:"get got gotten obtenir devenir arriver comprendre", blocks:[
+  {t:"p", x:"**get → got → got** (*gotten* aux USA). C'est un des verbes les plus utilisés à l'oral : les natifs le mettent partout à la place d'un verbe plus précis. À l'écrit formel, on préfère le verbe exact (*receive, become, understand…*)."},
+  {t:"h", x:"Les 5 sens de base"},
+  {t:"table", head:["Sens","Exemple","Traduction"], rows:[["obtenir, recevoir","I **got** your message. She **got** a job.","J'ai reçu ton message. Elle a trouvé un job."],["devenir","I'm **getting** tired. It's **getting** late.","Je commence à fatiguer. Il se fait tard."],["arriver","What time did you **get home**? How do I **get to** the beach?","Tu es rentré à quelle heure ? Comment je vais à la plage ?"],["comprendre","I **get it**. I don't **get it**.","Je comprends. Je ne comprends pas."],["prendre, acheter","Let's **get** a coffee. We **got** a taxi.","Allons prendre un café. On a pris un taxi."]]},
+  {t:"trap", bad:"I arrived to home.", good:"I got home.", note:"Pas de *to* devant *home*."},
+  {t:"h", x:"À apprendre en priorité"},
+  {t:"words", items:[["I get it / I don't get it","je comprends / je ne comprends pas"],["get up","se lever"],["get home / get back","rentrer / revenir"],["get on / get off","monter / descendre (bus, train)"],["I'm getting tired / it's getting late","je commence à fatiguer / il se fait tard"],["get ready","se préparer"],["Can I get a…?","Je peux avoir un… ? (au café)"]]},
+  {t:"tip", label:"La suite", x:"Les phrasal verbs avec get (get along, get over, get rid of…) sont dans la fiche « GET : les phrasal verbs »."}
+]});
+F({id:"get-phrasal", cat:"Les mots clés", em:"🧲", title:"GET : les phrasal verbs", sub:"get up, get in/out, get on/off, get along, get over…", keys:"get up get on get off get in get out get along get over get rid get by", blocks:[
+  {t:"table", head:["Phrasal verb","Sens","Exemple"], rows:[["get up","se lever","I get up at 7."],["get in / get out (of)","monter / descendre d'une **voiture, d'un taxi**","Get in the car!"],["get on / get off","monter / descendre d'un **bus, train, avion, vélo**","Get off at Central."],["get back","revenir, rentrer","When are you getting back?"],["get along (with)","bien s'entendre (avec)","I get along with my flatmates."],["get over","se remettre de","She got over the flu."],["get rid of","se débarrasser de","Get rid of that old sofa."],["get by","se débrouiller","My English is enough to get by."],["get together","se retrouver","Let's get together on Friday."],["get used to + -ing","s'habituer à","I'm getting used to driving on the left."]]},
+  {t:"tip", label:"Astuce in / on", x:"Si tu peux **marcher debout dedans** (bus, train, avion) → **on / off**. Si tu dois **te baisser pour entrer** (voiture, taxi) → **in / out**."},
+  {t:"trap", bad:"I get off the car.", good:"I get out of the car."}
+]});
+F({id:"take", cat:"Les mots clés", em:"✋", title:"TAKE", sub:"take time, take a photo, take off, take place", keys:"take took taken prendre", blocks:[
+  {t:"p", x:"**take → took → taken**. Le sens de base est « prendre », mais il sert surtout dans des expressions toutes faites."},
+  {t:"words", items:[["It takes 10 minutes.","Ça prend 10 minutes."],["How long does it take?","Combien de temps ça prend ?"],["take a photo / a shower / a break","prendre une photo / une douche / une pause"],["take an exam","passer un examen (≠ pass = réussir)"],["take off","décoller ; enlever un vêtement"],["take place","avoir lieu"],["take part in","participer à"],["take it easy","se détendre, y aller doucement"],["take care!","prends soin de toi !"],["take after","ressembler à (un parent)"]]},
+  {t:"trap", bad:"Can you make a photo?", good:"Can you take a photo?"},
+  {t:"trap", bad:"It needs two hours.", good:"It takes two hours."}
+]});
+F({id:"go-come", cat:"Les mots clés", em:"🚶", title:"GO et COME", sub:"aller / venir, et leurs expressions", keys:"go went gone come came going on come on", blocks:[
+  {t:"p", x:"**go → went → gone** : aller (s'éloigner). **come → came → come** : venir (se rapprocher de la personne à qui tu parles)."},
+  {t:"trap", bad:"Wait, I arrive!", good:"Wait, I'm coming!", note:"« J'arrive » (vers toi) → **I'm coming**."},
+  {t:"words", items:[["How's it going?","Ça va ?"],["What's going on?","Qu'est-ce qui se passe ?"],["go out","sortir"],["go on","continuer"],["go ahead","vas-y"],["go wrong","mal tourner"],["come on!","allez ! / sérieux ?"],["come back","revenir"],["come in","entrer"],["come up with","trouver (une idée)"],["come across","tomber sur"]]},
+  {t:"tip", label:"been ou gone ?", x:"*I've **been** to Bali* = j'y suis allé (et revenu). *He's **gone** to Bali* = il est parti là-bas."}
+]});
+F({id:"put", cat:"Les mots clés", em:"📦", title:"PUT", sub:"put on, put off, put up with, put away", keys:"put mettre on off up with away", blocks:[
+  {t:"p", x:"**put → put → put** (même forme au présent, au passé et au participe). Sens de base : mettre, poser."},
+  {t:"words", items:[["put on","mettre (vêtement), allumer"],["put off","repousser, reporter"],["put up with","supporter (une situation, quelqu'un)"],["put away","ranger"],["put back","remettre à sa place"],["put down","poser"],["put out","éteindre (un feu, une cigarette)"],["put up","monter (une tente), afficher"],["put someone up","héberger quelqu'un"],["put on weight","prendre du poids"]]},
+  {t:"trap", bad:"I can't support the noise.", good:"I can't put up with the noise.", note:"*support* = soutenir."},
+  {t:"trap", bad:"I putted it here.", good:"I put it here."}
+]});
+F({id:"look", cat:"Les mots clés", em:"👀", title:"LOOK", sub:"look at, look for, look after, look forward to, look like", keys:"look at for after forward like up", blocks:[
+  {t:"words", items:[["look at","regarder"],["look for","chercher"],["look after","s'occuper de"],["look forward to + -ing","avoir hâte de"],["look like + nom","ressembler à"],["look + adjectif","avoir l'air (you look tired)"],["look up","chercher (un mot, une info)"],["look out!","attention !"],["look around","jeter un œil, faire le tour"],["look into","se pencher sur"],["look up to","admirer"]]},
+  {t:"trap", bad:"I search a job.", good:"I'm looking for a job."},
+  {t:"trap", bad:"You look like tired.", good:"You look tired.", note:"*look like* + nom ; *look* + adjectif."},
+  {t:"trap", bad:"I look forward to see you.", good:"I look forward to seeing you."}
+]});
+F({id:"give-keep", cat:"Les mots clés", em:"🤲", title:"GIVE et KEEP", sub:"give up, give back, keep going, keep in touch", keys:"give gave given keep kept up back going touch", blocks:[
+  {t:"p", x:"**give → gave → given** (donner). **keep → kept → kept** (garder). Avec *keep* et *give up*, le verbe qui suit est en **-ing** : *keep going, give up smoking*."},
+  {t:"words", items:[["give up (+ -ing)","abandonner, arrêter"],["give back","rendre"],["give someone a hand","donner un coup de main"],["give someone a call","passer un coup de fil"],["give it a try / give it a go","essayer"],["keep going","continuer"],["keep in touch","rester en contact"],["keep an eye on","surveiller"],["keep up with","suivre le rythme"],["keep the change","gardez la monnaie"]]},
+  {t:"trap", bad:"Don't abandon!", good:"Don't give up!"},
+  {t:"trap", bad:"Keep to go!", good:"Keep going!"}
+]});
+F({id:"turn-run-work", cat:"Les mots clés", em:"🔄", title:"TURN, RUN et WORK", sub:"turn on/off, turn out, run out of, run into, work out", keys:"turn run work on off out into", blocks:[
+  {t:"table", head:["Expression","Sens","Exemple"], rows:[["turn on / off","allumer / éteindre","Turn off the lights."],["turn up / down","monter / baisser (le son)","Turn the music down."],["turn down","refuser","He turned down the offer."],["turn out","s'avérer","It turned out great."],["run out of","ne plus avoir de","We've run out of milk."],["run into","tomber sur quelqu'un","I ran into Jess."],["be running late","être en retard","Sorry, I'm running late."],["run a business","gérer une entreprise","She runs a café."],["work out","faire du sport ; trouver ; bien se passer","I work out daily. It'll work out."]]},
+  {t:"trap", bad:"Close the light. / Open the TV.", good:"Turn off the light. / Turn on the TV."}
+]});
+F({id:"petits-mots", cat:"Les mots clés", em:"💬", title:"Les petits mots qui rendent fluide", sub:"actually, basically, anyway, stuff, pretty, kind of, like", keys:"actually basically anyway stuff thing pretty kind of like literally by the way", blocks:[
+  {t:"p", x:"Ces mots ne changent pas le sens de la phrase, mais ils te donnent du temps pour réfléchir et rendent ton anglais **naturel**. Les natifs en mettent partout."},
+  {t:"words", items:[["actually","en fait (≠ actuellement)"],["basically","en gros"],["anyway","bref, bon (pour changer de sujet)"],["stuff","des trucs, des affaires (jamais de -s)"],["the thing is…","le truc, c'est que…"],["pretty + adjectif","plutôt (pretty good, pretty expensive)"],["kind of / sort of","un peu, genre"],["like","genre (à l'oral)"],["literally","carrément"],["by the way","au fait"],["I mean…","je veux dire…"],["you know…","tu vois…"]]},
+  {t:"tip", label:"Attention", x:"N'en mets pas dans chaque phrase : 1 ou 2 par réponse, c'est parfait. Et à l'écrit formel (e-mail pro), on les évite."}
 ]});
