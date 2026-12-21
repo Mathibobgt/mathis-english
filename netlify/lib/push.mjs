@@ -5,16 +5,25 @@ import crypto from "node:crypto";
 export function store(){ return getStore("push-subs"); }
 export function keyOf(endpoint){ return crypto.createHash("sha256").update(String(endpoint)).digest("hex").slice(0, 40); }
 
-let ready = false;
-export function setup(){
-  if (ready) return;
-  const pub = process.env.VAPID_PUBLIC_KEY, priv = process.env.VAPID_PRIVATE_KEY;
-  if (!pub || !priv) throw new Error("VAPID keys missing");
-  webpush.setVapidDetails(process.env.VAPID_SUBJECT || "mailto:mathis-english@example.com", pub, priv);
-  ready = true;
+/* Clés VAPID : variables d'environnement si présentes, sinon générées une fois et gardées dans Netlify Blobs */
+let keys = null;
+export async function vapid(){
+  if (keys) return keys;
+  if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY){
+    keys = {publicKey: process.env.VAPID_PUBLIC_KEY, privateKey: process.env.VAPID_PRIVATE_KEY};
+  } else {
+    const cfg = getStore("push-config");
+    keys = await cfg.get("vapid", {type: "json"});
+    if (!keys || !keys.publicKey){
+      keys = webpush.generateVAPIDKeys();
+      await cfg.setJSON("vapid", keys);
+    }
+  }
+  webpush.setVapidDetails(process.env.VAPID_SUBJECT || "https://mathis-english-app.netlify.app", keys.publicKey, keys.privateKey);
+  return keys;
 }
 export async function send(rec, payload){
-  setup();
+  await vapid();
   try{
     await webpush.sendNotification(rec.sub, JSON.stringify(payload), {TTL: 6 * 3600, urgency: "normal"});
     return {ok: true};

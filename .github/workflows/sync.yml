@@ -1,0 +1,26 @@
+# Copie automatiquement les mises à jour de Mathibobgt/mathis-english vers Mathibobgtt/mathis-english
+# (le compte Netlify « mathis-english-app » publie depuis la copie Mathibobgtt)
+name: Synchroniser la copie Mathibobgtt
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: github.repository == 'Mathibobgtt/mathis-english'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Récupérer la version de Mathibobgt et la publier ici
+        run: |
+          git remote add upstream https://github.com/Mathibobgt/mathis-english.git
+          git fetch upstream main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse upstream/main)" ]; then
+            git push origin upstream/main:main --force
+          else
+            echo "Déjà à jour"
+          fi

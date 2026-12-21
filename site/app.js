@@ -2,7 +2,6 @@
 (function(){
 'use strict';
 
-const VAPID_PUBLIC = "BKuwnqy28O7KwEXX8a6c4YMcSS0x7BvU78c2w_fPYGjkdgsmLdxd8NmtIBQ928zQNO-_1sfHLmyhH1coWGF9-xE";
 const ME = window.ME;
 const UNITS = ME.units;
 const FICHES = ME.fiches;
@@ -1143,7 +1142,10 @@ async function pushEnable(){
     if (perm !== "granted"){ toast("Notifications refusées"); render(); return; }
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
-    if (!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey: b64ToU8(VAPID_PUBLIC)});
+    if (!sub){
+      const k = await fetch("/api/push/key").then(r => r.json());
+      sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey: b64ToU8(k.publicKey)});
+    }
     state.push.on = true; state.push.endpoint = sub.endpoint; save();
     await pushSync(sub);
     toast("Rappels activés 🔔");

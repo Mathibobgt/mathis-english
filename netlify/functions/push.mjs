@@ -1,11 +1,12 @@
 /* API des rappels : /api/push/subscribe | done | test | unsubscribe */
-import { store, keyOf, send, json } from "../lib/push.mjs";
+import { store, keyOf, send, json, vapid } from "../lib/push.mjs";
 
 function validTz(tz){ try{ new Intl.DateTimeFormat("en", {timeZone: tz}); return true; }catch(e){ return false; } }
 
 export default async (req) => {
-  if (req.method !== "POST") return json({error: "method"}, 405);
   const action = new URL(req.url).pathname.split("/").pop();
+  if (req.method === "GET" && action === "key") return json({publicKey: (await vapid()).publicKey});
+  if (req.method !== "POST") return json({error: "method"}, 405);
   let body;
   try{ body = await req.json(); }catch(e){ return json({error: "json"}, 400); }
   if (JSON.stringify(body).length > 5000) return json({error: "too big"}, 413);
