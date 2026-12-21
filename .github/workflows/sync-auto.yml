@@ -1,0 +1,32 @@
+# Récupère les mises à jour de Mathibobgt/mathis-english et les fusionne dans Mathibobgtt/mathis-english
+# (le projet Netlify « mathis-english-app » publie depuis la copie Mathibobgtt). Rien n'est effacé : simple fusion.
+name: Synchro auto (toutes les 30 min)
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: sync-copie
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    if: github.repository == 'Mathibobgtt/mathis-english'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fusionner la version de Mathibobgt
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/Mathibobgt/mathis-english.git
+          git fetch upstream main
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            echo "Déjà à jour"
+            exit 0
+          fi
+          git merge --no-edit -X theirs upstream/main
+          git push origin HEAD:main
