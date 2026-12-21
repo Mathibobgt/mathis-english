@@ -1,0 +1,329 @@
+/* Fiches de cours (onglet Cours) */
+const F = (o) => ME.fiche(o);
+
+/* ---------- Grammaire de base ---------- */
+F({id:"present-simple", cat:"Les bases", em:"🧱", title:"Le présent simple", sub:"Habitudes, faits, et le -s de he / she / it", keys:"present simple s does", blocks:LEGACY.l1.blocks});
+F({id:"questions", cat:"Les bases", em:"❓", title:"Poser des questions", sub:"Do, does, be, et les mots interrogatifs", keys:"question do does where what how", blocks:LEGACY.l2.blocks});
+F({id:"negation", cat:"Les bases", em:"🚫", title:"La négation", sub:"don't, doesn't, isn't, une seule négation", keys:"negative don't doesn't never any", blocks:LEGACY.l3.blocks});
+F({id:"present-continu", cat:"Les bases", em:"⏳", title:"Le présent continu", sub:"I'm working : ce qui se passe maintenant", keys:"continuous ing now", blocks:LEGACY.l4.blocks});
+F({id:"frequence", cat:"Les bases", em:"🔁", title:"Fréquence et « il y a »", sub:"always, usually, never · there is / there are", keys:"always usually often never there is there are", blocks:[
+  {t:"h", x:"Les adverbes de fréquence"},
+  {t:"table", head:["Mot","Sens","≈ %"], rows:[["always","toujours","100 %"],["usually","d'habitude","80 %"],["often","souvent","60 %"],["sometimes","parfois","40 %"],["rarely","rarement","10 %"],["never","jamais","0 %"]]},
+  {t:"p", x:"**Place** : juste **avant le verbe**, mais **après be**."},
+  {t:"ex", en:"I **usually** wake up at 7.", fr:"Je me réveille d'habitude à 7 h."},
+  {t:"ex", en:"She **is always** late.", fr:"Elle est toujours en retard."},
+  {t:"trap", bad:"I go always to the gym.", good:"I always go to the gym.", note:"Pas comme en français : l'adverbe ne se met pas après le verbe."},
+  {t:"tip", label:"Combien de fois ?", x:"*once* (une fois), *twice* (deux fois), puis *three times, four times…* + *a day / a week / a month*. **How often…?** = tous les combien ?"},
+  {t:"h", x:"Il y a = there is / there are"},
+  {t:"ex", en:"**There is** a bakery near my flat.", fr:"Il y a une boulangerie près de chez moi."},
+  {t:"ex", en:"**There are** two Spanish guys in my building.", fr:"Il y a deux Espagnols dans mon immeuble."},
+  {t:"ex", en:"**Is there** a bank near here?", fr:"Il y a une banque près d'ici ?"},
+  {t:"trap", bad:"It has a supermarket here.", good:"There's a supermarket here.", note:"« Il y a » ne se traduit jamais par *it has*."},
+  {t:"tip", label:"Attention", x:"« Il y a deux ans » (temps) = **two years ago**, pas *there is*."}
+]});
+
+/* ---------- Le passé ---------- */
+F({id:"preterit", cat:"Le passé", em:"⏪", title:"Le prétérit (passé simple)", sub:"worked, played : une action finie dans le passé", keys:"past ed preterit yesterday ago", blocks:[
+  {t:"h", x:"Quand l'utiliser"},
+  {t:"p", x:"Pour une action **terminée**, à un moment **passé** : *yesterday, last week, in 2024, two days ago, when I was a kid*. En français, c'est souvent le passé composé : « j'ai travaillé » = **I worked**."},
+  {t:"h", x:"La forme : verbe + -ed"},
+  {t:"p", x:"C'est la **même forme pour tout le monde** : I worked, she worked, they worked. Pas de -s !"},
+  {t:"table", head:["Le verbe finit par…","Règle","Exemple"], rows:[["-e","+ d","live → live==d=="],["consonne + y","y → ied","study → stud==ied=="],["voyelle + y","+ ed","play → play==ed=="],["1 voyelle + 1 consonne (court)","on double","stop → sto==pp==ed"]]},
+  {t:"h", x:"La prononciation du -ed"},
+  {t:"sound", ipa:"/t/", label:"après p, k, f, s, sh, ch", when:"", words:["worked","stopped","watched"]},
+  {t:"sound", ipa:"/d/", label:"après les autres sons", when:"", words:["played","lived","called"]},
+  {t:"sound", ipa:"/ɪd/", label:"après t ou d : une syllabe en plus", when:"", words:["wanted","needed","visited"]},
+  {t:"trap", bad:"I have worked yesterday.", good:"I worked yesterday.", note:"Avec un moment précis du passé, jamais *have + participe*."},
+  {t:"tip", label:"ago", x:"*il y a deux jours* = **two days ago**. Le mot *ago* se place **après** la durée."}
+]});
+F({id:"irreguliers", cat:"Le passé", em:"🧠", title:"Les verbes irréguliers", sub:"Les 40 qu'il faut connaître par cœur", keys:"irregular went saw had got bought", blocks:[
+  {t:"p", x:"Ces verbes ne prennent pas -ed. Ce sont justement les **plus utilisés** : impossible de raconter quoi que ce soit sans eux. Apprends-les par petits groupes, à voix haute."},
+  {t:"table", head:["Verbe","Prétérit","Participe","Sens"], rows:[
+    ["be","was / were","been","être"],["have","had","had","avoir"],["do","did","done","faire"],["go","went","gone","aller"],["get","got","got","obtenir, devenir"],
+    ["make","made","made","faire, fabriquer"],["say","said","said","dire"],["tell","told","told","raconter, dire à"],["see","saw","seen","voir"],["come","came","come","venir"],
+    ["take","took","taken","prendre"],["give","gave","given","donner"],["know","knew","known","savoir, connaître"],["think","thought","thought","penser"],["find","found","found","trouver"],
+    ["leave","left","left","partir, laisser"],["meet","met","met","rencontrer"],["buy","bought","bought","acheter"],["bring","brought","brought","apporter"],["eat","ate","eaten","manger"],
+    ["drink","drank","drunk","boire"],["sleep","slept","slept","dormir"],["feel","felt","felt","ressentir"],["keep","kept","kept","garder"],["lose","lost","lost","perdre"],
+    ["pay","paid","paid","payer"],["send","sent","sent","envoyer"],["spend","spent","spent","dépenser, passer (du temps)"],["write","wrote","written","écrire"],["speak","spoke","spoken","parler"],
+    ["drive","drove","driven","conduire"],["fly","flew","flown","voler, prendre l'avion"],["begin","began","begun","commencer"],["swim","swam","swum","nager"],["run","ran","run","courir"],
+    ["sit","sat","sat","s'asseoir"],["stand","stood","stood","être debout"],["understand","understood","understood","comprendre"],["forget","forgot","forgotten","oublier"],["put","put","put","mettre"]]},
+  {t:"tip", label:"Astuce", x:"Le **prétérit** sert pour raconter (*I went*). Le **participe** sert avec *have* (*I have gone*) et au passif (*it was made*)."}
+]});
+F({id:"did", cat:"Le passé", em:"🔎", title:"Questions et négation au passé", sub:"Did you…? I didn't…", keys:"did didn't past question", blocks:[
+  {t:"p", x:"Même logique qu'au présent avec *do / does*, mais avec **did** pour tout le monde. Et le verbe redevient **nu** : c'est *did* qui porte le passé."},
+  {t:"formula", parts:[["Did","auxiliaire",1],["you","sujet"],["go","verbe nu",1],["out?","complément"]]},
+  {t:"ex", en:"**Did** you **sleep** well?", fr:"Tu as bien dormi ?"},
+  {t:"ex", en:"I **didn't understand**.", fr:"Je n'ai pas compris."},
+  {t:"ex", en:"Where **did** you **go**?", fr:"Où es-tu allé ?"},
+  {t:"trap", bad:"Did you went?", good:"Did you go?", note:"Un seul passé par phrase : did + verbe nu."},
+  {t:"trap", bad:"I didn't saw it.", good:"I didn't see it."},
+  {t:"h", x:"Le cas spécial : quand who / what est le sujet"},
+  {t:"ex", en:"**What happened?**", fr:"Qu'est-ce qui s'est passé ? (pas *What did happen?*)"},
+  {t:"ex", en:"**Who called** you?", fr:"Qui t'a appelé ?"},
+  {t:"tip", label:"Avec be", x:"*be* n'a pas besoin de did : **Were** you tired? **Was** it good? I **wasn't** there."}
+]});
+F({id:"passe-continu", cat:"Le passé", em:"🎞️", title:"Was / were et le passé continu", sub:"I was walking when… : décor + action", keys:"was were past continuous while when", blocks:[
+  {t:"h", x:"Was ou were ?"},
+  {t:"table", head:["Sujet","be au passé"], rows:[["I / he / she / it","**was**"],["you / we / they","**were**"]]},
+  {t:"h", x:"Le passé continu = l'imparfait « en train de »"},
+  {t:"p", x:"**was / were + verbe-ing**. Il décrit une action **en cours** à un moment du passé : le décor de l'histoire."},
+  {t:"ex", en:"At 8, I **was cooking**.", fr:"À 8 h, je cuisinais."},
+  {t:"h", x:"La combinaison magique pour raconter"},
+  {t:"p", x:"Action longue (décor) au **passé continu** + action courte qui l'interrompt au **prétérit**."},
+  {t:"ex", en:"I **was walking** home **when** it **started** to rain.", fr:"Je rentrais quand il a commencé à pleuvoir."},
+  {t:"ex", en:"**While** I **was cooking**, my phone **rang**.", fr:"Pendant que je cuisinais, mon téléphone a sonné."},
+  {t:"tip", label:"Pour raconter une histoire", x:"Commence par le décor : *It was a sunny day. I was sitting on the beach…* puis enchaîne les actions : *Suddenly, a guy came and asked…*"}
+]});
+F({id:"present-perfect", cat:"Le passé", em:"🔗", title:"Le present perfect", sub:"have + participe : le passé relié au présent", keys:"present perfect have been ever never already yet just", blocks:[
+  {t:"formula", parts:[["I","sujet"],["have","have / has",1],["lived","participe passé",1],["here","complément"]]},
+  {t:"h", x:"Les 3 cas où on l'utilise"},
+  {t:"p", x:"**1. Depuis** (ça dure encore) : avec *for* et *since*."},
+  {t:"ex", en:"I**'ve lived** here **since** September.", fr:"J'habite ici depuis septembre."},
+  {t:"p", x:"**2. Expérience** (sans dire quand) : avec *ever, never*."},
+  {t:"ex", en:"**Have** you **ever been** to Australia?", fr:"Es-tu déjà allé en Australie ?"},
+  {t:"p", x:"**3. Résultat maintenant** : avec *just, already, yet*."},
+  {t:"ex", en:"I**'ve lost** my keys.", fr:"J'ai perdu mes clés (et je ne les ai toujours pas)."},
+  {t:"trap", bad:"I live here since 2 months.", good:"I've lived here for 2 months.", note:"L'erreur n°1 des Français : « depuis » → present perfect, jamais le présent."},
+  {t:"trap", bad:"I have seen him yesterday.", good:"I saw him yesterday.", note:"Dès qu'il y a un moment précis passé → prétérit."},
+  {t:"table", head:["Mot","Sens","Place"], rows:[["just","venir de","I've **just** eaten."],["already","déjà","I've **already** seen it."],["yet","déjà ? / pas encore","Have you finished **yet**? / I haven't finished **yet**."],["ever","déjà (expérience)","Have you **ever**…?"],["never","jamais","I've **never**…"]]},
+  {t:"tip", label:"been ou gone ?", x:"*She has **been** to Spain* = elle y est allée (et revenue). *She has **gone** to Spain* = elle est partie là-bas (elle n'est pas ici)."}
+]});
+F({id:"for-since", cat:"Le passé", em:"⏱️", title:"For, since, ago, during", sub:"« depuis », « pendant », « il y a »", keys:"for since ago during depuis pendant", blocks:[
+  {t:"table", head:["Mot","Sens","Exemple"], rows:[["**for** + durée","depuis / pendant","for two years, for 3 hours"],["**since** + point de départ","depuis","since Monday, since 2024, since I arrived"],["**ago**","il y a","two days ago (après la durée !)"],["**during** + nom","pendant","during the summer, during the meeting"]]},
+  {t:"ex", en:"I've been in Győr **for** four months.", fr:"Je suis à Győr depuis quatre mois."},
+  {t:"ex", en:"I've been in Győr **since** September.", fr:"Je suis à Győr depuis septembre."},
+  {t:"ex", en:"I arrived four months **ago**.", fr:"Je suis arrivé il y a quatre mois."},
+  {t:"ex", en:"I worked in a bar **during** the summer.", fr:"J'ai travaillé dans un bar pendant l'été."},
+  {t:"trap", bad:"I'm here since two weeks.", good:"I've been here for two weeks."},
+  {t:"tip", label:"Question", x:"Depuis combien de temps… ? = **How long have you…?** *How long have you been in Hungary?*"}
+]});
+F({id:"used-to", cat:"Le passé", em:"🕰️", title:"Used to", sub:"Ce que tu faisais avant (et plus maintenant)", keys:"used to be used to get used to habitude avant", blocks:[
+  {t:"p", x:"**used to + verbe** = une habitude du passé qui n'existe plus. C'est souvent l'imparfait français."},
+  {t:"ex", en:"I **used to** play football.", fr:"Avant, je jouais au foot."},
+  {t:"ex", en:"I **didn't use to** like coffee.", fr:"Avant, je n'aimais pas le café."},
+  {t:"ex", en:"**Did** you **use to** live in Paris?", fr:"Tu habitais à Paris avant ?"},
+  {t:"h", x:"À ne pas confondre"},
+  {t:"table", head:["Forme","Sens","Exemple"], rows:[["used to + verbe","faisais avant","I used to smoke."],["be used to + -ing","être habitué à","I'm used to living abroad."],["get used to + -ing","s'habituer à","I'm getting used to driving on the left."]]},
+  {t:"tip", label:"Prononciation", x:"*used to* se dit « youss-tou », le d ne s'entend pas."}
+]});
+
+/* ---------- Futur et nuances ---------- */
+F({id:"futur", cat:"Futur et nuances", em:"🚀", title:"Parler du futur", sub:"will, going to, présent continu, might", keys:"future will going to gonna might", blocks:[
+  {t:"table", head:["Forme","Quand","Exemple"], rows:[
+    ["**going to** (gonna)","un projet déjà décidé, ou on voit que ça arrive","I'm going to work in Australia. / It's going to rain."],
+    ["**will** ('ll)","une décision sur le moment, une promesse, une prédiction","I'll call you. / I think it'll be fine."],
+    ["**présent continu**","un rendez-vous fixé","I'm meeting Tom tonight."],
+    ["**might**","peut-être, pas sûr","I might stay longer."],
+    ["**présent simple**","horaires officiels","The train leaves at 6."]]},
+  {t:"ex", en:"The phone's ringing. — I**'ll** get it!", fr:"Le téléphone sonne. — J'y vais !"},
+  {t:"ex", en:"I**'m going to** buy a van.", fr:"Je vais acheter un van (c'est décidé)."},
+  {t:"trap", bad:"I will to go.", good:"I will go.", note:"Jamais de *to* après will."},
+  {t:"trap", bad:"If it will rain, we'll stay.", good:"If it rains, we'll stay.", note:"Jamais de will juste après *if* ou *when*."},
+  {t:"tip", label:"À l'oral", x:"*I will* → **I'll**, *will not* → **won't**, *going to* → **gonna**. Tu les entendras partout."}
+]});
+F({id:"modaux", cat:"Futur et nuances", em:"🔑", title:"Les modaux", sub:"can, could, should, must, have to, may", keys:"can could should must have to may might mustn't", blocks:[
+  {t:"p", x:"Règle d'or : après un modal, **verbe nu**, sans *to* et sans *-s*. *She can swim.*"},
+  {t:"table", head:["Modal","Sens","Exemple"], rows:[
+    ["can / can't","savoir, pouvoir","I can swim. Can I sit here?"],["could","pouvais / pourrait (poli)","Could you help me?"],
+    ["should","devrait (conseil)","You should rest."],["must","doit (obligation forte, souvent perso)","I must call my mum."],
+    ["have to","doit (obligation extérieure)","I have to work on Sunday."],["don't have to","pas obligé","You don't have to come."],
+    ["mustn't","interdit","You mustn't smoke here."],["may / might","peut-être","It might rain."]]},
+  {t:"trap", bad:"You mustn't pay, it's free.", good:"You don't have to pay, it's free.", note:"*mustn't* = interdit. *don't have to* = pas obligé."},
+  {t:"trap", bad:"I can to speak English.", good:"I can speak English."},
+  {t:"tip", label:"Au passé", x:"can → **could**. must / have to → **had to**. *I had to wait two hours.*"},
+  {t:"tip", label:"Être poli", x:"*Can I…?* (normal) → *Could I…?* (poli) → *Would you mind if I…?* (très poli)."}
+]});
+F({id:"comparer", cat:"Futur et nuances", em:"⚖️", title:"Comparer", sub:"-er than, more … than, the best", keys:"comparative superlative than more most better best worse", blocks:[
+  {t:"table", head:["Adjectif","Comparatif","Superlatif"], rows:[["court : cheap","cheap**er** than","the cheap**est**"],["finit par y : easy","eas**ier**","the eas**iest**"],["court en CVC : big","bi**gg**er","the bi**gg**est"],["long : expensive","**more** expensive","**the most** expensive"],["good","**better**","**the best**"],["bad","**worse**","**the worst**"],["far","**further**","**the furthest**"]]},
+  {t:"ex", en:"Sydney is **bigger than** Melbourne.", fr:"Sydney est plus grande que Melbourne."},
+  {t:"ex", en:"It's **the most beautiful** beach I've ever seen.", fr:"C'est la plus belle plage que j'aie jamais vue."},
+  {t:"ex", en:"I'm not **as** tall **as** you.", fr:"Je ne suis pas aussi grand que toi."},
+  {t:"trap", bad:"more big / more good", good:"bigger / better"},
+  {t:"trap", bad:"taller that me", good:"taller than me", note:"« que » dans une comparaison = **than** (pas *that*, pas *then*)."},
+  {t:"tip", label:"De plus en plus", x:"*colder and colder* (de plus en plus froid), *more and more expensive*."}
+]});
+F({id:"connecteurs", cat:"Futur et nuances", em:"🔗", title:"Though, although, even though, however", sub:"Relier ses idées comme un natif", keys:"though although even though however despite because so but actually", blocks:[
+  {t:"h", x:"Les 4 mots qui veulent dire « mais / pourtant »"},
+  {t:"table", head:["Mot","Sens","Où ?","Exemple"], rows:[
+    ["**although**","bien que","début ou milieu, + phrase","Although it's expensive, I love it."],
+    ["**even though**","même si (alors que)","+ phrase, plus fort","Even though I was tired, I went out."],
+    ["**though**","pourtant, quand même","à l'oral, souvent en **fin** de phrase","It's expensive. I love it, though."],
+    ["**however**","cependant","début de phrase + virgule","The job is hard. However, the pay is good."],
+    ["**despite**","malgré","+ **nom** ou -ing","Despite the rain, we went out."]]},
+  {t:"trap", bad:"Although it was cold, but we swam.", good:"Although it was cold, we swam.", note:"Jamais although + but dans la même phrase."},
+  {t:"trap", bad:"Despite it was raining…", good:"Despite the rain… / Although it was raining…"},
+  {t:"trap", bad:"I like it, although.", good:"I like it, though.", note:"En fin de phrase, seul *though* marche."},
+  {t:"h", x:"Les autres connecteurs utiles"},
+  {t:"words", items:[["because","parce que"],["so","donc"],["but","mais"],["actually","en fait (≠ actuellement = currently)"],["anyway","bref, de toute façon"],["unless","à moins que"],["as well / too","aussi (fin de phrase)"],["by the way","au fait"]]},
+  {t:"tip", label:"Prononciation", x:"*though* = « zô » (th doux), *thought* = « sôt » (th dur), *through* = « srou », *tough* = « taf »."}
+]});
+F({id:"conditionnels", cat:"Futur et nuances", em:"🤔", title:"Les conditionnels", sub:"If I have… / If I had…, I would…", keys:"if would conditional wish", blocks:[
+  {t:"table", head:["Situation","Structure","Exemple"], rows:[
+    ["toujours vrai","if + présent, présent","If you heat ice, it melts."],
+    ["possible (futur)","if + présent, **will**","If it rains, I'll stay home."],
+    ["imaginaire","if + **passé**, **would**","If I had money, I would travel."]]},
+  {t:"ex", en:"If I **were** you, I**'d** take the job.", fr:"Si j'étais toi, je prendrais le job."},
+  {t:"ex", en:"What **would** you do if you **won** the lottery?", fr:"Que ferais-tu si tu gagnais au loto ?"},
+  {t:"trap", bad:"If I will have time…", good:"If I have time…", note:"Jamais *will* ni *would* juste après *if*."},
+  {t:"tip", label:"Super utile", x:"**I'd like** = je voudrais (poli). **I wish I could…** = j'aimerais pouvoir… **I'd rather** = je préférerais."}
+]});
+
+/* ---------- Australie ---------- */
+F({id:"arriver", cat:"Australie", em:"✈️", title:"Arriver et se déplacer", sub:"aéroport, SIM, transports, directions", keys:"airport sim opal myki directions transport", blocks:[
+  {t:"h", x:"À l'aéroport"},
+  {t:"words", items:[["I'm here on a working holiday visa.","Je suis ici avec un visa vacances-travail."],["I'm staying at a hostel in…","Je loge dans une auberge à…"],["My luggage didn't arrive.","Mes bagages ne sont pas arrivés."],["Where can I buy a SIM card?","Où acheter une carte SIM ?"]]},
+  {t:"h", x:"Les transports"},
+  {t:"p", x:"Chaque ville a sa carte : **Opal** à Sydney, **Myki** à Melbourne, **Go card** à Brisbane. Souvent tu peux aussi payer directement avec ta carte bancaire sans contact. On **tap on** en montant et on **tap off** en descendant."},
+  {t:"words", items:[["Does this bus go to…?","Est-ce que ce bus va à… ?"],["Where do I get off?","Où est-ce que je descends ?"],["Which platform?","Quel quai ?"],["a one-way / return ticket","un aller simple / un aller-retour"]]},
+  {t:"h", x:"Demander et comprendre son chemin"},
+  {t:"words", items:[["go straight (ahead)","aller tout droit"],["turn left / right","tourner à gauche / droite"],["at the lights","au feu"],["on the corner","au coin"],["it's a ten-minute walk","c'est à dix minutes à pied"],["the CBD","le centre-ville"]]},
+  {t:"tip", label:"Ne panique pas", x:"Si tu ne comprends pas : *Sorry, could you say that more slowly?* ou *Can you show me on the map?*"}
+]});
+F({id:"logement", cat:"Australie", em:"🏠", title:"Trouver un logement", sub:"rent, bond, lease, share house", keys:"rent bond lease flatmate share house inspection", blocks:[
+  {t:"p", x:"En Australie, le loyer s'annonce **par semaine** (*$280 a week* ou *$280 pw*). La plupart des backpackers vivent en **share house** (colocation). On trouve les annonces sur Flatmates, Gumtree ou des groupes Facebook."},
+  {t:"words", items:[["rent","loyer"],["bond","caution (souvent 2 à 4 semaines de loyer)"],["lease","bail"],["bills included","charges comprises"],["furnished","meublé"],["inspection","visite"],["landlord","propriétaire"],["flatmate / housemate","coloc"],["to move in / out","emménager / déménager"]]},
+  {t:"h", x:"Les questions à poser"},
+  {t:"ex", en:"How much is the rent per week?", fr:"Combien coûte le loyer par semaine ?"},
+  {t:"ex", en:"Are bills included?", fr:"Les charges sont comprises ?"},
+  {t:"ex", en:"How much is the bond?", fr:"La caution est de combien ?"},
+  {t:"ex", en:"How long is the lease?", fr:"Le bail dure combien de temps ?"},
+  {t:"ex", en:"Can I come to the inspection?", fr:"Je peux venir visiter ?"},
+  {t:"trap", bad:"The caution is 800 dollars.", good:"The bond is 800 dollars."},
+  {t:"tip", label:"Prudence", x:"Ne paie jamais une caution avant d'avoir vu la chambre (en vrai ou en visio) : les arnaques aux annonces existent."}
+]});
+F({id:"banque", cat:"Australie", em:"🏦", title:"Banque, TFN et paperasse", sub:"compte, Tax File Number, super, fiche de paie", keys:"bank tfn tax super payslip", blocks:[
+  {t:"p", x:"Les 3 choses à faire en arrivant : **ouvrir un compte**, **demander ton TFN** (Tax File Number, sur le site officiel des impôts australiens, l'ATO) et **avoir un numéro de téléphone**."},
+  {t:"words", items:[["a bank account","un compte bancaire"],["fees","frais"],["a TFN","numéro fiscal"],["tax","impôts"],["a tax return","déclaration d'impôts"],["super (superannuation)","épargne retraite que l'employeur verse en plus de ton salaire"],["a payslip","fiche de paie"],["ID / proof of address","pièce d'identité / justificatif de domicile"]]},
+  {t:"ex", en:"I'd like to open a bank account.", fr:"Je voudrais ouvrir un compte."},
+  {t:"ex", en:"Are there any monthly fees?", fr:"Il y a des frais mensuels ?"},
+  {t:"ex", en:"I haven't received my payslip.", fr:"Je n'ai pas reçu ma fiche de paie."},
+  {t:"tip", label:"À savoir", x:"Sans TFN, ton employeur prélève beaucoup plus d'impôts sur ton salaire. Et en partant, tu peux réclamer ta *super* : renseigne-toi sur le site de l'ATO."}
+]});
+F({id:"job", cat:"Australie", em:"💼", title:"Trouver un job", sub:"resume, interview, trial shift", keys:"job resume interview trial shift rsa hiring apply", blocks:[
+  {t:"words", items:[["a resume","un CV"],["a cover letter","une lettre de motivation"],["casual / part-time / full-time","en extra / temps partiel / temps plein"],["a trial shift","un service d'essai"],["availability","disponibilités"],["the RSA","certificat obligatoire pour servir de l'alcool"],["a reference","une référence"],["to hire / to apply for","embaucher / postuler à"]]},
+  {t:"h", x:"Ta présentation en 4 phrases"},
+  {t:"ex", en:"Hi, I'm Mathis, I'm from France and I'm here on a working holiday visa.", fr:"Bonjour, je suis Mathis, je viens de France et je suis ici en PVT."},
+  {t:"ex", en:"I've worked as a waiter for two summers.", fr:"J'ai été serveur pendant deux étés."},
+  {t:"ex", en:"I'm a fast learner and I work well in a team.", fr:"J'apprends vite et je travaille bien en équipe."},
+  {t:"ex", en:"I'm available every day and I can start straight away.", fr:"Je suis dispo tous les jours et je peux commencer tout de suite."},
+  {t:"h", x:"Questions classiques d'entretien"},
+  {t:"words", items:[["Tell me about yourself.","Parlez-moi de vous."],["Why do you want this job?","Pourquoi voulez-vous ce poste ?"],["What are your strengths?","Quelles sont vos qualités ?"],["How long are you staying?","Vous restez combien de temps ?"],["When can you start?","Quand pouvez-vous commencer ?"]]},
+  {t:"trap", bad:"I worked like a barista.", good:"I worked as a barista."},
+  {t:"tip", label:"Astuce", x:"Dans les cafés et bars, on dépose souvent son CV **en main propre**, le matin quand c'est calme, avec le sourire. Demande : *Are you hiring at the moment?*"}
+]});
+F({id:"travail", cat:"Australie", em:"☕", title:"Au travail (café, bar, resto)", sub:"prendre une commande, shifts, roster", keys:"work shift roster customer order coffee barista", blocks:[
+  {t:"h", x:"Avec les clients"},
+  {t:"words", items:[["What can I get you?","Qu'est-ce que je vous sers ?"],["For here or to go? / Eat in or take away?","Sur place ou à emporter ?"],["Anything else?","Autre chose ?"],["That'll be $12.","Ça fera 12 $."],["I'll be with you in a sec.","Je suis à vous dans une seconde."],["Sorry, we've run out of…","Désolé, on n'a plus de…"],["Enjoy!","Bonne dégustation !"]]},
+  {t:"h", x:"Les cafés australiens"},
+  {t:"words", items:[["flat white","café au lait, mousse fine"],["long black","café allongé"],["short black","expresso"],["cappuccino / latte","comme chez nous"],["skim / full cream / oat milk","lait écrémé / entier / d'avoine"]]},
+  {t:"h", x:"Avec l'équipe"},
+  {t:"words", items:[["shift","service"],["roster","planning"],["break","pause"],["Can you cover my shift?","Tu peux me remplacer ?"],["I'm on a break.","Je suis en pause."],["penalty rates","majoration (soirs, week-ends, fériés)"]]},
+  {t:"tip", label:"Survie", x:"Si tu ne comprends pas un client : *Sorry, I didn't catch that. Could you say it again?* C'est normal et poli."}
+]});
+F({id:"aussie", cat:"Australie", em:"🦘", title:"L'argot australien", sub:"Le slang qu'on entend tous les jours", keys:"slang aussie arvo brekkie mate heaps reckon keen no worries", blocks:[
+  {t:"p", x:"Les Australiens **raccourcissent tout** et ajoutent **-ie** ou **-o** : *breakfast → brekkie*, *afternoon → arvo*, *service station → servo*. Pas besoin de tout utiliser, mais il faut **comprendre**."},
+  {t:"words", items:[
+    ["G'day / How ya going?","Salut / Ça va ?"],["mate","pote (tout le monde)"],["no worries","pas de souci, de rien"],["arvo","après-midi"],["brekkie","petit-déj"],["heaps","plein, beaucoup, vachement"],["reckon","penser"],["keen","partant"],
+    ["servo","station-service"],["bottle-o","magasin d'alcool"],["Maccas","McDonald's"],["thongs","tongs (!)"],["sunnies","lunettes de soleil"],["mozzie","moustique"],["barbie","barbecue"],["esky","glacière"],
+    ["ute","pick-up"],["Straya","Australie"],["She'll be right.","Ça va aller."],["Good on ya!","Bravo !"],["fair dinkum","vrai, authentique"],["a bit of a…","un peu…"]]},
+  {t:"tip", label:"Accent", x:"Le *a* de *mate* sonne presque comme « maïte ». *Today* ressemble à « to-daï ». Et les phrases montent souvent à la fin, même quand ce ne sont pas des questions."},
+  {t:"tip", label:"Attention", x:"*thongs* = des tongs en Australie… mais un string aux USA. 😅"}
+]});
+F({id:"sante", cat:"Australie", em:"🩺", title:"Santé et urgences", sub:"médecin, pharmacie, numéro d'urgence", keys:"doctor gp chemist pharmacy emergency 000 sick", blocks:[
+  {t:"tip", label:"Urgence", x:"Le numéro d'urgence en Australie est le **000** (*triple zero*) : police, pompiers, ambulance."},
+  {t:"words", items:[["a GP","médecin généraliste"],["a chemist / pharmacy","pharmacie"],["a prescription","ordonnance"],["an appointment","rendez-vous"],["travel insurance","assurance voyage"],["a medical certificate","certificat médical (pour ton employeur)"]]},
+  {t:"h", x:"Décrire ce qui ne va pas"},
+  {t:"words", items:[["I don't feel well.","Je ne me sens pas bien."],["I've got a headache / a sore throat / a fever / a cough.","J'ai mal à la tête / à la gorge / de la fièvre / une toux."],["My back hurts.","J'ai mal au dos."],["I'm allergic to…","Je suis allergique à…"],["I've had it since Monday.","Je l'ai depuis lundi."],["I got sunburnt.","J'ai pris un coup de soleil."]]},
+  {t:"trap", bad:"I have mal at the head.", good:"I've got a headache."},
+  {t:"tip", label:"Le soleil", x:"Le soleil australien brûle vite, même quand il fait gris : *slip, slop, slap* (t-shirt, crème, chapeau), c'est le slogan national."}
+]});
+
+/* ---------- Oral naturel ---------- */
+F({id:"formes-orales", cat:"Oral naturel", em:"🎬", title:"Gonna, wanna, gotta…", sub:"L'anglais parlé des films et séries", keys:"gonna wanna gotta dunno kinda lemme gimme films séries", blocks:LEGACY.c1.blocks});
+F({id:"mots-pieges", cat:"Pièges et confusions", em:"🪤", title:"Though, thought, through…", sub:"Les mots qui se ressemblent (et lend / borrow…)", keys:"though thought through tough thorough lend borrow bored boring quiet quite rise raise", blocks:LEGACY.c2.blocks});
+F({id:"phrasal", cat:"Oral naturel", em:"🧩", title:"Les phrasal verbs du quotidien", sub:"get up, find out, pick up, sort out…", keys:"phrasal verbs get up find out give up pick up look after", blocks:[
+  {t:"p", x:"Un **phrasal verb** = verbe + petit mot (*up, out, off, on…*) qui change le sens. Les natifs en utilisent tout le temps à l'oral, à la place des mots « savants »."},
+  {t:"table", head:["Phrasal verb","Sens","Exemple"], rows:[
+    ["get up","se lever","I get up at 7."],["wake up","se réveiller","I woke up late."],["find out","découvrir, apprendre","I found out he was lying."],["give up","abandonner, arrêter","Don't give up!"],
+    ["pick up","aller chercher, ramasser","Can you pick me up?"],["look for","chercher","I'm looking for a job."],["look after","s'occuper de","She looks after kids."],["run out of","ne plus avoir de","We ran out of milk."],
+    ["turn on / off","allumer / éteindre","Turn off the lights."],["figure out","comprendre, trouver","I can't figure it out."],["sort out","régler","I'll sort it out."],["hang out","traîner","We hung out at the beach."],
+    ["catch up","prendre des nouvelles","Let's catch up soon!"],["set up","installer","I set up my account."],["show up / turn up","se pointer","He showed up late."],["come back","revenir","I'll come back later."]]},
+  {t:"tip", label:"Avec un pronom", x:"Le pronom se met **au milieu** : *pick **me** up*, *turn **it** off*, *sort **it** out*. Jamais *pick up me*."}
+]});
+F({id:"reagir", cat:"Oral naturel", em:"😮", title:"Réagir et faire du small talk", sub:"Really? No way! Fair enough. isn't it?", keys:"small talk react really no way fair enough me too me neither question tags", blocks:[
+  {t:"p", x:"Ce qui rend une conversation fluide, ce n'est pas la grammaire parfaite : c'est **réagir** à ce que dit l'autre et **relancer** avec une question."},
+  {t:"words", items:[["Really?","Ah bon ?"],["No way!","Pas possible !"],["That's amazing!","C'est génial !"],["Fair enough.","C'est juste, d'accord."],["That makes sense.","C'est logique."],["That sucks.","C'est nul / pas de chance."],["Good on you!","Bravo !"],["Lucky you!","Quelle chance !"],["Me too. / Me neither.","Moi aussi. / Moi non plus."],["Same here.","Pareil."],["Sounds good!","Ça marche !"],["What do you mean?","Qu'est-ce que tu veux dire ?"]]},
+  {t:"h", x:"Les question tags (…, non ?)"},
+  {t:"p", x:"On reprend l'auxiliaire à l'envers : positif → tag négatif."},
+  {t:"ex", en:"It's cold, **isn't it**?", fr:"Il fait froid, hein ?"},
+  {t:"ex", en:"You live here, **don't you**?", fr:"Tu habites ici, non ?"},
+  {t:"ex", en:"She can't come, **can she**?", fr:"Elle ne peut pas venir, si ?"},
+  {t:"h", x:"Les sujets de small talk"},
+  {t:"p", x:"La météo, le week-end, le sport, le travail, les projets. Questions faciles : *How was your weekend? Anything fun planned? Are you from around here? How long have you been here?*"},
+  {t:"trap", bad:"I don't like it. — Me too.", good:"I don't like it. — Me neither."}
+]});
+F({id:"avis", cat:"Oral naturel", em:"💬", title:"Donner son avis avec fluidité", sub:"I think, to be honest, I mean, the thing is…", keys:"opinion agree think honest i mean fillers like you know", blocks:[
+  {t:"h", x:"Donner son avis"},
+  {t:"words", items:[["I think… / I reckon…","Je pense que…"],["In my opinion…","À mon avis…"],["To be honest…","Pour être honnête…"],["Personally…","Personnellement…"],["It depends on…","Ça dépend de…"]]},
+  {t:"h", x:"Être d'accord ou pas"},
+  {t:"words", items:[["I totally agree.","Je suis tout à fait d'accord."],["I see your point, but…","Je comprends, mais…"],["I'm not so sure.","Je n'en suis pas si sûr."],["I don't think so.","Je ne crois pas."]]},
+  {t:"trap", bad:"I am agree.", good:"I agree."},
+  {t:"trap", bad:"It depends of…", good:"It depends on…"},
+  {t:"h", x:"Gagner du temps (au lieu de « euh… »)"},
+  {t:"p", x:"Les natifs utilisent des petits mots pour réfléchir sans silence. Ça te rend **beaucoup plus fluide** :"},
+  {t:"words", items:[["Well…","Eh bien…"],["Let me think…","Laisse-moi réfléchir…"],["I mean…","Je veux dire…"],["You know…","Tu vois…"],["The thing is…","Le truc, c'est que…"],["Basically…","En gros…"],["How can I say…","Comment dire…"],["kind of / sort of","un peu, genre"]]},
+  {t:"tip", label:"Quand tu ne trouves pas un mot", x:"Décris-le au lieu de bloquer : *It's a thing you use to… / It's like a… / It's the opposite of…* C'est la compétence n°1 pour être fluide."}
+]});
+
+/* ---------- Pièges et confusions ---------- */
+F({id:"faux-amis", cat:"Pièges et confusions", em:"🎭", title:"Les faux amis", sub:"actually, eventually, library, sensible…", keys:"faux amis false friends actually eventually library sensible", blocks:[
+  {t:"table", head:["Mot anglais","Veut dire","Et pas…","« … » se dit"], rows:[
+    ["actually","en fait","actuellement","currently, at the moment"],["eventually","finalement","éventuellement","possibly, maybe"],["library","bibliothèque","librairie","bookshop"],["sensible","raisonnable","sensible","sensitive"],
+    ["to attend","assister à","attendre","to wait (for)"],["a résumé (resume)","un CV","un résumé","a summary"],["chips (AU/UK)","frites / chips","—","—"],["to pretend","faire semblant","prétendre","to claim"],
+    ["a coin","une pièce","un coin","a corner"],["deception","tromperie","déception","disappointment"],["to propose","demander en mariage","proposer","to suggest, to offer"],["a journey","un trajet, un voyage","une journée","a day"],
+    ["to rest","se reposer","rester","to stay"],["a location","un emplacement","une location","a rental"],["formation","une formation (géologique)","une formation (cours)","training"],["preservative","conservateur","préservatif","condom"]]},
+  {t:"tip", label:"Le plus fréquent", x:"*Actually, I live in Győr* = **En fait**, j'habite à Győr. Pour dire « actuellement » : *At the moment / Currently, I live in Győr.*"}
+]});
+F({id:"make-do", cat:"Pièges et confusions", em:"🛠️", title:"Make ou do ?", sub:"Les deux veulent dire « faire »", keys:"make do faire", blocks:[
+  {t:"p", x:"**do** = une activité, une tâche (on fait quelque chose). **make** = on crée, on produit quelque chose."},
+  {t:"table", head:["do","make"], rows:[["do homework","make a mistake"],["do the dishes","make a decision"],["do sport / exercise","make money"],["do the shopping","make friends"],["do business","make a plan"],["do your best","make a phone call"],["do a job","make dinner / a coffee"],["do me a favour","make noise"]]},
+  {t:"trap", bad:"I did a mistake.", good:"I made a mistake."},
+  {t:"trap", bad:"I make sport.", good:"I do sport. / I play sport."},
+  {t:"tip", label:"Astuce", x:"Quand tu hésites et que c'est une activité vague (*What are you doing?*), c'est **do**."}
+]});
+F({id:"say-tell", cat:"Pièges et confusions", em:"🗣️", title:"Say, tell, speak, talk", sub:"Quatre façons de « dire / parler »", keys:"say tell speak talk dire parler", blocks:[
+  {t:"table", head:["Verbe","Usage","Exemple"], rows:[["**say**","dire quelque chose (sans personne derrière)","She said hello. He said (that) he was tired."],["**tell**","dire **à quelqu'un**, raconter","She told **me** the truth. Tell me a story."],["**speak**","parler une langue, parler (plus formel)","I speak French. Can I speak to the manager?"],["**talk**","discuter, bavarder","We talked for hours. Let's talk about it."]]},
+  {t:"trap", bad:"He said me…", good:"He told me… / He said to me…"},
+  {t:"trap", bad:"I talk English.", good:"I speak English."},
+  {t:"tip", label:"Expressions fixes", x:"*tell the truth, tell a lie, tell a joke, say sorry, say thank you, say yes / no*."}
+]});
+F({id:"some-any", cat:"Pièges et confusions", em:"🧮", title:"Some, any, much, many, a lot of", sub:"Les quantités", keys:"some any much many a lot of few little quantité", blocks:[
+  {t:"table", head:["Mot","Avec","Exemple"], rows:[["some","phrase affirmative, offres","I've got some friends here. Do you want some coffee?"],["any","questions et négations","Have you got any money? I don't have any time."],["many","dénombrable (questions, négations)","How many people? Not many."],["much","indénombrable (questions, négations)","How much money? Not much time."],["a lot of / lots of","tout, surtout à l'affirmatif","I have a lot of work."],["a few / a little","quelques / un peu","a few friends / a little sugar"]]},
+  {t:"tip", label:"Indénombrables piégeux", x:"*money, information, advice, news, luggage, furniture, work, homework* : jamais de -s ni de *a*. *Some advice*, *a piece of advice*."},
+  {t:"trap", bad:"How many money?", good:"How much money?"},
+  {t:"trap", bad:"I have many works.", good:"I have a lot of work."}
+]});
+F({id:"in-on-at", cat:"Pièges et confusions", em:"📍", title:"In, on, at", sub:"Les prépositions de temps et de lieu", keys:"in on at prepositions temps lieu", blocks:[
+  {t:"h", x:"Le temps"},
+  {t:"table", head:["Préposition","Avec","Exemples"], rows:[["**at**","une heure, un moment précis","at 7, at night, at the weekend (UK)"],["**on**","un jour, une date","on Monday, on 3 May, on my birthday"],["**in**","mois, année, saison, partie de journée","in May, in 2027, in summer, in the morning"]]},
+  {t:"h", x:"Le lieu"},
+  {t:"table", head:["Préposition","Avec","Exemples"], rows:[["**at**","un point, un lieu d'activité","at home, at work, at the station, at uni"],["**in**","à l'intérieur, ville, pays","in the kitchen, in Győr, in Australia"],["**on**","sur une surface, une ligne","on the table, on the bus, on the beach (ou at)"]]},
+  {t:"tip", label:"Sans préposition", x:"*next week, last year, this morning, tomorrow, yesterday, every day* : pas de in / on / at."},
+  {t:"trap", bad:"in Monday", good:"on Monday"},
+  {t:"trap", bad:"I arrived to Sydney.", good:"I arrived in Sydney. (at the airport)"}
+]});
+F({id:"ed-ing", cat:"Pièges et confusions", em:"😴", title:"Bored ou boring ?", sub:"Les adjectifs en -ed et -ing", keys:"bored boring interested interesting tired tiring ed ing", blocks:[
+  {t:"p", x:"**-ed** = ce que **tu ressens**. **-ing** = ce qui **provoque** le sentiment."},
+  {t:"table", head:["-ed (je ressens)","-ing (ça provoque)"], rows:[["I'm bored. (je m'ennuie)","The film is boring. (ennuyeux)"],["I'm interested.","It's interesting."],["I'm tired.","Work is tiring."],["I'm excited.","It's exciting."],["I'm confused.","It's confusing."],["I'm surprised.","It's surprising."],["I'm embarrassed.","It's embarrassing."]]},
+  {t:"trap", bad:"I'm boring.", good:"I'm bored.", note:"*I'm boring* = je suis ennuyeux… pas ce que tu veux dire !"},
+  {t:"tip", label:"Faux ami", x:"*embarrassed* = gêné, mal à l'aise. Pas « embarrassé » au sens d'encombré."}
+]});
+F({id:"still-yet-already", cat:"Pièges et confusions", em:"⏰", title:"Still, yet, already, anymore", sub:"encore, déjà, plus", keys:"still yet already anymore encore déjà", blocks:[
+  {t:"table", head:["Mot","Sens","Exemple"], rows:[["**still**","encore, toujours (ça continue)","I'm still hungry. It's still raining."],["**yet**","déjà ? / pas encore","Have you eaten yet? I haven't eaten yet."],["**already**","déjà (plus tôt que prévu)","I've already eaten."],["**not … anymore**","ne… plus","I don't smoke anymore."],["**again**","encore (une fois de plus)","Can you say it again?"]]},
+  {t:"trap", bad:"I don't smoke still.", good:"I don't smoke anymore."},
+  {t:"trap", bad:"Can you repeat still?", good:"Can you say that again?"}
+]});
+F({id:"get", cat:"Pièges et confusions", em:"🧲", title:"Les 10 sens de « get »", sub:"Le verbe le plus utilisé à l'oral", keys:"get got devenir obtenir recevoir arriver", blocks:[
+  {t:"table", head:["Sens","Exemple","Traduction"], rows:[["recevoir","I got a message.","J'ai reçu un message."],["obtenir, acheter","I need to get a SIM card.","Je dois acheter une carte SIM."],["devenir","It's getting cold.","Il commence à faire froid."],["arriver","When did you get here?","Tu es arrivé quand ?"],["comprendre","I don't get it.","Je ne comprends pas."],["aller chercher","I'll get the drinks.","Je vais chercher les boissons."],["prendre (transport)","Let's get a taxi.","Prenons un taxi."],["avoir (have got)","I've got two brothers.","J'ai deux frères."],["se lever","I get up at 7.","Je me lève à 7 h."],["s'entendre","We get along well.","On s'entend bien."]]},
+  {t:"tip", label:"Astuce", x:"À l'oral, quand tu ne trouves pas le verbe exact, **get** marche souvent : *get better* (aller mieux), *get lost* (se perdre), *get married* (se marier), *get ready* (se préparer)."}
+]});

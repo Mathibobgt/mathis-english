@@ -1,0 +1,180 @@
+/* Section 1 — Les bases */
+ME.unit(ME.merge(LEGACY.l1, {
+  id:"u1", sec:1, title:"Le présent simple", sub:"Ta routine et le -s de he / she / it", fiche:"present-simple",
+  sents:[
+    ["I wake up at seven.","Je me réveille à sept heures."],
+    ["She works in a café.","Elle travaille dans un café."],
+    ["My roommate cooks every evening.","Mon coloc cuisine tous les soirs."],
+    ["We live near the university.","Nous habitons près de l'université."],
+    ["He goes to the gym on Mondays.","Il va à la salle le lundi."],
+    ["The bus leaves at eight.","Le bus part à huit heures."],
+    ["I study business in Hungary.","J'étudie le commerce en Hongrie."],
+    ["My sister has a dog.","Ma sœur a un chien."],
+    ["It rains a lot in winter.","Il pleut beaucoup en hiver."],
+    ["They play football on Sundays.","Ils jouent au foot le dimanche."],
+    ["The company sells cars.","L'entreprise vend des voitures."],
+    ["She speaks three languages.","Elle parle trois langues."],
+    ["I drink coffee every morning.","Je bois du café tous les matins."],
+    ["He watches films in English.","Il regarde des films en anglais."],
+    ["Our costs increase every year.","Nos coûts augmentent chaque année."]
+  ],
+  gram:[
+    ["She ___ in a bank.","works","work|working","She → verbe + **s**."],
+    ["My friends ___ near the station.","live","lives|living","My friends = they → pas de -s."],
+    ["He ___ football every weekend.","watches","watch|watchs","Verbe en -ch → **es**."],
+    ["My teacher ___ two kids.","has","have|haves","have → **has** avec he / she / it."],
+    ["I ___ the bus every day.","take","takes|taking","Avec I → pas de -s."],
+    ["She ___ law at university.","studies","studys|study","Consonne + y → **ies**."],
+    ["Everybody ___ him.","knows","know|knowing","*Everybody* est singulier → -s."],
+    ["People ___ it's easy.","say","says|saying","*People* est pluriel → pas de -s."]
+  ],
+  talk:[
+    ["Describe your typical morning.","Décris ta matinée type.","I usually wake up at… / Then I… / I always…"],
+    ["Tell me about your roommate or a friend: what does he or she do?","Parle de ton coloc ou d'un ami : qu'est-ce qu'il ou elle fait ?","My roommate is… / He studies… / He usually…"]
+  ],
+  dialog:{scene:"Tu rencontres Emma, une Australienne, à une soirée Erasmus.", lines:[
+    ["Emma","Hey! I'm Emma. What do you do here?","Salut ! Moi c'est Emma. Tu fais quoi ici ?"],
+    ["me","I study business at the university.","J'étudie le commerce à l'université.","I studies business at the university.|I am study business at the university."],
+    ["Emma","Cool! Where do you live?","Cool ! Tu habites où ?"],
+    ["me","I live in a student residence near the campus.","J'habite dans une résidence étudiante près du campus.","I lives in a student residence near the campus.|I living in a student residence."],
+    ["Emma","Nice. And what do you do in your free time?","Sympa. Et tu fais quoi pendant ton temps libre ?"],
+    ["me","I go to the gym and I watch a lot of series.","Je vais à la salle et je regarde plein de séries.","I goes to the gym and I watches series.|I going to the gym and watching series."]
+  ]}
+}));
+
+ME.unit(ME.merge(LEGACY.l2, {
+  id:"u2", sec:1, title:"Poser des questions", sub:"Do, does, where, how much…", fiche:"questions",
+  sents:[
+    ["Where are you from?","D'où viens-tu ?|Tu viens d'où ?"],
+    ["What do you study?","Qu'est-ce que tu étudies ?|Tu étudies quoi ?"],
+    ["Do you like Hungarian food?","Tu aimes la cuisine hongroise ?|Est-ce que tu aimes la cuisine hongroise ?"],
+    ["Does she speak English?","Est-ce qu'elle parle anglais ?|Elle parle anglais ?"],
+    ["How much does it cost?","Combien ça coûte ?"],
+    ["What time does the shop close?","À quelle heure ferme le magasin ?"],
+    ["How long are you here for?","Tu es là pour combien de temps ?"],
+    ["Are you tired?","Tu es fatigué ?|Es-tu fatigué ?"],
+    ["Is it far from here?","C'est loin d'ici ?"],
+    ["Do you want to grab a coffee?","Tu veux prendre un café ?"]
+  ],
+  talk:[
+    ["Imagine you meet a new Erasmus student. Ask them five questions.","Imagine que tu rencontres un nouvel Erasmus. Pose-lui cinq questions.","Where…? / What…? / Do you…? / How often…?"]
+  ],
+  dialog:{scene:"Tu poses des questions à Liam, un nouvel étudiant irlandais.", lines:[
+    ["Liam","Hi, I'm Liam. I just arrived yesterday.","Salut, moi c'est Liam. Je suis arrivé hier."],
+    ["me","Welcome! Where are you from?","Bienvenue ! Tu viens d'où ?","Welcome! Where you are from?|Welcome! From where you are?"],
+    ["Liam","I'm from Dublin, in Ireland.","Je viens de Dublin, en Irlande."],
+    ["me","Cool. What do you study?","Cool. Tu étudies quoi ?","Cool. What you study?|Cool. What does you study?"],
+    ["Liam","Engineering. And you?","Ingénierie. Et toi ?"],
+    ["me","Business. How long are you here for?","Commerce. Tu es là pour combien de temps ?","Business. How long you are here?|Business. How much time you stay here?"],
+    ["Liam","Just one semester, until June.","Juste un semestre, jusqu'en juin."]
+  ]}
+}));
+
+ME.unit(ME.merge(LEGACY.l3, {
+  id:"u3", sec:1, title:"La négation", sub:"don't, doesn't, isn't, never", fiche:"negation",
+  sents:[
+    ["I don't like fish.","Je n'aime pas le poisson."],
+    ["She doesn't live here.","Elle n'habite pas ici."],
+    ["It isn't cold today.","Il ne fait pas froid aujourd'hui."],
+    ["We don't have class on Friday.","On n'a pas cours le vendredi."],
+    ["He doesn't speak Hungarian.","Il ne parle pas hongrois."],
+    ["They aren't ready yet.","Ils ne sont pas encore prêts."],
+    ["I'm not sure.","Je ne suis pas sûr."],
+    ["The bus doesn't run on Sundays.","Le bus ne circule pas le dimanche."],
+    ["I never eat breakfast.","Je ne prends jamais de petit-déjeuner."],
+    ["It doesn't matter.","Ce n'est pas grave.|Peu importe."]
+  ],
+  talk:[
+    ["Tell me five things you don't do or don't like.","Dis-moi cinq choses que tu ne fais pas ou que tu n'aimes pas.","I don't… / I never… / My roommate doesn't…"]
+  ],
+  dialog:{scene:"Ton coloc te propose des plans pour ce soir.", lines:[
+    ["Ben","Do you want to watch a horror film tonight?","Tu veux regarder un film d'horreur ce soir ?"],
+    ["me","No thanks, I don't like horror films.","Non merci, je n'aime pas les films d'horreur.","No thanks, I no like horror films.|No thanks, I doesn't like horror films."],
+    ["Ben","OK. Pizza then? Tom isn't cooking tonight.","OK. Pizza alors ? Tom ne cuisine pas ce soir."],
+    ["me","Sure, it doesn't matter to me.","Bien sûr, ça m'est égal.","Sure, it don't matter to me.|Sure, it not matter to me."],
+    ["Ben","Great. Is Anna coming?","Super. Anna vient ?"],
+    ["me","I'm not sure, she isn't answering.","Je ne suis pas sûr, elle ne répond pas.","I don't sure, she isn't answering.|I'm not sure, she doesn't answering."]
+  ]}
+}));
+
+ME.unit(ME.merge(LEGACY.l4, {
+  id:"u4", sec:1, title:"Le présent continu", sub:"I work ou I'm working ?", fiche:"present-continu",
+  sents:[
+    ["I'm working right now.","Je travaille, là.|Je suis en train de travailler."],
+    ["What are you doing?","Qu'est-ce que tu fais ?|Tu fais quoi ?"],
+    ["It's raining again.","Il pleut encore."],
+    ["She's talking on the phone.","Elle est au téléphone.|Elle parle au téléphone."],
+    ["We're looking for a new flat.","On cherche un nouvel appart."],
+    ["Are you coming tonight?","Tu viens ce soir ?"],
+    ["I'm living in Győr this year.","J'habite à Győr cette année."],
+    ["He isn't listening.","Il n'écoute pas."],
+    ["Prices are going up.","Les prix augmentent."],
+    ["I'm getting ready.","Je me prépare."]
+  ],
+  talk:[
+    ["Look around you: describe what is happening right now.","Regarde autour de toi : décris ce qui se passe en ce moment.","Right now I'm… / Outside, people are… / My roommate is…"]
+  ],
+  dialog:{scene:"Ta copine t'appelle en visio.", lines:[
+    ["Nastya","Hey! What are you doing?","Hey ! Tu fais quoi ?"],
+    ["me","I'm cooking pasta for dinner.","Je fais des pâtes pour le dîner.","I cook pasta for dinner right now.|I'm cook pasta for dinner."],
+    ["Nastya","Nice! Is your roommate there?","Sympa ! Ton coloc est là ?"],
+    ["me","Yes, he's watching football in the living room.","Oui, il regarde le foot dans le salon.","Yes, he watch football in the living room.|Yes, he's watch football."],
+    ["Nastya","Are you studying for your exams?","Tu révises pour tes exams ?"],
+    ["me","Yes, I'm studying a lot at the moment.","Oui, je révise beaucoup en ce moment.","Yes, I study a lot at the moment now.|Yes, I'm studing a lot."]
+  ]}
+}));
+
+ME.unit({
+  id:"u5", sec:1, title:"Ta vie, ta routine", sub:"always, usually, there is / there are", fiche:"frequence",
+  words:[
+    ["always","toujours"],["usually","d'habitude"],["often","souvent"],["sometimes","parfois"],["rarely","rarement"],["never","jamais"],
+    ["once a week","une fois par semaine"],["twice a month","deux fois par mois"],["there is","il y a (singulier)"],["there are","il y a (pluriel)"],
+    ["a flatmate","un colocataire"],["the weekend","le week-end"]
+  ],
+  sents:[
+    ["I always have breakfast at home.","Je prends toujours le petit-déjeuner à la maison."],
+    ["She's usually late.","Elle est généralement en retard.|Elle est souvent en retard."],
+    ["We sometimes go out on Thursdays.","On sort parfois le jeudi."],
+    ["I go to the gym three times a week.","Je vais à la salle trois fois par semaine."],
+    ["He never drinks alcohol.","Il ne boit jamais d'alcool."],
+    ["There is a supermarket near my flat.","Il y a un supermarché près de mon appart."],
+    ["There are two Spanish students in my building.","Il y a deux étudiants espagnols dans mon immeuble."],
+    ["Is there a bank near here?","Il y a une banque près d'ici ?"],
+    ["There isn't any milk in the fridge.","Il n'y a pas de lait dans le frigo."],
+    ["How often do you call your parents?","Tous les combien tu appelles tes parents ?"],
+    ["I call my parents once a week.","J'appelle mes parents une fois par semaine."],
+    ["On weekends I usually sleep late.","Le week-end, je dors généralement tard."],
+    ["My flatmate is always on his phone.","Mon coloc est toujours sur son téléphone."],
+    ["We rarely eat out.","On mange rarement au restaurant."]
+  ],
+  gram:[
+    ["She ___ late.","is always","always is|always","Avec *be*, l'adverbe va **après** : She is always late."],
+    ["I ___ go to bed before midnight.","never","don't never|no","*never* suffit, pas besoin de *don't*."],
+    ["___ a gym in my building.","There is","There are|It has","Un seul gym → There **is**."],
+    ["___ many students in Győr.","There are","There is|It has","Pluriel → There **are**."],
+    ["How ___ do you go home?","often","many|much","Tous les combien → How **often**."],
+    ["I see my friends ___ a week.","twice","two times by|two once","deux fois → **twice**."],
+    ["___ there a pharmacy near here?","Is","Are|Has","Question avec there is → **Is** there…?"],
+    ["I ___ drink coffee in the evening.","rarely","rare|rarelly","rarement → **rarely**."]
+  ],
+  fix:[
+    ["I go always to the gym.","I always go to the gym.","L'adverbe se place **avant** le verbe."],
+    ["It has a bakery near my flat.","There is a bakery near my flat.|There's a bakery near my flat.","« Il y a » = **There is**, jamais *it has*."],
+    ["There is many people here.","There are many people here.|There are a lot of people here.","Pluriel → There **are**."],
+    ["I don't never eat meat.","I never eat meat.|I don't ever eat meat.","Une seule négation."],
+    ["She is late always.","She is always late.|She's always late.","Avec be : She is **always** late."]
+  ],
+  talk:[
+    ["How often do you do sport, cook, go out and call home?","À quelle fréquence fais-tu du sport, cuisines-tu, sors-tu, appelles-tu chez toi ?","I usually… / About twice a week… / I never…"],
+    ["Describe your building and your neighbourhood in Győr.","Décris ton immeuble et ton quartier à Győr.","There is… / There are… / There isn't any…"]
+  ],
+  dialog:{scene:"Une nouvelle étudiante te demande des infos sur le quartier.", lines:[
+    ["Sofia","Hi! Is there a supermarket near here?","Salut ! Il y a un supermarché près d'ici ?"],
+    ["me","Yes, there's a big Spar five minutes away.","Oui, il y a un grand Spar à cinq minutes.","Yes, it has a big Spar five minutes away.|Yes, there are a big Spar five minutes away."],
+    ["Sofia","Great. Do you go to the gym?","Super. Tu vas à la salle ?"],
+    ["me","Yes, I usually go three times a week.","Oui, j'y vais généralement trois fois par semaine.","Yes, I go usually three times in week.|Yes, I usually go three time a week."],
+    ["Sofia","Are there any good bars in town?","Il y a de bons bars en ville ?"],
+    ["me","There are lots! We sometimes go out on Thursdays.","Plein ! On sort parfois le jeudi.","There is lots! We go sometimes out on Thursdays.|It has lots! We sometimes go out."]
+  ]},
+  mission:"Aujourd'hui, réponds à une vraie question avec un adverbe de fréquence (*I usually…, I never…*) et décris un lieu avec *there is / there are*."
+});

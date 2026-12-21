@@ -1,5 +1,8 @@
 [build]
-  publish = "."
+  publish = "site"
+
+[functions]
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/sw.js"

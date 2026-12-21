@@ -1,0 +1,10 @@
+{
+  "name": "mathis-english",
+  "private": true,
+  "type": "module",
+  "description": "Appli d'anglais de Mathis + rappels quotidiens (fonctions Netlify)",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "web-push": "^3.6.7"
+  }
+}
