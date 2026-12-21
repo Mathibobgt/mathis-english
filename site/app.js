@@ -336,21 +336,36 @@ function voiceFor(lang){
 function speak(t, slow, onend){
   if (!TTS) { if (onend) onend(); return; }
   try{
+    if (!voices.length) loadVoices();
     const u = new SpeechSynthesisUtterance(plain(first(t)).replace(/["«»]/g,""));
     const v = voiceFor(state.voice);
     u.lang = v ? v.lang : state.voice;
     if (v) u.voice = v;
     u.rate = slow ? state.slow : 0.95;
+    u.volume = 1;
     if (onend) u.onend = onend;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(u);
+    const ss = window.speechSynthesis;
+    /* iPhone : enchaîner cancel() puis speak() tout de suite rend souvent la voix muette */
+    if (ss.speaking || ss.pending){ ss.cancel(); setTimeout(() => { try{ ss.speak(u); }catch(e){} }, 80); }
+    else { if (ss.paused) ss.resume(); ss.speak(u); }
   }catch(e){ if (onend) onend(); }
 }
+/* iPhone : la voix et les sons doivent être « débloqués » par un premier toucher */
+let audioUnlocked = false;
+function unlockAudio(){
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  try{ if (TTS){ const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); } }catch(e){}
+  try{ actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); }catch(e){}
+}
+document.addEventListener("touchend", unlockAudio, {passive:true});
+document.addEventListener("click", unlockAudio);
 let actx = null;
 function beep(kind){
   if (!state.sound) return;
   try{
     actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
     const notes = kind === "good" ? [[660,0],[880,.09]] : kind === "bad" ? [[220,0],[180,.12]] : [[523,0],[659,.1],[784,.2],[1046,.3]];
     notes.forEach(([f, t]) => {
       const o = actx.createOscillator(), g = actx.createGain();
@@ -804,7 +819,7 @@ function profilView(){
   h += '<div class="card"><h3>Réglages</h3>';
   h += '<div class="setrow"><div class="l">Objectif quotidien<span>XP à gagner chaque jour</span></div><select data-change="goal">'+GOALS.map(g => '<option value="'+g[0]+'"'+(state.goal === g[0] ? " selected" : "")+'>'+g[0]+' XP · '+g[1].split(" · ")[1]+'</option>').join("")+'</select></div>';
   h += '<div class="setrow"><div class="l">Accent de la voix<span>Australien pour te préparer à l\'arrivée</span></div><select data-change="voice">'+[["en-AU","🇦🇺 Australien"],["en-GB","🇬🇧 Britannique"],["en-US","🇺🇸 Américain"]].map(v => '<option value="'+v[0]+'"'+(state.voice === v[0] ? " selected" : "")+'>'+v[1]+'</option>').join("")+'</select></div>';
-  h += '<div class="setrow"><div class="l">Tester la voix</div><button class="spk sm" data-act="say" data-t="G\'day mate! How are you going? Let\'s grab a coffee this arvo.">🔊</button></div>';
+  h += '<div class="setrow"><div class="l">Tester la voix<span>Pas de son ? Désactive le mode silencieux de l\'iPhone (bouton sur le côté) et monte le volume pendant que l\'appli est ouverte.</span></div><button class="spk sm" data-act="say" data-t="G\'day mate! How are you going? Let\'s grab a coffee this arvo.">🔊</button></div>';
   h += '<div class="setrow"><div class="l">Sons des réponses</div><button class="switch" role="switch" aria-checked="'+state.sound+'" data-act="toggle-sound" aria-label="Sons"></button></div>';
   h += '</div>';
   /* rappels */

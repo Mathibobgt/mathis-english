@@ -388,3 +388,21 @@ F({id:"pitch", cat:"Anglais pro", em:"🤝", title:"Se présenter pro", sub:"Pit
   {t:"h", x:"Qualités et défauts"},
   {t:"words", items:[["I'm a fast learner.","J'apprends vite."],["I'm reliable.","Je suis fiable."],["I work well under pressure.","Je travaille bien sous pression."],["I'm good with numbers.","Je suis à l'aise avec les chiffres."],["I can be a bit impatient, but I'm working on it.","Je peux être un peu impatient, mais je travaille dessus."]]}
 ]});
+F({id:"have-has", cat:"Les bases", em:"🔑", title:"Have, has, had", sub:"Avoir : quand dire has, et le passé", keys:"have has had got avoir", unit:"u1", blocks:[
+  {t:"p", x:"*have* = **avoir**. Au présent, il a deux formes : **have** et **has**. C'est la même règle que le -s du présent simple : **has** avec he, she, it (et tout ce qui les remplace)."},
+  {t:"table", head:["Sujet","Présent","Passé"], rows:[["I / you / we / they","**have**","**had**"],["he / she / it","**has**","**had**"]]},
+  {t:"ex", en:"I **have** a dog.", fr:"J'ai un chien."},
+  {t:"ex", en:"She **has** a dog.", fr:"Elle a un chien."},
+  {t:"ex", en:"My brother **has** two kids.", fr:"Mon frère a deux enfants. (my brother = he)"},
+  {t:"ex", en:"We **had** a dog when I was a kid.", fr:"On avait un chien quand j'étais petit."},
+  {t:"h", x:"Le piège : la question et la négation"},
+  {t:"p", x:"Avec *does* ou *doesn't*, **has redevient have** (c'est *does* qui prend le -s)."},
+  {t:"trap", bad:"Does she has a dog?", good:"Does she have a dog?"},
+  {t:"trap", bad:"He doesn't has a car.", good:"He doesn't have a car."},
+  {t:"trap", bad:"She have a cat.", good:"She has a cat."},
+  {t:"h", x:"Have got (très courant à l'oral en Australie et en Angleterre)"},
+  {t:"ex", en:"I**'ve got** a dog. / She**'s got** a dog.", fr:"J'ai un chien. / Elle a un chien. (même sens que have / has)"},
+  {t:"h", x:"Have dans d'autres expressions"},
+  {t:"words", items:[["have breakfast / lunch / dinner","prendre le petit-déj / déjeuner / dîner"],["have a shower","prendre une douche"],["have a good time","passer un bon moment"],["have to + verbe","devoir (I have to work)"],["have + participe","le present perfect (I have lived here since…)"]]},
+  {t:"tip", label:"À retenir", x:"Présent : **I have / she has**. Passé : **had** pour tout le monde. Après *does / doesn't / did* : toujours **have**."}
+]});
