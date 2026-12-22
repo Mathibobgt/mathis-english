@@ -156,6 +156,43 @@ ME.stories = [
     {after:4, q:"What can Mathis do now?", a:"Watch films without subtitles", o:["Speak Hungarian","Surf"]},
     {after:6, q:"What has he already done for Australia?", a:"Booked his flight and found a room", o:["Found a job","Bought a van"]}
   ]}
+  ,{id:"st11", em:"🍽️", title:"Dîner à six à Budapest", sub:"Réserver, commander pour la famille, la cuisson, payer", lines:[
+    ["", "It's Saturday night in Budapest. Mathis is with his parents and grandparents.", "C'est samedi soir à Budapest. Mathis est avec ses parents et ses grands-parents."],
+    ["Waiter", "Good evening! Do you have a reservation?", "Bonsoir ! Vous avez réservé ?"],
+    ["Mathis", "Yes, a table for six under the name Bougeant.", "Oui, une table pour six au nom de Bougeant."],
+    ["Waiter", "Perfect. Here are the menus. What would you like to drink?", "Parfait. Voici les cartes. Qu'est-ce que vous voulez boire ?"],
+    ["Mathis", "A bottle of Hungarian red wine and a jug of water, please.", "Une bouteille de vin rouge hongrois et une carafe d'eau, s'il vous plaît."],
+    ["", "Ten minutes later, the waiter comes back.", "Dix minutes plus tard, le serveur revient."],
+    ["Mathis", "I'll have the steak. My parents will have the chicken paprikash, and my grandparents would like the fish.", "Je prends le steak. Mes parents prennent le poulet au paprika, et mes grands-parents voudraient le poisson."],
+    ["Waiter", "How would you like your steak?", "Quelle cuisson pour votre steak ?"],
+    ["Mathis", "Medium-rare, please.", "À point, s'il vous plaît."],
+    ["", "After dessert, Mathis asks for the bill.", "Après le dessert, Mathis demande l'addition."],
+    ["Mathis", "Could we have the bill, please? Is service included?", "On pourrait avoir l'addition ? Le service est compris ?"],
+    ["Waiter", "Yes, it's included. Did you enjoy your meal?", "Oui, il est compris. Le repas vous a plu ?"],
+    ["Mathis", "It was delicious! My parents say thank you very much.", "C'était délicieux ! Mes parents vous remercient beaucoup."]
+  ], qs:[
+    {after:4, q:"What do they order to drink?", a:"Red wine and water", o:["Beer and juice","White wine and sparkling water"]},
+    {after:6, q:"What do the grandparents order?", a:"The fish", o:["The steak","The chicken paprikash"]},
+    {after:8, q:"How does Mathis want his steak?", a:"Medium-rare (à point)", o:["Well done (bien cuit)","Rare (saignant)"]},
+    {after:11, q:"Is service included?", a:"Yes", o:["No","The waiter doesn't know"]}
+  ]},
+  {id:"st12", em:"🏛️", title:"Le Parlement et le train pour Vienne", sub:"Billets, visite en français, quai", lines:[
+    ["", "On Monday morning, the family goes to the Hungarian Parliament.", "Lundi matin, la famille va au Parlement hongrois."],
+    ["Mathis", "Good morning. Six tickets for the tour, please. Is there a tour in French?", "Bonjour. Six billets pour la visite. Il y a une visite en français ?"],
+    ["Staff", "Yes, at eleven. There's a reduced price for EU citizens.", "Oui, à onze heures. Il y a un tarif réduit pour les citoyens européens."],
+    ["Mathis", "Great. How long does the tour take?", "Super. Combien de temps dure la visite ?"],
+    ["Staff", "About forty-five minutes. No big bags inside, please.", "Environ quarante-cinq minutes. Pas de gros sacs à l'intérieur, s'il vous plaît."],
+    ["", "The next day, they take the train to Vienna.", "Le lendemain, ils prennent le train pour Vienne."],
+    ["Mathis", "Excuse me, which platform is the train to Vienna?", "Excusez-moi, le train pour Vienne part de quel quai ?"],
+    ["Staff", "Platform seven. It leaves in ten minutes, hurry up!", "Quai sept. Il part dans dix minutes, dépêchez-vous !"],
+    ["", "In the train, an old man is sitting in their seats.", "Dans le train, un vieil homme est assis à leurs places."],
+    ["Mathis", "Excuse me, sir, I think you're in our seats.", "Excusez-moi, monsieur, je crois que vous êtes à nos places."],
+    ["Man", "Oh, I'm so sorry! My mistake.", "Oh, je suis vraiment désolé ! C'est mon erreur."]
+  ], qs:[
+    {after:2, q:"What time is the French tour?", a:"At eleven", o:["At seven","At twelve"]},
+    {after:4, q:"What can't they bring inside?", a:"Big bags", o:["Cameras","Water bottles"]},
+    {after:7, q:"Which platform is the train to Vienna?", a:"Platform seven", o:["Platform eleven","Platform ten"]}
+  ]}
 ];
 
 /* Expressions du jour : [anglais, français, exemple] */

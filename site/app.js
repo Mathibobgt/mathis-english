@@ -8,6 +8,7 @@ const FICHES = ME.fiches;
 const SOUNDS = ME.sounds;
 
 const SECTIONS = [
+  {n:9, name:"Voyage en famille", em:"🇭🇺", color:"#B91C1C", dark:"#8F1414"},
   {n:1, name:"Les bases", em:"🧱", color:"#20B26B", dark:"#178A52"},
   {n:8, name:"Poser des questions", em:"❓", color:"#0369A1", dark:"#075985"},
   {n:2, name:"Raconter le passé", em:"⏪", color:"#2F7BF5", dark:"#1E5CC4"},
@@ -45,7 +46,8 @@ function dstr(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDa
 function today(){ return dstr(new Date()); }
 function addDays(s, n){ const p = s.split("-").map(Number); const d = new Date(p[0], p[1]-1, p[2]); d.setDate(d.getDate()+n); return dstr(d); }
 function daysBetween(a, b){ const pa = a.split("-").map(Number), pb = b.split("-").map(Number); return Math.round((new Date(pb[0],pb[1]-1,pb[2]) - new Date(pa[0],pa[1]-1,pa[2])) / 864e5); }
-function unitById(id){ return id === "my" ? myUnit() : UNITS.find(u => u.id === id); }
+function unitById(id){ return id === "my" ? myUnit() : id === "v" ? vocabUnit() : UNITS.find(u => u.id === id); }
+function vocabUnit(){ const w = ME.vocab.map(x => [x[0], x[1]]); return {id:"v", sec:0, title:"Mots du jour", sents:w, words:w, gram:[], fix:[], gapt:[]}; }
 function myUnit(){ const w = (state.my || []).map(x => [x.en, x.fr]); return {id:"my", sec:0, title:"Mes mots", sents:w, words:w, gram:[], fix:[], gapt:[]}; }
 function secOf(u){ return SECTIONS.find(s => s.n === u.sec); }
 function unitsOf(n){ return UNITS.filter(u => u.sec === n); }
@@ -177,6 +179,7 @@ function save(){ lsSet(LS, state); }
   }
   state.migrated = true; save();
 })();
+if (!state.travelShown){ state.sec = 9; state.travelShown = true; save(); }
 
 function streakNow(){
   const s = state.streak; if (!s.last) return 0;
@@ -279,7 +282,9 @@ const BADGES = [
   ["sec5","🎬","Comme dans les films","Test de la section Films réussi", s => !!(s.checks || {})[5]],
   ["sec6","💼","Pro","Test de la section Anglais pro réussi", s => !!(s.checks || {})[6]],
   ["sec7","🔑","Couteau suisse","Test de la section Mots clés réussi", s => !!(s.checks || {})[7]],
-  ["sec8","❓","Curieux","Test de la section Questions réussi", s => !!(s.checks || {})[8]]
+  ["sec8","❓","Curieux","Test de la section Questions réussi", s => !!(s.checks || {})[8]],
+  ["sec9","🇭🇺","Guide de la famille","Test de la section Voyage en famille réussi", s => !!(s.checks || {})[9]],
+  ["vocab100","📚","Mille mots en vue","100 mots du jour appris", s => ((s.vocab || {}).i || 0) >= 100]
 ];
 function checkBadges(){
   state.badges = state.badges || {};
@@ -305,8 +310,8 @@ function dueIds(){
   const t = today();
   return Object.keys(state.srs).filter(id => state.srs[id].due <= t && itemExists(id)).sort((a, b) => state.srs[a].due < state.srs[b].due ? -1 : 1);
 }
-function itemExists(id){ const p = id.split(":"); const u = unitById(p[0]); if (!u) return false; if (p[0] === "my") return p[1] === "s" && !!u.sents[Number(p[2])]; const arr = {s:u.sents, g:u.gram, w:u.words, f:u.fix, c:u.gapt}[p[1]]; return !!(arr && arr[Number(p[2])]); }
-function wordsKnown(){ return Object.keys(state.srs).filter(id => (/:w:/.test(id) || /^my:/.test(id)) && state.srs[id].b >= 1).length; }
+function itemExists(id){ const p = id.split(":"); const u = unitById(p[0]); if (!u) return false; if (p[0] === "my" || p[0] === "v") return p[1] === "s" && !!u.sents[Number(p[2])]; const arr = {s:u.sents, g:u.gram, w:u.words, f:u.fix, c:u.gapt}[p[1]]; return !!(arr && arr[Number(p[2])]); }
+function wordsKnown(){ return Object.keys(state.srs).filter(id => (/:w:/.test(id) || /^my:/.test(id) || /^v:/.test(id)) && state.srs[id].b >= 1).length; }
 function sentsKnown(){ return Object.keys(state.srs).filter(id => /:s:/.test(id) && state.srs[id].b >= 1).length; }
 
 /* ---- progression du chemin ---- */
@@ -531,6 +536,7 @@ function genLesson(u, k){
 
 function exFromId(id){
   const p = id.split(":"); const u = unitById(p[0]); const i = Number(p[2]);
+  if (p[0] === "v"){ const S = sentItems(u); const s = S[i]; const seen = S.slice(0, Math.max(8, (state.vocab || {}).i || 0)); return Math.random() < 0.5 ? B.wmcq(s, seen) : B[pick(["type","speak","dict"])](s); }
   if (p[0] === "my"){ const s = sentItems(u)[i]; const pool = sentItems(u); if (pool.length >= 4 && Math.random() < 0.4) return B.wmcq(s, pool); return B[pick(["type","speak","dict"])](s); }
   if (p[1] === "s"){ const s = sentItems(u)[i]; const f = pick(["tilesEn","type","dict","speak","ltiles","tilesEn"]); return B[f](s); }
   if (p[1] === "g") return B.gram(gramItems(u)[i]);
@@ -582,6 +588,25 @@ function genStory(st){
     q.push({type:"sline", id:null, story:st, upto:i});
     (st.qs || []).filter(x => x.after === i).forEach(x => q.push({type:"sq", id:null, story:st, upto:i, q:x.q, a:x.a, opts:shuffle([x.a].concat(x.o)), why:x.why || ""}));
   });
+  return q;
+}
+function vocabToday(){
+  state.vocab = state.vocab || {i:0, day:"", start:0};
+  const v = state.vocab;
+  if (v.day !== today()){ v.day = today(); v.start = v.i; v.done = false; save(); }
+  return {start:v.start, words:ME.vocab.slice(v.start, v.start + 5).map((w, k) => ({idx:v.start + k, en:w[0], fr:w[1], ex:w[2] || ""})), done:v.done};
+}
+function genVocab(extra){
+  const v = vocabToday();
+  const start = extra ? state.vocab.i : v.start;
+  const u = vocabUnit(); const S = sentItems(u);
+  const news = S.slice(start, start + 5);
+  if (!news.length) return [];
+  const pool = S.slice(0, Math.max(start + 5, 12));
+  const q = news.map(s => ({type:"learn", id:null, en:s.en, fr:s.fr, ex:(ME.vocab[Number(s.id.split(":")[2])] || [])[2] || ""}));
+  q.push(B.match(news));
+  news.forEach(s => q.push(B.wmcq(s, pool)));
+  shuffle(news).slice(0, 3).forEach(s => q.push(Math.random() < 0.5 ? B.type(s) : B.speak(s)));
   return q;
 }
 function genMy(){
@@ -660,6 +685,8 @@ function homeView(){
     return '<button class="secbtn" data-act="sec" data-n="'+s.n+'" aria-pressed="'+on+'" style="'+(on ? "background:"+s.color : "")+'">'+s.em+' '+esc(s.name)+' <span style="opacity:.8">'+d+'/'+us.length+'</span></button>';
   }).join("") + '</div><div class="wrap">';
   h += questsHtml();
+  const vt = vocabToday();
+  if (vt.words.length) h += '<div class="card vocab"><div class="qhead"><b>📚 Tes 5 mots du jour</b><span class="small muted">'+((state.vocab || {}).i || 0)+' / '+ME.vocab.length+' mots</span></div><div class="vw">' + vt.words.map(w => '<button data-act="say" data-t="'+esc(w.en)+'"><b>'+esc(w.en)+'</b><span>'+esc(w.fr)+'</span></button>').join("") + '</div>' + (vt.done ? '<div class="small" style="margin-top:8px">✅ Appris aujourd\'hui. <button class="linkbtn" data-act="vocab-more" style="padding:0 4px">+ 5 mots en plus</button></div>' : '<button class="b3 sm" data-act="vocab" style="margin-top:10px">Apprendre ces 5 mots</button>') + '</div>';
   const ex0 = exprToday();
   h += '<div class="card expr"><button class="spk sm" data-act="say" data-t="'+esc(ex0[0])+'" aria-label="Écouter">🔊</button><div class="ex-t"><div class="small muted" style="font-weight:700">💬 Expression du jour</div><b>'+esc(ex0[0])+'</b> · <span class="muted">'+esc(ex0[1])+'</span>'+(ex0[2] ? '<div class="small"><i>'+esc(ex0[2])+'</i></div>' : "")+'</div><button class="linkbtn" data-act="my-add-expr" aria-label="Ajouter à mes mots" style="font-size:20px;padding:4px">＋</button></div>';
   const sec = SECTIONS.find(s => s.n === state.sec);
@@ -683,7 +710,7 @@ function homeView(){
   });
   const allDone = unitsOf(sec.n).every(unitDone), passed = (state.checks || {})[sec.n];
   h += '<div class="card checkpoint" style="margin-top:26px;text-align:center"><div style="font-size:40px">'+(passed ? "🏆" : "🏁")+'</div><h3>Test de fin de section</h3><p class="small muted" style="margin:4px 0 12px">'+(passed ? "Réussi le " + esc(passed) + ". Tu peux le refaire pour réviser." : "20 questions mélangées sur toute la section. Réussi à 80 % = trophée." + (allDone ? "" : " Conseillé quand toutes les unités sont faites."))+'</p><button class="b3 gold sm" data-act="checkpoint" data-n="'+sec.n+'">'+(passed ? "Refaire le test" : "Passer le test")+'</button></div>';
-  h += '<p class="muted small" style="text-align:center;margin:30px 0 0">Les 8 parcours sont ouverts : tu peux avancer dans plusieurs en parallèle.</p></div>';
+  h += '<p class="muted small" style="text-align:center;margin:30px 0 0">Les 9 parcours sont ouverts : tu peux avancer dans plusieurs en parallèle.</p></div>';
   return h;
 }
 
@@ -771,7 +798,7 @@ function ficheView(){
 function welcomeView(){
   return '<div class="wrap welcome"><div class="pagehead" style="text-align:center"><div style="font-size:64px">🦘</div><h1>Bienvenue, Mathis !</h1><p>Ton appli pour parler anglais avec aisance avant l\'Australie.</p></div>'
     + '<div class="card"><h3>Comment ça marche</h3>'
-    + '<p>🏠 <b>Apprendre</b> : 8 parcours d\'unités. Chaque unité a 4 étapes, de la découverte à la conversation.</p>'
+    + '<p>🏠 <b>Apprendre</b> : 9 parcours d\'unités. Chaque unité a 4 étapes, de la découverte à la conversation.</p>'
     + '<p>🎙️ <b>Oral</b> : tu répètes, tu parles 30 secondes, tu fais des jeux de rôle. L\'iPhone écoute et vérifie.</p>'
     + '<p>📖 <b>Histoires</b> : pour habituer ton oreille à l\'anglais parlé.</p>'
     + '<p>📚 <b>Cours</b> : les fiches de grammaire, tes mots perso et le défi chrono.</p>'
@@ -897,6 +924,7 @@ function autoplay(){
   if (e.type === "tiles" && e.dir === "fr") setTimeout(() => speak(e.say), 300);
   if (e.type === "dlg"){ const last = e.lines[e.lines.length - 1]; if (last && last[0] !== "me") setTimeout(() => speak(last[1]), 300); }
   if (e.type === "sline") setTimeout(() => speak(e.story.lines[e.upto][1]), 300);
+  if (e.type === "learn") setTimeout(() => speak(e.en), 300);
 }
 function runView(){
   const e = ex();
@@ -950,6 +978,7 @@ function exHtml(e){
       return kind("Conversation","💬") + (e.scene ? '<div class="scene">🎬 '+esc(e.scene)+'</div>' : "") + c + '<div class="ex-title" style="font-size:18px">Que réponds-tu ?'+(e.fr ? ' <span class="muted small" style="font-family:var(--f-body);font-weight:400">('+esc(e.fr)+')</span>' : "")+'</div>' + optsHtml(e.opts, e);
     }
     case "talk": return talkHtml(e);
+    case "learn": return kind("Nouveau mot","✨") + '<div class="learncard"><button class="spk" data-act="say" data-t="'+esc(e.en)+'" aria-label="Écouter">🔊</button><div class="lw">'+esc(e.en)+'</div><div class="lf">'+esc(e.fr)+'</div>'+(e.ex ? '<div class="lx"><button class="linkbtn" data-act="say" data-t="'+esc(e.ex)+'" style="padding:0;text-transform:none;font-size:16px">🔊 '+esc(e.ex)+'</button></div>' : "")+'</div>';
     case "sline": case "sq": {
       const st = e.story;
       let c = '<div class="chat">' + st.lines.slice(0, e.upto + 1).map((l, i) => {
@@ -1022,6 +1051,7 @@ function canCheck(e){
 function footHtml(e){
   if (e.type === "match") return "";
   if (e.chrono && run.phase === "answer") return "";
+  if (e.type === "learn") return '<div class="foot"><div class="foot-in"><button class="b3" data-act="sline-next">Continuer</button></div></div>';
   if (e.type === "sline") return '<div class="foot"><div class="foot-in"><button class="b3" data-act="sline-next">Continuer</button></div></div>';
   if (e.chrono && run.phase !== "answer") return '<div class="foot '+(run.result.ok ? "good" : "bad")+'"><div class="foot-in"><div class="fb-title">'+(run.result.ok ? "✅ +1" : "❌ " + esc(run.result.best))+'</div></div></div>';
   if (run.phase === "answer"){
@@ -1110,6 +1140,12 @@ function finishRun(){
     questEvent("lesson", 1);
     if (run.mistakes === 0) questEvent("perfect", 1);
   } else if (run.kind === "practice"){ xp = 10 + (run.mistakes === 0 ? 5 : 0); questEvent("practice", 1); }
+  else if (run.kind === "vocab"){
+    xp = 10;
+    const v = state.vocab; v.i = Math.min(ME.vocab.length, Math.max(v.i, run.vstart + 5)); if (!run.extra) v.done = true;
+    for (let k = run.vstart; k < run.vstart + 5 && k < ME.vocab.length; k++) if (!state.srs["v:s:" + k]) state.srs["v:s:" + k] = {b:1, due:addDays(today(), 1), n:1, e:0};
+    questEvent("lesson", 1);
+  }
   else if (run.kind === "story"){ xp = 12; state.stories = state.stories || {}; state.stories[run.story.id] = today(); questEvent("story", 1); }
   else if (run.kind === "chrono"){ run.chronoScore = run.okCount; run.chronoRecord = run.okCount > (state.chronoBest || 0); state.chronoBest = Math.max(state.chronoBest || 0, run.okCount); xp = Math.max(3, run.okCount); questEvent("chrono", 1); }
   else if (run.kind === "check"){
@@ -1136,6 +1172,7 @@ function doneView(){
   let extra = "";
   if (run.kind === "chrono"){ title = run.chronoRecord ? "Nouveau record : " + run.chronoScore + " !" : run.chronoScore + " bonnes réponses"; em = run.chronoRecord ? "🏆" : "⚡"; }
   if (run.kind === "story"){ title = "Histoire terminée !"; em = "📖"; }
+  if (run.kind === "vocab"){ title = "5 nouveaux mots appris !"; em = "📚"; }
   if (run.kind === "check"){ title = run.passed ? "Section validée !" : "Presque ! Il faut 80 %"; em = run.passed ? "🏆" : "💪"; }
   if (run.newBadges && run.newBadges.length) extra += '<div class="card" style="text-align:left;width:100%"><h3>🏅 Nouveau succès !</h3>' + run.newBadges.map(b => '<p style="margin:6px 0">'+b[1]+' <b>'+esc(b[2])+'</b> · '+esc(b[3])+'</p>').join("") + '</div>';
   if (run.kind === "lesson" && run.k === 3 && run.unit.mission) extra = '<div class="card" style="text-align:left;width:100%"><h3>🎯 Mission vraie vie</h3><p style="margin:6px 0 0">'+fmt(run.unit.mission)+'</p></div>';
@@ -1193,6 +1230,8 @@ async function onAct(act, el){
     case "checkpoint": { const n = Number(el.dataset.n); startRun("check", genCheckpoint(n), {sec:n}); break; }
     case "story": { const st = ME.stories.find(x => x.id === el.dataset.id); startRun("story", genStory(st), {story:st}); break; }
     case "sline-next": run.okCount++; next(); break;
+    case "vocab": { const v = vocabToday(); startRun("vocab", genVocab(false), {vstart:v.start}); break; }
+    case "vocab-more": { const st = state.vocab.i; if (st >= ME.vocab.length){ toast("Tu as appris tous les mots ! J'en ajouterai d'autres."); return; } startRun("vocab", genVocab(true), {vstart:st, extra:true}); break; }
     case "toggle-fr": run.showFr = !run.showFr; render(); break;
     case "chrono": {
       startRun("chrono", genChrono());

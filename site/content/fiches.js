@@ -538,3 +538,36 @@ F({id:"mots-interrogatifs", cat:"Poser des questions", em:"🔍", title:"Les mot
   {t:"trap", bad:"How long time do you stay?", good:"How long are you staying?"},
   {t:"trap", bad:"How much people?", good:"How many people?"}
 ]});
+
+/* ---------- Voyage en famille ---------- */
+F({id:"resto-kit", cat:"Voyage en famille", em:"🍽️", title:"Au restaurant : le kit complet", sub:"réserver, commander pour 6, la cuisson, les allergies, payer", keys:"restaurant table commander cuisson rare medium well done saignant bien cuit addition bill pourboire tip allergie", blocks:[
+  {t:"h", x:"1. Arriver et réserver"},
+  {t:"words", items:[["A table for six, please.","Une table pour six, s'il vous plaît."],["I'd like to book a table for six people tonight at eight.","Je voudrais réserver une table pour six ce soir à 20 h."],["We have a reservation under the name Bougeant.","On a réservé au nom de Bougeant."],["Inside or outside? — Inside, please.","Dedans ou dehors ? — Dedans."],["Do you have a menu in English?","Vous avez une carte en anglais ?"]]},
+  {t:"h", x:"2. Commander pour tout le monde"},
+  {t:"p", x:"La formule magique : **I'll have…** (je prends) et **… will have / would like…** pour les autres."},
+  {t:"ex", en:"To start, we'll have two goulash soups to share.", fr:"En entrée, on prend deux soupes goulash à partager."},
+  {t:"ex", en:"I'll have the burger. My parents will have the salad. My grandparents would like the fish.", fr:"Je prends le burger. Mes parents la salade. Mes grands-parents voudraient le poisson."},
+  {t:"trap", bad:"Me, I take the burger.", good:"I'll have the burger."},
+  {t:"trap", bad:"My grandparents want to fish.", good:"My grandparents would like the fish.", note:"*to fish* = pêcher 🎣 !"},
+  {t:"h", x:"3. La cuisson de la viande"},
+  {t:"p", x:"Le serveur demande : ***How would you like your steak?*** (Quelle cuisson ?)"},
+  {t:"table", head:["Français","Anglais","À l'intérieur"], rows:[["bleu","**blue** / very rare","presque cru"],["saignant","**rare**","rouge"],["à point","**medium-rare**","rose foncé (le plus courant en France)"],["à point / cuit","**medium**","rose clair"],["bien cuit","**well done**","plus du tout rose"]]},
+  {t:"tip", label:"Attention", x:"Un « à point » français correspond plutôt à **medium-rare**. Si tu dis *medium*, ce sera un peu plus cuit."},
+  {t:"h", x:"4. Questions et allergies"},
+  {t:"words", items:[["What do you recommend?","Qu'est-ce que vous conseillez ?"],["What's in it?","Qu'est-ce qu'il y a dedans ?"],["Is it spicy?","C'est épicé ?"],["My mum is allergic to nuts.","Ma mère est allergique aux fruits à coque."],["Is there pork in it?","Il y a du porc ?"],["Can you make it without onions?","Sans oignons, c'est possible ?"],["Still or sparkling? — Still, please.","Plate ou gazeuse ? — Plate."],["Could we have a jug of tap water?","Une carafe d'eau, s'il vous plaît ?"]]},
+  {t:"h", x:"5. Payer"},
+  {t:"words", items:[["Could we have the bill, please?","L'addition, s'il vous plaît ?"],["Can I pay by card?","Je peux payer par carte ?"],["Is service included?","Le service est compris ?"],["How much is it altogether?","Ça fait combien en tout ?"],["It's on me.","C'est moi qui paie."],["Keep the change.","Gardez la monnaie."],["I think there's a mistake on the bill.","Je crois qu'il y a une erreur."],["Thank you, it was delicious!","Merci, c'était délicieux !"]]},
+  {t:"tip", label:"En Hongrie", x:"On paie en **forints (HUF)**. Beaucoup de restaurants ajoutent déjà des **frais de service** (*service charge*) sur l'addition : regarde avant de laisser un pourboire, et demande *Is service included?* en cas de doute."}
+]});
+F({id:"voyage-kit", cat:"Voyage en famille", em:"🧳", title:"Hôtel, visites, trains : le kit voyage", sub:"check-in, billets, réductions, quais, demander de l'aide, traduire", keys:"hotel check-in billets tickets train platform quai discount réduction visite parlement taxi traduire", blocks:[
+  {t:"h", x:"À l'hôtel ou à l'appart"},
+  {t:"words", items:[["We have a booking for three double rooms.","On a réservé trois chambres doubles."],["Is breakfast included?","Le petit-déj est compris ?"],["What time is check-out?","À quelle heure on doit partir ?"],["Can we leave our luggage here?","On peut laisser nos bagages ?"],["What's the Wi-Fi password?","Le code du Wi-Fi ?"],["The heating doesn't work.","Le chauffage ne marche pas."],["Can you call us a taxi for six people?","Vous pouvez appeler un taxi pour six ?"]]},
+  {t:"h", x:"Visites"},
+  {t:"words", items:[["Six tickets for the Parliament tour, please.","Six billets pour la visite du Parlement."],["Is there a tour in French?","Il y a une visite en français ?"],["Is there a discount for seniors / over-65s?","Il y a une réduction seniors ?"],["Is there a family ticket?","Il y a un billet famille ?"],["How long does the tour take?","La visite dure combien de temps ?"],["Can we take photos inside?","On peut prendre des photos dedans ?"]]},
+  {t:"h", x:"Trains (Budapest → Vienne → Prague)"},
+  {t:"words", items:[["Six one-way tickets to Vienna, please.","Six allers simples pour Vienne."],["Do we need to book seats?","Il faut réserver les places ?"],["Which platform is the train to Prague?","Le train pour Prague, c'est quel quai ?"],["Is this the train to Vienna?","C'est bien le train pour Vienne ?"],["Excuse me, I think you're in our seats.","Pardon, je crois que vous êtes à nos places."]]},
+  {t:"h", x:"Servir d'interprète"},
+  {t:"words", items:[["Sorry, my parents don't speak English. I'll translate.","Désolé, mes parents ne parlent pas anglais, je traduis."],["My mum is asking if…","Ma mère demande si…"],["My dad says thank you.","Mon père vous remercie."],["They'd like to know…","Ils aimeraient savoir…"]]},
+  {t:"trap", bad:"My mother asks if is it open.", good:"My mum is asking if it's open.", note:"Après *if*, l'ordre est normal : *if it is*."},
+  {t:"tip", label:"Le réflexe", x:"Tu ne comprends pas ? ***Sorry, could you say that again more slowly?*** Personne ne t'en voudra, c'est même très poli."}
+]});
