@@ -495,3 +495,46 @@ F({id:"petits-mots", cat:"Les mots clés", em:"💬", title:"Les petits mots qui
   {t:"words", items:[["actually","en fait (≠ actuellement)"],["basically","en gros"],["anyway","bref, bon (pour changer de sujet)"],["stuff","des trucs, des affaires (jamais de -s)"],["the thing is…","le truc, c'est que…"],["pretty + adjectif","plutôt (pretty good, pretty expensive)"],["kind of / sort of","un peu, genre"],["like","genre (à l'oral)"],["literally","carrément"],["by the way","au fait"],["I mean…","je veux dire…"],["you know…","tu vois…"]]},
   {t:"tip", label:"Attention", x:"N'en mets pas dans chaque phrase : 1 ou 2 par réponse, c'est parfait. Et à l'écrit formel (e-mail pro), on les évite."}
 ]});
+
+/* ---------- Poser des questions ---------- */
+F({id:"machine-questions", cat:"Poser des questions", em:"❓", title:"La machine à questions", sub:"Do, does, did, is, was, can, have… : la formule unique", keys:"question do does did is are was were can will have it interrogatif", blocks:[
+  {t:"p", x:"En anglais, une question se construit presque toujours de la même façon. Il faut juste choisir le bon **auxiliaire** (le petit verbe qui « porte » la question)."},
+  {t:"formula", parts:[["(Where)","mot interrogatif"],["does","auxiliaire",1],["she","sujet"],["live","verbe nu",1],["?",""]]},
+  {t:"h", x:"Étape 1 : quel auxiliaire ?"},
+  {t:"table", head:["Situation","Auxiliaire","Exemple","Traduction"], rows:[
+    ["présent, avec I / you / we / they","**do**","**Do** you like it?","Ça te plaît ?"],
+    ["présent, avec he / she / **it**","**does**","**Does** it hurt?","Ça fait mal ?"],
+    ["passé (tout le monde)","**did**","**Did** it work?","Ça a marché ?"],
+    ["avec un adjectif, un lieu, -ing (verbe *be*)","**is / are**","**Is** it far?","C'est loin ?"],
+    ["*be* au passé","**was / were**","**Was** it good?","C'était bien ?"],
+    ["modal","**can / could / will / would / should**","**Can** I pay by card?","Je peux payer par carte ?"],
+    ["present perfect","**have / has**","**Have** you ever been…?","Es-tu déjà allé… ?"]]},
+  {t:"h", x:"Étape 2 : le verbe redevient nu"},
+  {t:"p", x:"Avec *do / does / did*, c'est l'auxiliaire qui porte le temps et le -s. Le verbe principal reste **nu**."},
+  {t:"table", head:["Phrase","Question"], rows:[["She **works** here.","**Does** she **work** here?"],["It **works**.","**Does** it **work**?"],["You **went** out.","**Did** you **go** out?"],["It **worked**.","**Did** it **work**?"]]},
+  {t:"tip", label:"Pourquoi « does it » ?", x:"*it* est une 3e personne du singulier, exactement comme *he* et *she*. Donc *it* prend **does** au présent : *Does it hurt?* se construit comme *Does she work?*. Au passé, plus de différence : **did** pour tout le monde (*Did you…? Did she…? Did it…?*)."},
+  {t:"h", x:"Le cas spécial : be"},
+  {t:"p", x:"Avec *be* (am, is, are, was, were), **pas de do** : on inverse simplement le sujet et le verbe."},
+  {t:"trap", bad:"Does it is far?", good:"Is it far?"},
+  {t:"trap", bad:"Did it was good?", good:"Was it good?"},
+  {t:"h", x:"Les pièges classiques"},
+  {t:"trap", bad:"Does she works here?", good:"Does she work here?"},
+  {t:"trap", bad:"Did you went out?", good:"Did you go out?"},
+  {t:"trap", bad:"Where you live?", good:"Where do you live?"},
+  {t:"trap", bad:"Do you can help me?", good:"Can you help me?", note:"Avec un modal, pas de *do*."},
+  {t:"h", x:"Les réponses courtes"},
+  {t:"p", x:"On reprend l'auxiliaire de la question : *Do you…? — Yes, I **do**.* · *Does it…? — No, it **doesn't**.* · *Did you…? — Yes, I **did**.* · *Is it…? — No, it **isn't**.* · *Can you…? — Yes, I **can**.*"},
+  {t:"h", x:"Le « …, non ? » anglais (question tags)"},
+  {t:"p", x:"On reprend l'auxiliaire en l'inversant : *It's cold, **isn't it**?* · *You live here, **don't you**?* · *It works, **doesn't it**?* · *You called her, **didn't you**?*"}
+]});
+F({id:"mots-interrogatifs", cat:"Poser des questions", em:"🔍", title:"Les mots interrogatifs", sub:"where, what, when, who, why, how, which, whose, how much…", keys:"where what when who why how which whose how much how many how long how often", blocks:[
+  {t:"table", head:["Mot","Sens","Exemple"], rows:[
+    ["where","où","**Where** do you live?"],["what","quoi, que, quel","**What** do you do?"],["when","quand","**When** does it close?"],["who","qui","**Who** is that?"],
+    ["why","pourquoi","**Why** are you late?"],["how","comment","**How** do you say…?"],["which","lequel, quel (choix)","**Which** one do you want?"],["whose","à qui","**Whose** phone is this?"],
+    ["what time","à quelle heure","**What time** is it?"],["how much","combien (prix, indénombrable)","**How much** is it?"],["how many","combien (dénombrable)","**How many** people?"],["how long","combien de temps","**How long** does it take?"],
+    ["how often","tous les combien","**How often** do you train?"],["how far","à quelle distance","**How far** is the beach?"],["how old","quel âge","**How old** are you?"]]},
+  {t:"p", x:"Ensuite, c'est la même machine : **mot interrogatif + auxiliaire + sujet + verbe nu**. *Where **did** you **go**? How long **does** it **take**? Why **are** you late?*"},
+  {t:"tip", label:"Quand who / what est le sujet", x:"Pas d'auxiliaire : ***Who called** you?* (qui t'a appelé ?) · ***What happened**?* (qu'est-ce qui s'est passé ?). Comparé à ***Who did** you **call**?* (qui as-tu appelé ?)."},
+  {t:"trap", bad:"How long time do you stay?", good:"How long are you staying?"},
+  {t:"trap", bad:"How much people?", good:"How many people?"}
+]});
