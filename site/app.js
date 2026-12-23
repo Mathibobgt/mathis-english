@@ -12,6 +12,7 @@ const SECTIONS = [
   {n:1, name:"Les bases", em:"🧱", color:"#20B26B", dark:"#178A52"},
   {n:8, name:"Poser des questions", em:"❓", color:"#0369A1", dark:"#075985"},
   {n:10, name:"L'oral de tous les jours", em:"🗣️", color:"#7C3AED", dark:"#5B21B6"},
+  {n:11, name:"Les mots qui relient", em:"🔗", color:"#0F766E", dark:"#115E59"},
   {n:2, name:"Raconter le passé", em:"⏪", color:"#2F7BF5", dark:"#1E5CC4"},
   {n:3, name:"Futur et nuances", em:"🚀", color:"#8B5CF6", dark:"#6A3FD6"},
   {n:4, name:"Objectif Australie", em:"🦘", color:"#F08A00", dark:"#B96800"},
@@ -286,6 +287,7 @@ const BADGES = [
   ["sec8","❓","Curieux","Test de la section Questions réussi", s => !!(s.checks || {})[8]],
   ["sec9","🇭🇺","Guide de la famille","Test de la section Voyage en famille réussi", s => !!(s.checks || {})[9]],
   ["sec10","🗣️","Comme un natif","Test de la section Oral de tous les jours réussi", s => !!(s.checks || {})[10]],
+  ["sec11","🔗","Fil conducteur","Test de la section Les mots qui relient réussi", s => !!(s.checks || {})[11]],
   ["vocab100","📚","Mille mots en vue","100 mots du jour appris", s => ((s.vocab || {}).i || 0) >= 100]
 ];
 function checkBadges(){
@@ -712,7 +714,7 @@ function homeView(){
   });
   const allDone = unitsOf(sec.n).every(unitDone), passed = (state.checks || {})[sec.n];
   h += '<div class="card checkpoint" style="margin-top:26px;text-align:center"><div style="font-size:40px">'+(passed ? "🏆" : "🏁")+'</div><h3>Test de fin de section</h3><p class="small muted" style="margin:4px 0 12px">'+(passed ? "Réussi le " + esc(passed) + ". Tu peux le refaire pour réviser." : "20 questions mélangées sur toute la section. Réussi à 80 % = trophée." + (allDone ? "" : " Conseillé quand toutes les unités sont faites."))+'</p><button class="b3 gold sm" data-act="checkpoint" data-n="'+sec.n+'">'+(passed ? "Refaire le test" : "Passer le test")+'</button></div>';
-  h += '<p class="muted small" style="text-align:center;margin:30px 0 0">Les 10 parcours sont ouverts : tu peux avancer dans plusieurs en parallèle.</p></div>';
+  h += '<p class="muted small" style="text-align:center;margin:30px 0 0">Les 11 parcours sont ouverts : tu peux avancer dans plusieurs en parallèle.</p></div>';
   return h;
 }
 
@@ -800,7 +802,7 @@ function ficheView(){
 function welcomeView(){
   return '<div class="wrap welcome"><div class="pagehead" style="text-align:center"><div style="font-size:64px">🦘</div><h1>Bienvenue, Mathis !</h1><p>Ton appli pour parler anglais avec aisance avant l\'Australie.</p></div>'
     + '<div class="card"><h3>Comment ça marche</h3>'
-    + '<p>🏠 <b>Apprendre</b> : 10 parcours d\'unités. Chaque unité a 4 étapes, de la découverte à la conversation.</p>'
+    + '<p>🏠 <b>Apprendre</b> : 11 parcours d\'unités. Chaque unité a 4 étapes, de la découverte à la conversation.</p>'
     + '<p>🎙️ <b>Oral</b> : tu répètes, tu parles 30 secondes, tu fais des jeux de rôle. L\'iPhone écoute et vérifie.</p>'
     + '<p>📖 <b>Histoires</b> : pour habituer ton oreille à l\'anglais parlé.</p>'
     + '<p>📚 <b>Cours</b> : les fiches de grammaire, tes mots perso et le défi chrono.</p>'
