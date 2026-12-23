@@ -1,12 +1,12 @@
 /* Mathis English 2 : garde l'appli dans l'iPhone (hors-ligne) et affiche les rappels */
-const V = "8";
+const V = "9";
 const CACHE = "mathis-english-v" + V;
 const ASSETS = [
   "./manifest.webmanifest",
   "./icons/apple-touch-icon.png", "./icons/icon-192.png", "./icons/icon-512.png",
   "./style.css?v=" + V, "./app.js?v=" + V,
   "./content/legacy.js?v=" + V, "./content/core.js?v=" + V, "./content/fiches.js?v=" + V,
-  "./content/s1.js?v=" + V, "./content/s2.js?v=" + V, "./content/s3.js?v=" + V, "./content/s4.js?v=" + V, "./content/s5.js?v=" + V, "./content/s6.js?v=" + V, "./content/s7.js?v=" + V, "./content/s8.js?v=" + V, "./content/s9.js?v=" + V, "./content/vocab.js?v=" + V, "./content/stories.js?v=" + V,
+  "./content/s1.js?v=" + V, "./content/s2.js?v=" + V, "./content/s3.js?v=" + V, "./content/s4.js?v=" + V, "./content/s5.js?v=" + V, "./content/s6.js?v=" + V, "./content/s7.js?v=" + V, "./content/s8.js?v=" + V, "./content/s9.js?v=" + V, "./content/vocab.js?v=" + V, "./content/s10.js?v=" + V, "./content/stories.js?v=" + V,
   "./fonts/atkinson-hyperlegible-latin-400-italic.woff2", "./fonts/atkinson-hyperlegible-latin-400-normal.woff2",
   "./fonts/atkinson-hyperlegible-latin-700-normal.woff2", "./fonts/atkinson-hyperlegible-latin-ext-400-italic.woff2",
   "./fonts/atkinson-hyperlegible-latin-ext-400-normal.woff2", "./fonts/atkinson-hyperlegible-latin-ext-700-normal.woff2",
